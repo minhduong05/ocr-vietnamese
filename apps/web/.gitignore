@@ -7,3 +7,5 @@ next-env.d.ts
 
 # .gitignore gốc bỏ qua mọi thư mục lib/ (mẫu Python); thư mục này là mã nguồn web.
 !lib/
+
+.vercel

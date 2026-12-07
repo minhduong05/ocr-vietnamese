@@ -3,49 +3,55 @@
 Frontend Next.js (React + TypeScript) cho phần 3 của đề xuất: người dùng tải ảnh đoạn văn,
 xem khung từng dòng trên ảnh, sửa văn bản nhận dạng, rồi sao chép hoặc tải TXT/JSON.
 
-Hiện web chạy **chế độ mô phỏng**: chưa gọi model. Khung dòng được tìm bằng một thuật toán đơn giản
-ngay trên trình duyệt (phân ngưỡng Otsu + chiếu ngang, xem `lib/lineDetect.ts`); văn bản là văn bản
-đúng của ảnh mẫu, hoặc chữ giữ chỗ với ảnh bạn tải lên.
+Web gọi backend OCR thật trong `apps/api` (mặc định `http://localhost:8000`). Backend tách dòng
+và nhận dạng bằng checkpoint của nhóm. Cách cài backend và tải checkpoint: [apps/api/README.md](../api/README.md).
 
 ## Chạy
 
-Cần Node.js 20.9 trở lên.
+Cần Node.js 20.9 trở lên. Mở hai cửa sổ terminal:
 
-```bash
+```powershell
+# Terminal 1: backend (sau khi đã cài Python và checkpoint theo apps/api/README.md)
+cd apps/api
+uvicorn main:app --port 8000
+
+# Terminal 2: web
 cd apps/web
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # mở http://localhost:3000
 ```
+
+Góc trên bên phải hiện “Model thật, chạy trên CPU” (hoặc CUDA) khi đã nối được backend.
+Model nào chưa có checkpoint sẽ bị khóa trong ô Mô hình, kèm tên tệp cần tải.
+
+Muốn xem giao diện mà không cần backend, tạo `apps/web/.env.local` với dòng `NEXT_PUBLIC_OCR_API_URL=mock`
+rồi chạy lại `npm run dev`. Ở chế độ này khung dòng được tìm trên trình duyệt (`lib/lineDetect.ts`), văn bản là
+văn bản đúng của ảnh mẫu hoặc chữ giữ chỗ.
 
 Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck`.
 
 ## Tính năng
 
 - Tải ảnh bằng nút chọn tệp, kéo thả vào khung, hoặc dán bằng Ctrl+V. Có 2 ảnh mẫu trong `public/samples/`.
-- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, CNN + Transformer + Sparse MoE).
+- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
 - Ảnh hiện khung từng dòng, đánh số theo thứ tự đọc. Rê chuột hoặc bấm vào khung sẽ làm nổi dòng tương ứng ở danh sách, và ngược lại.
 - Mỗi dòng có ảnh cắt, ô sửa văn bản, độ tin cậy; dòng dưới 80% được tô vàng. Có nút khôi phục bản gốc.
 - Tab Toàn văn để sửa cả đoạn. Sao chép, tải `.txt`, tải `.json` (kèm toạ độ, độ tin cậy và bản đã sửa).
 - Thanh tiến trình theo 4 bước của pipeline: tìm vùng chữ, ghép theo dòng, nhận dạng, ghép văn bản; kèm thời gian từng phần.
 
-## Nối với backend thật
+## Hợp đồng API
 
-Tạo `apps/web/.env.local`:
-
-```bash
-NEXT_PUBLIC_OCR_API_URL=http://localhost:8000
-```
-
-Khởi động lại `npm run dev`. Web sẽ gửi:
+Đổi địa chỉ backend bằng `NEXT_PUBLIC_OCR_API_URL` trong `apps/web/.env.local`, ví dụ `http://192.168.1.20:8000`
+(khi đó thêm địa chỉ web vào `OCR_CORS_ORIGINS` của backend). Web gửi:
 
 ```
 POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
   image  tệp ảnh
   mode   "printed" | "handwritten"
-  model  "crnn" | "transformer" | "sparse_moe"
+  model  "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
 ```
 
-và chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
+và nhận JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
 
 ```json
 {
@@ -55,18 +61,18 @@ và chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
       "id": "line-1",
       "polygon": [[110, 90], [480, 90], [480, 150], [110, 150]],
       "text": "Truyện Kiều",
-      "confidence": 0.96
+      "confidence": 0.96,
+      "finished": true
     }
   ],
-  "timing": { "detection_ms": 120, "recognition_ms": 340, "total_ms": 470 },
-  "model": { "name": "crnn", "mode": "printed", "version": "v1" }
+  "timing": { "detection_ms": 12, "recognition_ms": 340, "total_ms": 352 },
+  "model": { "name": "crnn", "mode": "printed", "version": "epoch 15" },
+  "device": "cpu"
 }
 ```
 
-- `polygon` là 4 góc theo toạ độ pixel của ảnh gốc (sau khi xoay theo EXIF), theo chiều kim đồng hồ từ góc trên trái.
-- `lines` đã sắp theo thứ tự đọc; `text` chuẩn hoá NFC.
-- Lỗi trả về mã HTTP khác 2xx với `{"detail": "..."}` (mặc định của FastAPI); web sẽ hiện nội dung `detail`.
-- Backend cần bật CORS cho địa chỉ web, ví dụ `CORSMiddleware(allow_origins=["http://localhost:3000"])`.
+`GET /api/v1/models` cho biết model nào dùng được với từng kiểu chữ. Lỗi trả mã HTTP khác 2xx với
+`{"detail": "..."}`, web hiện nguyên nội dung `detail`.
 
 ## Cấu trúc
 
@@ -82,8 +88,8 @@ components/
   PipelineStatus.tsx  # 4 bước pipeline và thời gian
 lib/
   types.ts            # hợp đồng API giữa web và backend
-  ocrClient.ts        # chọn mô phỏng hoặc gọi backend theo NEXT_PUBLIC_OCR_API_URL
-  mockOcr.ts          # bộ OCR mô phỏng
+  ocrClient.ts        # gọi backend (mặc định localhost:8000) hoặc mô phỏng khi NEXT_PUBLIC_OCR_API_URL=mock
+  mockOcr.ts          # bộ OCR mô phỏng (chỉ dùng ở chế độ mock)
   lineDetect.ts       # tìm dòng đơn giản cho chế độ mô phỏng
   image.ts            # cắt ảnh dòng, kiểm tra tệp, tải xuống
   samples.ts          # ảnh mẫu và văn bản đúng

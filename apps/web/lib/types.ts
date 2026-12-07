@@ -4,11 +4,12 @@
  *   POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr   (multipart/form-data)
  *   - image: tệp ảnh đoạn văn
  *   - mode:  "printed" | "handwritten"
- *   - model: "crnn" | "transformer" | "sparse_moe"
+ *   - model: "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
+ * và GET {NEXT_PUBLIC_OCR_API_URL}/api/v1/models trả ModelsResponse.
  */
 
 export type OcrMode = "printed" | "handwritten";
-export type OcrModel = "crnn" | "transformer" | "sparse_moe";
+export type OcrModel = "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention";
 
 /** Điểm [x, y] theo pixel của ảnh gốc. */
 export type Point = [number, number];
@@ -19,8 +20,10 @@ export interface OcrLine {
   polygon: Point[];
   /** Văn bản recognizer đọc được, đã chuẩn hoá NFC. */
   text: string;
-  /** Độ tin cậy 0..1. */
+  /** Độ tin cậy 0..1: trung bình xác suất của các ký tự được chọn. */
   confidence: number;
+  /** false nếu decoder chưa sinh ký hiệu kết thúc trong giới hạn bước (dòng có thể bị lặp). */
+  finished?: boolean;
 }
 
 export interface OcrResponse {
@@ -28,7 +31,9 @@ export interface OcrResponse {
   /** Các dòng đã sắp theo thứ tự đọc. */
   lines: OcrLine[];
   timing: { detection_ms: number; recognition_ms: number; total_ms: number };
-  model: { name: OcrModel; mode: OcrMode; version?: string };
+  model: { name: OcrModel; mode: OcrMode; version?: string | null };
+  /** Thiết bị chạy model, ví dụ "cpu" hoặc "cuda". */
+  device?: string;
   /** true nếu kết quả do bộ mô phỏng tạo ra, không phải model thật. */
   mock?: boolean;
 }
@@ -52,8 +57,23 @@ export const PIPELINE_STEPS: { id: PipelineStep; label: string }[] = [
 export const MODEL_OPTIONS: { id: OcrModel; label: string }[] = [
   { id: "crnn", label: "CRNN (CNN + BiLSTM + CTC)" },
   { id: "transformer", label: "CNN + Transformer" },
-  { id: "sparse_moe", label: "CNN + Transformer + Sparse MoE" },
+  { id: "moe_aux_ctc", label: "Transformer + MoE (Auxiliary CTC)" },
+  { id: "moe_position_attention", label: "Transformer + MoE (Position Attention)" },
 ];
+
+export interface ModelModeStatus {
+  available: boolean;
+  /** Lý do chưa dùng được, ví dụ thiếu tệp checkpoint. */
+  reason?: string;
+  expected_path?: string;
+  drive_source?: string;
+}
+
+export interface ModelsResponse {
+  device: string;
+  checkpoint_dir: string;
+  models: { id: OcrModel; label: string; modes: Record<OcrMode, ModelModeStatus> }[];
+}
 
 export const MODE_OPTIONS: { id: OcrMode; label: string }[] = [
   { id: "printed", label: "Chữ in" },

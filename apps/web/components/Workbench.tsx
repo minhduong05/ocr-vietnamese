@@ -4,12 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import ImageStage from "./ImageStage";
 import ResultPanel from "./ResultPanel";
 import PipelineStatus from "./PipelineStatus";
-import { IS_MOCK, OCR_API_URL, runOcr } from "@/lib/ocrClient";
+import { IS_MOCK, OCR_API_URL, fetchModels, runOcr } from "@/lib/ocrClient";
 import { cropLines, validateImage } from "@/lib/image";
 import { SAMPLES, loadSampleFile } from "@/lib/samples";
 import {
   MODE_OPTIONS,
   MODEL_OPTIONS,
+  type ModelsResponse,
   type OcrMode,
   type OcrModel,
   type OcrResponse,
@@ -23,6 +24,8 @@ export interface EditableLine {
   original: string;
   text: string;
   confidence: number;
+  /** false: decoder chưa sinh ký hiệu kết thúc, dòng có thể bị lặp hoặc cụt. */
+  finished: boolean;
 }
 
 export default function Workbench() {
@@ -40,6 +43,8 @@ export default function Workbench() {
   const [focusRequest, setFocusRequest] = useState<{ id: string; n: number } | null>(null);
   const [showBoxes, setShowBoxes] = useState(true);
   const [lastRun, setLastRun] = useState<{ mode: OcrMode; model: OcrModel } | null>(null);
+  const [models, setModels] = useState<ModelsResponse | null>(null);
+  const [modelsError, setModelsError] = useState<string | null>(null);
   const runId = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -48,6 +53,34 @@ export default function Workbench() {
       if (imageUrl) URL.revokeObjectURL(imageUrl);
     };
   }, [imageUrl]);
+
+  const loadModels = useCallback(async () => {
+    setModelsError(null);
+    try {
+      setModels(await fetchModels());
+    } catch (e) {
+      setModels(null);
+      setModelsError(e instanceof Error ? e.message : String(e));
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadModels();
+  }, [loadModels]);
+
+  const modelStatus = (id: OcrModel, m: OcrMode) =>
+    models?.models.find((x) => x.id === id)?.modes[m] ?? null;
+  const isAvailable = useCallback(
+    (id: OcrModel, m: OcrMode) => Boolean(models?.models.find((x) => x.id === id)?.modes[m]?.available),
+    [models],
+  );
+
+  // Đổi kiểu chữ mà model đang chọn chưa có checkpoint thì chuyển sang model đầu tiên dùng được.
+  useEffect(() => {
+    if (!models || isAvailable(model, mode)) return;
+    const first = MODEL_OPTIONS.find((o) => isAvailable(o.id, mode));
+    if (first) setModel(first.id);
+  }, [models, mode, model, isAvailable]);
 
   const recognize = useCallback(
     async (target: File, url: string, m: OcrMode, mdl: OcrModel) => {
@@ -70,6 +103,7 @@ export default function Workbench() {
             original: l.text.normalize("NFC"),
             text: l.text.normalize("NFC"),
             confidence: l.confidence,
+            finished: l.finished !== false,
           })),
         );
         setLastRun({ mode: m, model: mdl });
@@ -101,9 +135,15 @@ export default function Workbench() {
       setImageUrl(url);
       const m = nextMode ?? mode;
       if (nextMode) setMode(nextMode);
-      void recognize(next, url, m, model);
+      // Chỉ tự nhận dạng khi model đã sẵn sàng; nếu chưa, người dùng thấy lý do ở thanh thiết lập.
+      if (isAvailable(model, m)) void recognize(next, url, m, model);
+      else {
+        setResult(null);
+        setLines([]);
+        setStatus("idle");
+      }
     },
-    [file, mode, model, recognize],
+    [file, mode, model, recognize, isAvailable],
   );
 
   // Dán ảnh bằng Ctrl+V ở bất kỳ đâu trên trang.
@@ -141,6 +181,9 @@ export default function Workbench() {
   const settingsChanged =
     status === "done" && lastRun !== null && (lastRun.mode !== mode || lastRun.model !== model);
   const busy = status === "running";
+  const ready = isAvailable(model, mode);
+  const current = modelStatus(model, mode);
+  const live = !IS_MOCK && models !== null;
 
   return (
     <div className="app">
@@ -150,15 +193,28 @@ export default function Workbench() {
           <p>Nhận dạng đoạn văn chữ in và chữ viết tay. Nhóm 11, môn Học sâu và Ứng dụng.</p>
         </div>
         <div
-          className={`connection ${IS_MOCK ? "is-mock" : "is-live"}`}
+          className={`connection ${IS_MOCK ? "is-mock" : live ? "is-live" : "is-down"}`}
           title={
             IS_MOCK
-              ? "Chưa cấu hình NEXT_PUBLIC_OCR_API_URL. Khung dòng được tìm bằng thuật toán đơn giản trên trình duyệt, văn bản là dữ liệu giữ chỗ."
-              : `Đang gọi máy chủ OCR tại ${OCR_API_URL}`
+              ? "NEXT_PUBLIC_OCR_API_URL=mock: khung dòng được tìm bằng thuật toán đơn giản trên trình duyệt, văn bản là dữ liệu giữ chỗ."
+              : live
+                ? `Máy chủ OCR ${OCR_API_URL}, checkpoint ở ${models.checkpoint_dir}`
+                : (modelsError ?? `Đang kết nối ${OCR_API_URL}`)
           }
         >
           <span className="dot" aria-hidden />
-          {IS_MOCK ? "Chế độ mô phỏng, chưa nối model" : `Máy chủ: ${OCR_API_URL.replace(/^https?:\/\//, "")}`}
+          {IS_MOCK
+            ? "Chế độ mô phỏng, chưa nối model"
+            : live
+              ? `Model thật, chạy trên ${models.device.toUpperCase()}`
+              : modelsError
+                ? "Chưa kết nối được máy chủ OCR"
+                : "Đang kết nối máy chủ OCR…"}
+          {!IS_MOCK && modelsError && (
+            <button type="button" className="link" onClick={() => void loadModels()}>
+              Thử lại
+            </button>
+          )}
         </div>
       </header>
 
@@ -216,17 +272,21 @@ export default function Workbench() {
           <label className="field">
             <span>Mô hình</span>
             <select value={model} onChange={(e) => setModel(e.target.value as OcrModel)} disabled={busy}>
-              {MODEL_OPTIONS.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.label}
-                </option>
-              ))}
+              {MODEL_OPTIONS.map((o) => {
+                const ok = !models || isAvailable(o.id, mode);
+                return (
+                  <option key={o.id} value={o.id} disabled={!ok}>
+                    {o.label}
+                    {ok ? "" : " (chưa có checkpoint)"}
+                  </option>
+                );
+              })}
             </select>
           </label>
           <button
             type="button"
             className="btn primary"
-            disabled={!file || !imageUrl || busy}
+            disabled={!file || !imageUrl || busy || !ready}
             onClick={() => file && imageUrl && recognize(file, imageUrl, mode, model)}
           >
             {busy ? "Đang nhận dạng…" : status === "done" ? "Nhận dạng lại" : "Nhận dạng"}
@@ -234,6 +294,17 @@ export default function Workbench() {
         </div>
       </section>
 
+      {!IS_MOCK && modelsError && (
+        <p className="hint warn" role="alert">
+          {modelsError}
+        </p>
+      )}
+      {models && !ready && (
+        <p className="hint warn" role="status">
+          {current?.reason ?? "Model này chưa dùng được với kiểu chữ đã chọn."}
+          {current?.drive_source ? ` Tệp trên Drive của nhóm: ${current.drive_source}.` : ""}
+        </p>
+      )}
       {settingsChanged && (
         <p className="hint" role="status">
           Bạn đã đổi kiểu chữ hoặc mô hình. Bấm “Nhận dạng lại” để áp dụng.

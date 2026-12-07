@@ -880,3 +880,20 @@ p {
     width: 100%;
   }
 }
+
+.connection.is-down {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.connection .link {
+  margin-left: 4px;
+  color: inherit;
+}
+
+.hint.warn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+}
