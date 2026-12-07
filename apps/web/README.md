@@ -22,7 +22,7 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 ## Tính năng
 
 - Tải ảnh bằng nút chọn tệp, kéo thả vào khung, hoặc dán bằng Ctrl+V. Có 2 ảnh mẫu trong `public/samples/`.
-- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, CNN + Transformer + Sparse MoE).
+- Chọn kiểu chữ (chữ in / chữ viết tay) và kiến trúc nhận dạng.
 - Ảnh hiện khung từng dòng, đánh số theo thứ tự đọc. Rê chuột hoặc bấm vào khung sẽ làm nổi dòng tương ứng ở danh sách, và ngược lại.
 - Mỗi dòng có ảnh cắt, ô sửa văn bản, độ tin cậy; dòng dưới 80% được tô vàng. Có nút khôi phục bản gốc.
 - Tab Toàn văn để sửa cả đoạn. Sao chép, tải `.txt`, tải `.json` (kèm toạ độ, độ tin cậy và bản đã sửa).
@@ -30,45 +30,22 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 
 ## Nối với backend thật
 
+Backend dùng chung của nhóm nằm ở [apps/api](../api/README.md). Chạy FastAPI từ thư mục gốc repo. Frontend trao đổi qua HTTP và có thể chạy trên máy khác.
+
 Tạo `apps/web/.env.local`:
 
 ```bash
 NEXT_PUBLIC_OCR_API_URL=http://localhost:8000
 ```
 
-Khởi động lại `npm run dev`. Web sẽ gửi:
+Khởi động lại `npm run dev` sau khi đổi URL. Nếu hai dịch vụ chạy trên hai máy, đặt URL theo địa chỉ máy backend và khai báo origin của web bằng `OCR_WEB_ORIGINS` phía API.
 
-```
-POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
-  image  tệp ảnh
-  mode   "printed" | "handwritten"
-  model  "crnn" | "transformer"
-```
+1. Đọc `GET /api/v1/models` để lấy bốn lựa chọn CRNN gốc, Transformer OCR gốc, CRNN fine-tuned và Transformer OCR fine-tuned. Dùng `label` để hiển thị, `id` để lưu lựa chọn và `available` để bật hoặc tắt mục.
+2. Khi bấm nhận dạng, gửi `image`, `mode` và `model` qua `POST /api/v1/ocr`. Lấy `mode` và `name` của lựa chọn từ danh sách phía API.
+3. Dùng `text` để hiển thị toàn văn, `lines[].polygon` để vẽ vùng trên ảnh đã áp dụng EXIF và `lines[].no_eos` để đánh dấu vùng Transformer OCR chạm giới hạn sinh chữ.
+4. Bản demo hiện còn danh sách model tĩnh dành cho mock. Khi tích hợp, nối selector thật với catalog API và cập nhật kiểu dữ liệu trong `lib/types.ts`.
 
-API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten`. Frontend có thể lấy danh sách lựa chọn qua `GET /api/v1/models`. Tuỳ chọn Sparse MoE của giao diện demo chỉ dùng với mock. Xem [hợp đồng API](../api/README.md).
-
-Frontend chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
-
-```json
-{
-  "image": { "width": 1400, "height": 980 },
-  "lines": [
-    {
-      "id": "line-1",
-      "polygon": [[110, 90], [480, 90], [480, 150], [110, 150]],
-      "text": "Truyện Kiều",
-      "confidence": 0.96
-    }
-  ],
-  "timing": { "detection_ms": 120, "recognition_ms": 340, "total_ms": 470 },
-  "model": { "name": "crnn", "mode": "printed", "version": "v1" }
-}
-```
-
-- `polygon` là 4 góc theo toạ độ pixel của ảnh gốc (sau khi xoay theo EXIF), theo chiều kim đồng hồ từ góc trên trái.
-- `lines` đã sắp theo thứ tự đọc; `text` chuẩn hoá NFC.
-- Lỗi trả về mã HTTP khác 2xx với `{"detail": "..."}` (mặc định của FastAPI); web sẽ hiện nội dung `detail`.
-- Backend cần bật CORS cho địa chỉ web, ví dụ `CORSMiddleware(allow_origins=["http://localhost:3000"])`.
+Hợp đồng, JSON mẫu và hàm gọi TypeScript được duy trì ở một chỗ. [Tích hợp API](../api/README.md#gọi-từ-frontend)
 
 ## Cấu trúc
 

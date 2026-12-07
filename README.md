@@ -1,8 +1,55 @@
 # Nhóm 11 · OCR tiếng Việt
 
-Phase 1 huấn luyện và đánh giá bốn model nhận dạng dòng chữ in. Phase 2 full fine-tune CRNN và Transformer OCR trên chữ viết tay, rồi đưa hai phiên bản của mỗi kiến trúc vào pipeline nhận dạng ảnh trang. [Google Drive của nhóm](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=drive_link) · [GitHub](https://github.com/minhduong05/ocr-vietnamese)
+Hệ thống đọc chữ in và chữ viết tay từ ảnh trang. Người dùng chọn loại chữ và model, nhận văn bản cùng tọa độ từng vùng để xem chữ nhận dạng ngay trên ảnh.
 
-## Chạy API cho frontend
+Phase 1 huấn luyện bốn kiến trúc trên ảnh dòng chữ in. Phase 2 full fine-tune CRNN và Transformer OCR trên chữ viết tay, đánh giá mức giữ được trên chữ in, rồi đưa hai phiên bản của mỗi kiến trúc vào API. [Google Drive của nhóm](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=drive_link)
+
+## Pipeline nhận dạng ảnh trang
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 26
+---
+flowchart TB
+    Upload(["Ảnh trang + lựa chọn model"]) --> Http["FastAPI · kiểm tra ảnh, xoay EXIF"]
+    Http --> Detect["PP-OCRv6 Medium · tìm vùng chữ"]
+    Detect --> Crop["OpenCV · cắt và nắn vùng"]
+    Crop --> Route{"Checkpoint OCR"}
+
+    subgraph Printed["Chữ in"]
+        PC["CRNN gốc"]
+        PT["Transformer OCR gốc"]
+    end
+    subgraph Handwritten["Chữ viết tay"]
+        HC["CRNN fine-tuned"]
+        HT["Transformer OCR fine-tuned"]
+    end
+    Route --> PC & PT & HC & HT
+    PC & PT & HC & HT --> Merge["Ghép văn bản theo thứ tự đọc"]
+    Merge --> Output(["JSON · văn bản, vùng chữ, độ tin cậy"])
+
+    classDef boundary fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef processing fill:#eef2ff,stroke:#6366f1,color:#312e81
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef printed fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef handwritten fill:#fce7f3,stroke:#db2777,color:#831843
+    class Upload,Output boundary
+    class Http,Detect,Crop,Merge processing
+    class Route decision
+    class PC,PT printed
+    class HC,HT handwritten
+    style Printed fill:#f0fdf4,stroke:#86efac,color:#14532d
+    style Handwritten fill:#fdf2f8,stroke:#f9a8d4,color:#831843
+```
+
+Mỗi yêu cầu dùng một checkpoint. CRNN giải mã CTC greedy. Transformer OCR sinh greedy đến EOS hoặc chạm giới hạn 342 bước. Backend trả đa giác theo ảnh đã xoay để web vẽ overlay. Ảnh dòng dùng lúc huấn luyện và chấm benchmark được chuẩn bị sẵn, còn ảnh trang demo đi qua bước phát hiện và cắt vùng.
+
+## Tích hợp frontend
+
+Frontend Next.js/React và backend Python chạy thành hai dịch vụ. **FastAPI + Uvicorn** phục vụ HTTP và OpenAPI, **PyTorch + Transformers** chạy model, **Pillow + OpenCV** đọc ảnh và xử lý vùng chữ. Frontend lấy danh sách qua `GET /api/v1/models`, sau đó gửi ảnh cùng lựa chọn qua `POST /api/v1/ocr`. [Hợp đồng API và ví dụ TypeScript](apps/api/README.md#gọi-từ-frontend) · [Hướng dẫn frontend](apps/web/README.md#nối-với-backend-thật)
 
 Tại thư mục gốc repo, dùng Python 3.11 trở lên.
 
@@ -19,21 +66,10 @@ Script chỉ lấy bốn checkpoint suy luận vào `checkpoints/`. Dùng `--dri
 | `printed` | CRNN gốc, epoch 15 | Transformer OCR gốc, epoch 14 |
 | `handwritten` | CRNN full fine-tuned, epoch 76 | Transformer OCR full fine-tuned, epoch 45 |
 
-Pipeline xoay ảnh theo EXIF, dùng PP-OCRv6 Medium để phát hiện vùng chữ, cắt và nắn vùng theo bốn góc rồi nhận dạng. API trả văn bản ghép cùng tọa độ từng vùng để frontend vẽ overlay. Hai bản Transformer OCR dùng greedy. Beam search được lưu trong benchmark và notebook demo để so sánh.
+## Hai luồng công việc trong repo
 
-## Cấu trúc repo
-
-| Thư mục | Nội dung |
-| --- | --- |
-| [notebooks/data](notebooks/data/) | Chuẩn bị split Phase 1, làm sạch và gộp chữ viết tay |
-| [notebooks/eda](notebooks/eda/) | Khám phá dữ liệu chữ viết tay |
-| [notebooks/train/phase1](notebooks/train/phase1/) | Train từ đầu bốn kiến trúc và notebook MoE đã chạy |
-| [notebooks/fine_tune](notebooks/fine_tune/) | Full fine-tuning CRNN và Transformer OCR |
-| [notebooks/evaluate](notebooks/evaluate/) | Đánh giá bốn checkpoint gốc, đánh giá lại chữ in sau fine-tune, benchmark EOS |
-| [notebooks/demo](notebooks/demo/) | Thử ảnh trang trên Colab, xem vùng cắt và văn bản |
-| [reports](reports/) | Bảng điểm, cấu hình benchmark và lịch sử huấn luyện dùng cho báo cáo |
-| [apps/api](apps/api/) · [src/pipeline](src/pipeline/) | FastAPI, detector và recognizer |
-| [apps/web](apps/web/) | Frontend Next.js của nhóm |
+- **Tái lập nghiên cứu.** Chuẩn bị split từ dữ liệu trên Drive, train hoặc fine-tune trên Colab/Kaggle, rồi chấm trên các tập đã chốt. Số liệu dùng trong báo cáo nằm cùng cấu hình benchmark và lịch sử huấn luyện. [Notebook](notebooks/) · [Bảng kết quả](reports/)
+- **Chạy demo.** Cài bốn checkpoint đã chọn vào `checkpoints/`, khởi động API, rồi gọi từ web hoặc thử từng ảnh trên Colab. Mã suy luận tải trọng số khi có yêu cầu đầu tiên. [Backend](apps/api/) · [Pipeline Python](src/pipeline/) · [Demo Colab](notebooks/demo/)
 
 ## Dữ liệu và Drive
 
@@ -48,7 +84,7 @@ Trên Colab, thêm thư mục nhóm vào My Drive bằng shortcut có tên `Hoc_
 | Gói chữ viết tay đã chia | [handwriting_train_val.zip](https://drive.google.com/file/d/1pbGTd07YGvNRhl21w318sT09MIq5-_6T/view) | 67.281 dòng train, 7.484 dòng validation |
 | Checkpoint và output huấn luyện | [Drive của nhóm](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=drive_link) | Đường dẫn và SHA-256 trong hồ sơ checkpoint dưới đây |
 
-Để chạy trên Kaggle offline, gắn ZIP ảnh và thư mục split hoặc ZIP chứa split qua **Add Input**. Với chữ viết tay, xem [quy trình làm sạch và chia theo nhóm](notebooks/data/handwriting.md) và [thống kê split](reports/phase2/handwriting/split_summary.json). Ảnh, nhãn từng dòng, dự đoán chi tiết và trọng số lớn lưu trên Drive hoặc máy chạy. [Báo cáo khám phá dữ liệu chữ viết tay](reports/phase2/handwriting/eda.pdf)
+Để chạy trên Kaggle offline, gắn ZIP ảnh và thư mục split hoặc ZIP chứa split qua **Add Input**. Repo có script tải và đóng gói VietHTR-Line nếu cần tạo lại dữ liệu đầu vào trên máy. Ảnh, nhãn từng dòng, dự đoán chi tiết và trọng số lớn lưu trên Drive hoặc máy chạy. [Script chuẩn bị VietHTR](scripts/data/prepare_viethtr.py) · [Quy trình làm sạch và chia theo nhóm](notebooks/data/handwriting.md) · [Báo cáo khám phá dữ liệu](reports/phase2/handwriting/eda.pdf)
 
 ## Phase 1 · Huấn luyện và đánh giá chữ in
 

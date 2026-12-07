@@ -1,5 +1,7 @@
 # API OCR tiếng Việt
 
+Backend chạy bằng FastAPI/Uvicorn và gọi pipeline Python trong `src/pipeline/`. Detector mặc định là PP-OCRv6 Medium chạy qua Transformers/PyTorch. OpenCV nắn vùng chữ, sau đó CRNN hoặc Transformer OCR nhận dạng từng vùng. Mọi frontend dùng cùng API HTTP.
+
 ## Khởi động
 
 Chạy từ thư mục gốc repo với Python 3.11 trở lên.
@@ -26,7 +28,7 @@ API tự chọn CUDA khi PyTorch nhận GPU, hoặc dùng CPU. Đặt `OCR_DEVIC
 | Endpoint | Dùng cho |
 | --- | --- |
 | `GET /health` | Kiểm tra API phản hồi và checkpoint nào có trên đĩa |
-| `GET /api/v1/models` | Lấy danh sách 4 lựa chọn gồm `id`, `name`, `mode`, `label`, `available`. Lọc theo loại chữ và dùng `name` khi gửi form |
+| `GET /api/v1/models` | Trả một mảng JSON chứa bốn lựa chọn checkpoint |
 | `POST /api/v1/ocr` | OCR ảnh trang |
 | `GET /docs` · `GET /openapi.json` | Swagger UI và schema |
 
@@ -34,20 +36,52 @@ API tự chọn CUDA khi PyTorch nhận GPU, hoặc dùng CPU. Đặt `OCR_DEVIC
 
 Đặt `NEXT_PUBLIC_OCR_API_URL=http://localhost:8000` trong `apps/web/.env.local` hoặc biến môi trường của frontend. Nếu hai dịch vụ chạy trên hai máy cùng LAN, khởi động Uvicorn với `--host 0.0.0.0` rồi dùng địa chỉ máy backend làm base URL. CORS mặc định cho `http://localhost:3000` và `http://127.0.0.1:3000`. Với một origin khác, khai báo `OCR_WEB_ORIGINS` trên tiến trình API bằng danh sách origin phân cách dấu phẩy.
 
-Gửi ba trường bắt buộc dạng `multipart/form-data`. `image` nhận JPEG, PNG, WebP hoặc BMP, tối đa 10 MiB và 20 triệu pixel. `mode` là `printed` hoặc `handwritten`. `model` là `crnn` hoặc `transformer`. Nếu frontend cũ còn tuỳ chọn `sparse_moe`, ẩn tuỳ chọn đó trong chế độ gọi API.
+`GET /api/v1/models` trả trực tiếp `ModelOption[]`. Dùng `id` làm giá trị của lựa chọn trên UI, hiển thị `label`, lọc theo `mode` nếu UI có bộ chọn loại chữ và vô hiệu hóa mục có `available: false`.
+
+| `id` trên giao diện | Giá trị form `mode` | Giá trị form `model` |
+| --- | --- | --- |
+| `crnn_printed` | `printed` | `crnn` |
+| `transformer_printed` | `printed` | `transformer` |
+| `crnn_handwritten` | `handwritten` | `crnn` |
+| `transformer_handwritten` | `handwritten` | `transformer` |
+
+Gửi `POST /api/v1/ocr` dạng `multipart/form-data` với ba trường bắt buộc `image`, `mode` và `model`. `image` nhận JPEG, PNG, WebP hoặc BMP, tối đa 10 MiB và 20 triệu pixel. Lấy `mode` và `name` từ mục đã chọn để điền lần lượt vào `mode` và `model`.
 
 ```bash
 curl -F "image=@apps/web/public/samples/thong-bao.jpg" -F "mode=printed" -F "model=crnn" http://127.0.0.1:8000/api/v1/ocr
 ```
 
 ```ts
-const form = new FormData()
-form.append("image", file)
-form.append("mode", selection.mode)
-form.append("model", selection.name)
-const response = await fetch(`${baseUrl}/api/v1/ocr`, { method: "POST", body: form })
-const result = await response.json()
+type ModelOption = {
+  id: string
+  name: "crnn" | "transformer"
+  mode: "printed" | "handwritten"
+  label: string
+  available: boolean
+}
+
+async function listModels(baseUrl: string): Promise<ModelOption[]> {
+  const response = await fetch(`${baseUrl}/api/v1/models`, { cache: "no-store" })
+  if (!response.ok) throw new Error(`Không tải được danh sách model (HTTP ${response.status}).`)
+  return response.json()
+}
+
+async function recognize(baseUrl: string, file: File, selection: ModelOption) {
+  if (!selection.available) throw new Error(`Chưa có checkpoint cho ${selection.label}.`)
+  const form = new FormData()
+  form.append("image", file)
+  form.append("mode", selection.mode)
+  form.append("model", selection.name)
+  const response = await fetch(`${baseUrl}/api/v1/ocr`, { method: "POST", body: form })
+  const result = await response.json()
+  if (!response.ok) {
+    throw new Error(typeof result.detail === "string" ? result.detail : `OCR lỗi HTTP ${response.status}.`)
+  }
+  return result
+}
 ```
+
+Trình duyệt tự đặt `Content-Type` và boundary cho `FormData`. Hiển thị trạng thái đang nhận dạng trong lúc chờ phản hồi. API trả thời gian từng bước trong `timing` sau khi hoàn tất.
 
 Ví dụ JSON trả về.
 
