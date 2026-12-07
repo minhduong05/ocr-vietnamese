@@ -78,7 +78,7 @@ Khi viết báo cáo, dùng `baseline.json` và `result.json` hoặc `results.js
 
 | Benchmark | Kết quả để trích |
 | --- | --- |
-| Hai bản fine-tuned trên test chữ in | [Stage 1, 54.828 dòng](reports/phase2/printed/stage1/comparison_test.csv) · [External 25k](reports/phase2/printed/external_25k/comparison_test.csv) · [Cấu hình](reports/phase2/printed/test_protocol.json) · [Notebook](notebooks/evaluate/Test%202%20Fine-tuned%20OCR%20Models%20-%20Colab%20A100.ipynb) |
+| Hai bản fine-tuned trên test chữ in | [Stage 1, 54.828 dòng](reports/phase2/printed/stage1/comparison_test.csv) · [External 25k](reports/phase2/printed/external_25k/comparison_test.csv) · Trước/sau [Stage 1](reports/phase2/printed/stage1/before_after.csv) và [External 25k](reports/phase2/printed/external_25k/before_after.csv) · [Cấu hình](reports/phase2/printed/test_protocol.json) · [Notebook](notebooks/evaluate/Test%202%20Fine-tuned%20OCR%20Models%20-%20Colab%20A100.ipynb) |
 | Greedy và beam fallback của Transformer OCR | [Stage 1](reports/phase2/transformer_eos/stage1_test/comparison.csv) · [External 25k](reports/phase2/transformer_eos/external_25k/comparison.csv) · [Validation chữ viết tay](reports/phase2/transformer_eos/handwriting_val/comparison.csv) · [Notebook](notebooks/evaluate/Benchmark%20Transformer%20OCR%20EOS%20-%20Colab.ipynb) |
 
 Trên External 25k của benchmark EOS, beam giảm CER từ 8,67% xuống 7,08% nhưng số ký tự mất cuối dòng tăng từ 3.125 lên 3.836. Trên validation chữ viết tay, greedy sinh EOS đủ 7.484 dòng. Web dùng greedy cho cả hai phiên bản Transformer OCR.
