@@ -87,3 +87,6 @@ Thumbs.db
 node_modules/
 dist/
 .next/
+
+# OCR evaluation predictions and reference text stay local.
+/OCR_eval_4_models/**/*_test_predictions.csv

@@ -1,0 +1,71 @@
+{
+  "device": "Tesla T4",
+  "precision": "fp16",
+  "eval_batch": 16,
+  "fp32_retry_batches": {
+    "Stage 1": {
+      "crnn": 0,
+      "hoang_transformer": 0,
+      "aux_ctc": 0,
+      "position_attention": 0
+    },
+    "External OCR 25k": {
+      "crnn": 0,
+      "hoang_transformer": 0,
+      "aux_ctc": 0,
+      "position_attention": 0
+    }
+  },
+  "evaluation": {
+    "image_height": 64,
+    "image_mode": "L",
+    "resize": "bilinear",
+    "white_pad_stride": 4,
+    "mean": 0.5,
+    "std": 0.5,
+    "max_width": 3200,
+    "max_decode_steps": 342
+  },
+  "stage1_split_sha256": {
+    "data_card.json": "dd13d4a079e3516493ac74ff802b254601dee8b6955aa27a01435fbaf49af873",
+    "vocab_stage1.json": "9a5f4c563d930e356c0435abe6bb90f494999d6331d74f7ccc2652a9ce75b133",
+    "train.txt": "e4e79ab425d03980c2d5260da50039018256de6614d64d2dafb762d804bae026",
+    "val.txt": "29dc14021dbbed5ae57f2bb9f38d5a4a2d1c5ecd0e7dc4925074827b44221a45",
+    "val_vi.txt": "23a50534667ddb8140c27ce506f713f8f6e0d17fd58ec1f3b106decd62e988e6",
+    "val_en.txt": "c652895906254081dc11eab983e38bdd1c2e37915fc172269bdddcfecd0d844b",
+    "val_meta.txt": "fbeaa61a39ce900478b8e55e2e6fe740c2b080869f39f614981d03c35877e5a2",
+    "val_random.txt": "15bde7c90323c44a8472d705301177c38bb2473a8f75056ec24de773f28a467d",
+    "test_all_printed.txt": "87ecc0775cd2fe71d1ba56c7134f0f89d3b578e3ff0e225d8a0981e0fde96291",
+    "test_unseen.txt": "d176a927314fa58e2d208eb909428876fe4858139307e41d3628bd7800677c49",
+    "test_vi.txt": "7109e05cd90a2504d5ca490b4b53e8fa5f70e0175dccc6f0890141698bc30605",
+    "test_en.txt": "08fb51fb5e259f34626b29d1b5e77049c5aa350723f5de31f2ada29818011f0c",
+    "test_meta.txt": "9246121c0a9095d98bb21158620eadd65eb68522e5381daa28f95bbe33bf0838",
+    "test_random.txt": "dd497997a2840ff6ada2f20a7bf2cc7a032b2b4701ef72b9d75469a27e6ff66b"
+  },
+  "datasets": {
+    "Stage 1": {
+      "n": 54828,
+      "domains": [
+        "vi",
+        "en",
+        "meta",
+        "random"
+      ],
+      "subset_counts": {
+        "unseen": 32624
+      }
+    },
+    "External OCR 25k": {
+      "n": 25000,
+      "domains": [
+        "vi",
+        "en",
+        "random"
+      ],
+      "subset_counts": {
+        "clean": 7383,
+        "real_degraded": 17617
+      }
+    }
+  }
+}
