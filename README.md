@@ -16,6 +16,7 @@ Các điểm lấy từ dòng `all` của hai bảng test. CRNN đứng đầu t
 - Chạy lại đánh giá bốn checkpoint bằng [notebook Colab T4](notebooks/Test%204%20OCR%20Models%20-%20Colab%20T4.ipynb) hoặc [notebook Kaggle offline](notebooks/Compare%204%20OCR%20Models%20-%20Kaggle%20Offline.ipynb).
 - Đối chiếu epoch, đường dẫn và SHA-256 trong [danh sách checkpoint](OCR_eval_4_models/20261130_202307_259488/checkpoints.json). Thiết lập tiền xử lý, precision và giới hạn giải mã nằm trong [cấu hình đánh giá](OCR_eval_4_models/20261130_202307_259488/test_protocol.json).
 - Hai notebook MoE có hướng dẫn riêng cho [Auxiliary CTC](README_KAGGLE_B_AUX_CTC.md) và [Position Attention](README_KAGGLE_B_POSITION_ATTENTION.md).
+- Xem [notebook đã chạy và log Kaggle](notebooks/executed/phase1/README.md) của hai model MoE.
 
 ## Phase 2 · Full fine-tuning trên chữ viết tay
 
