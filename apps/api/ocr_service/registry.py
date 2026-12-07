@@ -163,6 +163,28 @@ class Registry:
                     torch.cuda.empty_cache()
             return rec
 
+    def _recognize(self, rec: Recognizer, crops):
+        # Trên GPU nhận dạng từng dòng: mỗi lần tính ngắn, tránh bị Windows (TDR) ngắt khi card
+        # vừa vẽ màn hình vừa chạy CUDA. Trên CPU gom 8 dòng một lô cho nhanh.
+        batch = 1 if self.device.type == "cuda" else 8
+        with self._lock:  # Một yêu cầu suy luận mỗi lúc: đủ cho demo, tránh tranh RAM/VRAM.
+            results = rec.recognize(crops, self.device, batch)
+            if self.device.type == "cuda":
+                torch.cuda.synchronize()  # Lỗi CUDA báo trễ: buộc lộ ra ngay trong yêu cầu này.
+        return results
+
+    def _is_cuda_failure(self, exc: Exception) -> bool:
+        return self.device.type == "cuda" and (
+            type(exc).__name__ == "AcceleratorError" or "CUDA error" in str(exc) or "CUDA out of memory" in str(exc))
+
+    def _fall_back_to_cpu(self, exc: Exception) -> None:
+        log.error("GPU lỗi (%s: %s). Chuyển sang CPU cho tới khi khởi động lại backend.",
+                  type(exc).__name__, str(exc).splitlines()[0])
+        with self._lock:
+            self.device = torch.device("cpu")
+            self._loaded.clear()  # Bỏ model trên GPU; không gọi thêm lệnh CUDA nào vì phiên đã hỏng.
+            torch.set_num_threads(max(1, min(8, os.cpu_count() or 1)))
+
     def run(self, image: Image.Image, model_id: str, mode: str) -> dict:
         rec = self.get(model_id, mode)
         t0 = time.perf_counter()
@@ -170,9 +192,16 @@ class Registry:
         crops = [crop(image, b) for b in boxes]
         t1 = time.perf_counter()
         log.info("Tách được %d dòng, bắt đầu nhận dạng bằng %s", len(boxes), model_id)
-        batch = 16 if self.device.type == "cuda" else 8
-        with self._lock:  # Một yêu cầu suy luận mỗi lúc: đủ cho demo, tránh tranh RAM/VRAM.
-            results = rec.recognize(crops, self.device, batch)
+        try:
+            results = self._recognize(rec, crops)
+        except Exception as exc:  # noqa: BLE001
+            if not self._is_cuda_failure(exc):
+                raise
+            # Phiên CUDA đã hỏng (thường do Windows TDR ngắt tác vụ GPU chạy quá ~2 giây):
+            # mọi lệnh GPU sau đó đều lỗi, nên chuyển hẳn sang CPU và chạy lại yêu cầu này.
+            self._fall_back_to_cpu(exc)
+            rec = self.get(model_id, mode)
+            results = self._recognize(rec, crops)
         t2 = time.perf_counter()
         lines = [
             {"id": f"line-{i + 1}", "polygon": b.polygon(), "text": r.text,
