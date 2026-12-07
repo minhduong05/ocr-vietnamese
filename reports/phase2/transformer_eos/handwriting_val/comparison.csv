@@ -1,0 +1,5 @@
+﻿group,lines,delta_cer,delta_wer,delta_exact_match,delta_no_eos,delta_no_eos_pct,delta_deleted_chars,delta_tail_deleted_chars,delta_lines_with_tail_deletion,checkpoint_kind,checkpoint_version
+all,7484,0.0,0.0,0.0,0,0.0,0,0,0,full,full-epoch-45
+viet_htr,6025,0.0,0.0,0.0,0,0.0,0,0,0,full,full-epoch-45
+inkdata,734,0.0,0.0,0.0,0,0.0,0,0,0,full,full-epoch-45
+uit_hwdb,725,0.0,0.0,0.0,0,0.0,0,0,0,full,full-epoch-45

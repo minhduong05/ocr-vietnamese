@@ -6,11 +6,21 @@ from pathlib import Path
 
 import nbformat as nbf
 
-from scripts.build_transformer_notebooks import NOTEBOOKS, inline_source
+import re
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTEBOOKS = ROOT / "notebooks"
+
+
+def inline_source(path):
+    code = (ROOT / path).read_text(encoding="utf-8")
+    code = re.sub(r"^from src\.models\..+\n", "", code, flags=re.MULTILINE)
+    return f"# Source: {path}\n{code.rstrip()}"
 
 
 SOURCE = Path(__file__).resolve().parent / "vietocr_kaggle_cells"
-OUTPUT = NOTEBOOKS / "Pipeline B - VietOCR - Kaggle Offline.ipynb"
+OUTPUT = NOTEBOOKS / "train" / "phase1" / "Pipeline B - VietOCR - Kaggle Offline.ipynb"
 LEGACY_CODE_SHA256 = {
     "baseline": "32405e17ce92a638ff3f9f39a1699a37144f250a672a5966e05f3c982ae1f935",
     "position_attention": "8148458f3f2a5d6e9b68fcd617a702af6dbccbd8c45439abc4e2044fe04c3809",
@@ -19,7 +29,7 @@ LEGACY_CODE_SHA256 = {
 VARIANTS = {
     "baseline": (OUTPUT, "VietOCR MoE", "vietocr_b_moe_gray64_ema", ""),
     "position_attention": (
-        NOTEBOOKS / "Pipeline B - Position Attention - Kaggle Offline.ipynb",
+        NOTEBOOKS / "train" / "phase1" / "Pipeline B - Position Attention - Kaggle Offline.ipynb",
         "VietOCR MoE + Position Attention", "vietocr_b_moe_position_attention",
         """### Nhánh vị trí ở decoder lớp 6
 
@@ -31,7 +41,7 @@ greedy và dùng chung cache key/value ảnh. Đây là bản điều chỉnh ch
 """,
     ),
     "aux_ctc": (
-        NOTEBOOKS / "Pipeline B - Auxiliary CTC - Kaggle Offline.ipynb",
+        NOTEBOOKS / "train" / "phase1" / "Pipeline B - Auxiliary CTC - Kaggle Offline.ipynb",
         "VietOCR MoE + CTC phụ", "vietocr_b_moe_aux_ctc",
         """### CTC phụ trên encoder
 
@@ -57,7 +67,7 @@ def build(variant="baseline"):
 Nếu train lại từ đầu, có thể import file này vào notebook Kaggle hiện tại và để
 `RESUME_DIR = None`. Để chạy tiếp, gắn Output của phiên cũ qua **Add Input** và
 trỏ `RESUME_DIR` đến thư mục chứa `last.pt`. Hướng dẫn đầy đủ nằm trong
-`README_KAGGLE_B_POSITION_ATTENTION.md` đi kèm file này.
+`position_attention.md` đi kèm file này.
 `check` dùng khi cần kiểm tra lại input, còn `smoke` thử vài batch trên GPU. Đặt
 `MODE = "train"` rồi chọn **Save Version → Save & Run All** để train chính thức."""
     else:
@@ -138,7 +148,7 @@ Notebook lưu định kỳ mỗi 15 phút và ghi tiến độ vào log mỗi 25
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("variants", nargs="*", metavar="VARIANT", default=["baseline"])
+    parser.add_argument("variants", nargs="*", metavar="VARIANT", default=["aux_ctc", "position_attention"])
     args = parser.parse_args()
     for variant in args.variants:
         if variant not in VARIANTS:

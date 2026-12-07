@@ -1,0 +1,62 @@
+{
+  "device": "Tesla T4",
+  "dtype": "float32",
+  "batch": 8,
+  "max_decode_steps": 342,
+  "beam_size": 3,
+  "smoke_rows": 0,
+  "checkpoints": {
+    "full": {
+      "path": "/content/drive/MyDrive/Hoc_sau_project/transformer_ocr_handwriting_runs/full/20261205_070959Z_e5a3aeef/best_macro_cer.pt",
+      "sha256": "7293ed7c78ec0fa335302c1366189415fff3df0a6073f87b745af1d9e7c783ca",
+      "version": "full-epoch-45"
+    },
+    "original": {
+      "path": "/content/drive/MyDrive/Hoc_sau_project/DATA/checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt",
+      "sha256": "503e08533cb90a0a338f417d2dede5588c2bd729e4a500a73e43a3eb9564974d",
+      "version": "original-epoch-14"
+    }
+  },
+  "datasets": {
+    "handwriting_val": {
+      "path": "/content/drive/MyDrive/Hoc_sau_project/handwriting_output/20261204_103903Z_6aa8a29d/handwriting_train_val.zip",
+      "evaluated": 7484,
+      "cache_check": {
+        "lines": 2,
+        "steps": 16,
+        "max_absolute_diff": 7.62939453125e-06
+      },
+      "checkpoint_kind": "full",
+      "checkpoint_version": "full-epoch-45"
+    },
+    "stage1_test": {
+      "path": "/content/drive/MyDrive/Hoc_sau_project/DATA/ocr_dataset.zip",
+      "evaluated": 54828,
+      "cache_check": {
+        "lines": 2,
+        "steps": 16,
+        "max_absolute_diff": 1.9073486328125e-06
+      },
+      "checkpoint_kind": "original",
+      "checkpoint_version": "original-epoch-14",
+      "split_sha256": {
+        "test_all_printed.txt": "87ecc0775cd2fe71d1ba56c7134f0f89d3b578e3ff0e225d8a0981e0fde96291",
+        "test_vi.txt": "7109e05cd90a2504d5ca490b4b53e8fa5f70e0175dccc6f0890141698bc30605",
+        "test_en.txt": "08fb51fb5e259f34626b29d1b5e77049c5aa350723f5de31f2ada29818011f0c",
+        "test_meta.txt": "9246121c0a9095d98bb21158620eadd65eb68522e5381daa28f95bbe33bf0838",
+        "test_random.txt": "dd497997a2840ff6ada2f20a7bf2cc7a032b2b4701ef72b9d75469a27e6ff66b"
+      }
+    },
+    "external_25k": {
+      "path": "/content/drive/MyDrive/Hoc_sau_project/DATA/external_ocr_test_25k.zip",
+      "evaluated": 25000,
+      "cache_check": {
+        "lines": 2,
+        "steps": 16,
+        "max_absolute_diff": 1.9073486328125e-06
+      },
+      "checkpoint_kind": "original",
+      "checkpoint_version": "original-epoch-14"
+    }
+  }
+}

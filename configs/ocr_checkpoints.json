@@ -1,0 +1,56 @@
+[
+  {
+    "api": {
+      "id": "crnn_printed",
+      "name": "crnn",
+      "mode": "printed",
+      "label": "CRNN gốc",
+      "env": "OCR_CRNN_PRINTED_CHECKPOINT",
+      "local_path": "checkpoints/crnn/printed/crnn_best_macro_cer.pt"
+    },
+    "drive_path": "DATA/checkpoints_model1_crnn/crnn_best_macro_cer.pt",
+    "drive_id": "1lWtQMXzQmCI7GNdFSZn6hNrFBnRLnuAZ",
+    "sha256": "21a4033b5e0f8fe4755d26c46979561194472eb6cd22cd79518300560ed6a59a"
+  },
+  {
+    "api": {
+      "id": "transformer_printed",
+      "name": "transformer",
+      "mode": "printed",
+      "label": "Transformer OCR gốc",
+      "env": "OCR_TRANSFORMER_PRINTED_CHECKPOINT",
+      "local_path": "checkpoints/transformer_ocr/printed/best_macro_cer.pt"
+    },
+    "drive_path": "DATA/checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt",
+    "drive_id": "1uyi89edGya6bCThU0U-cn9qBI7MMwyvO",
+    "sha256": "503e08533cb90a0a338f417d2dede5588c2bd729e4a500a73e43a3eb9564974d"
+  },
+  {
+    "api": {
+      "id": "crnn_handwritten",
+      "name": "crnn",
+      "mode": "handwritten",
+      "label": "CRNN fine-tuned",
+      "env": "OCR_CRNN_HANDWRITTEN_CHECKPOINT",
+      "local_path": "checkpoints/crnn/handwritten/best_merged.pt",
+      "legacy_env": "OCR_CRNN_CHECKPOINT"
+    },
+    "drive_path": "crnn_handwriting_runs/full/20261204_170456Z_caa7a9d7/best_merged.pt",
+    "drive_id": "13aB0imyJE_NyO6oJRotB3JBrKquBxSfB",
+    "sha256": "b2e4bf7fb7d4b1481179d084105867e25d30698747adac286cd9c32559de1f54"
+  },
+  {
+    "api": {
+      "id": "transformer_handwritten",
+      "name": "transformer",
+      "mode": "handwritten",
+      "label": "Transformer OCR fine-tuned",
+      "env": "OCR_TRANSFORMER_HANDWRITTEN_CHECKPOINT",
+      "local_path": "checkpoints/transformer_ocr/handwritten/best_macro_cer.pt",
+      "legacy_env": "OCR_TRANSFORMER_CHECKPOINT"
+    },
+    "drive_path": "transformer_ocr_handwriting_runs/full/20261205_070959Z_e5a3aeef/best_macro_cer.pt",
+    "drive_id": "1CGcYfCh-g0vPNjcC0f9yc4hfl6eCW-jh",
+    "sha256": "7293ed7c78ec0fa335302c1366189415fff3df0a6073f87b745af1d9e7c783ca"
+  }
+]

@@ -3,7 +3,7 @@
 Frontend Next.js (React + TypeScript) cho phần 3 của đề xuất: người dùng tải ảnh đoạn văn,
 xem khung từng dòng trên ảnh, sửa văn bản nhận dạng, rồi sao chép hoặc tải TXT/JSON.
 
-Hiện web chạy **chế độ mô phỏng**: chưa gọi model. Khung dòng được tìm bằng một thuật toán đơn giản
+Khi chưa cấu hình URL backend, web chạy **chế độ mô phỏng**. Khung dòng được tìm bằng một thuật toán đơn giản
 ngay trên trình duyệt (phân ngưỡng Otsu + chiếu ngang, xem `lib/lineDetect.ts`); văn bản là văn bản
 đúng của ảnh mẫu, hoặc chữ giữ chỗ với ảnh bạn tải lên.
 
@@ -42,10 +42,12 @@ Khởi động lại `npm run dev`. Web sẽ gửi:
 POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
   image  tệp ảnh
   mode   "printed" | "handwritten"
-  model  "crnn" | "transformer" | "sparse_moe"
+  model  "crnn" | "transformer"
 ```
 
-và chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
+API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten`. Frontend có thể lấy danh sách lựa chọn qua `GET /api/v1/models`. Tuỳ chọn Sparse MoE của giao diện demo chỉ dùng với mock. Xem [hợp đồng API](../api/README.md).
+
+Frontend chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
 
 ```json
 {

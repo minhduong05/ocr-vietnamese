@@ -38,14 +38,10 @@ env/
 *.swo
 
 # Datasets & Checkpoints (large files out of Git)
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
+/data/
 
 # Checkpoints and runs
-runs/*
-!runs/.gitkeep
+/runs/
 checkpoints/
 *.pt
 *.pth
@@ -53,16 +49,12 @@ checkpoints/
 *.bin
 
 # Reports / artifacts generated
-reports/results/*
-!reports/results/.gitkeep
-reports/error_gallery/*
-!reports/error_gallery/.gitkeep
+/reports/results/
+/reports/error_gallery/
 
 # System / OS
 .DS_Store
 Thumbs.db
-
-/data/
 
 # Team workflow: generated artifacts/caches stay local.
 /VietHTR-line/
@@ -89,4 +81,7 @@ dist/
 .next/
 
 # OCR evaluation predictions and reference text stay local.
-/OCR_eval_4_models/**/*_test_predictions.csv
+*_test_predictions.csv
+*.part
+*.safetensors
+*.parquet

@@ -1,0 +1,2352 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5862436852250228,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 60,
+          "edits": 4017,
+          "chars": 49354,
+          "word_edits": 2661,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 8.139157920330673,
+          "wer": 23.313474680217276,
+          "exact_match": 8.275862068965518
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 659,
+          "edits": 37492,
+          "chars": 273153,
+          "word_edits": 21631,
+          "words": 65536,
+          "no_eos": 4,
+          "cer": 13.72564094115752,
+          "wer": 33.00628662109375,
+          "exact_match": 10.937759336099585
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 16,
+          "edits": 12080,
+          "chars": 51235,
+          "word_edits": 5968,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 23.57763247779838,
+          "wer": 50.68795651435366,
+          "exact_match": 2.1798365122615806
+        }
+      },
+      "macro_cer": 15.147477113095524,
+      "no_eos": 4
+    },
+    "seconds": 337.91246917599983
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.33772672014398436,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 99,
+          "edits": 3035,
+          "chars": 49354,
+          "word_edits": 2065,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 6.1494509057016655,
+          "wer": 18.091817066760118,
+          "exact_match": 13.655172413793103
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 896,
+          "edits": 29108,
+          "chars": 273153,
+          "word_edits": 17723,
+          "words": 65536,
+          "no_eos": 2,
+          "cer": 10.656298850827191,
+          "wer": 27.04315185546875,
+          "exact_match": 14.87136929460581
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 30,
+          "edits": 9125,
+          "chars": 51235,
+          "word_edits": 4798,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 17.810090758270714,
+          "wer": 40.750806862578564,
+          "exact_match": 4.087193460490464
+        }
+      },
+      "macro_cer": 11.53861350493319,
+      "no_eos": 2
+    },
+    "seconds": 334.38868914500017
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.2710463139026686,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 144,
+          "edits": 2518,
+          "chars": 49354,
+          "word_edits": 1700,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 5.101916764598614,
+          "wer": 14.893989837042229,
+          "exact_match": 19.862068965517242
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1119,
+          "edits": 25792,
+          "chars": 273153,
+          "word_edits": 15766,
+          "words": 65536,
+          "no_eos": 2,
+          "cer": 9.442327193916963,
+          "wer": 24.0570068359375,
+          "exact_match": 18.57261410788382
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 44,
+          "edits": 7776,
+          "chars": 51235,
+          "word_edits": 4086,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 15.177125012198692,
+          "wer": 34.70358416850688,
+          "exact_match": 5.994550408719346
+        }
+      },
+      "macro_cer": 9.90712299023809,
+      "no_eos": 2
+    },
+    "seconds": 336.744130823
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.23204713028828122,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 171,
+          "edits": 2274,
+          "chars": 49354,
+          "word_edits": 1512,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 4.607529278275317,
+          "wer": 13.246889784475206,
+          "exact_match": 23.586206896551722
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1285,
+          "edits": 23243,
+          "chars": 273153,
+          "word_edits": 14549,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 8.509150549325836,
+          "wer": 22.20001220703125,
+          "exact_match": 21.327800829875518
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 53,
+          "edits": 7052,
+          "chars": 51235,
+          "word_edits": 3726,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 13.764028496145214,
+          "wer": 31.645999660268387,
+          "exact_match": 7.220708446866485
+        }
+      },
+      "macro_cer": 8.960236107915456,
+      "no_eos": 1
+    },
+    "seconds": 334.9445650309999
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.20480577195857766,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 195,
+          "edits": 1960,
+          "chars": 49354,
+          "word_edits": 1314,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 3.9713093163674675,
+          "wer": 11.512178026984405,
+          "exact_match": 26.896551724137932
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1400,
+          "edits": 21797,
+          "chars": 273153,
+          "word_edits": 13695,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 7.979776901589951,
+          "wer": 20.89691162109375,
+          "exact_match": 23.236514522821576
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 57,
+          "edits": 6589,
+          "chars": 51235,
+          "word_edits": 3483,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 12.860349370547477,
+          "wer": 29.582130117207406,
+          "exact_match": 7.76566757493188
+        }
+      },
+      "macro_cer": 8.270478529501633,
+      "no_eos": 1
+    },
+    "seconds": 365.6919343310001
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.18421094418507764,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 211,
+          "edits": 1889,
+          "chars": 49354,
+          "word_edits": 1227,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 3.827450662560279,
+          "wer": 10.749956194147538,
+          "exact_match": 29.103448275862068
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1503,
+          "edits": 20515,
+          "chars": 273153,
+          "word_edits": 12936,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 7.510442865353849,
+          "wer": 19.73876953125,
+          "exact_match": 24.946058091286307
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 74,
+          "edits": 5977,
+          "chars": 51235,
+          "word_edits": 3176,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 11.66585342051332,
+          "wer": 26.974689994904026,
+          "exact_match": 10.08174386920981
+        }
+      },
+      "macro_cer": 7.667915649475816,
+      "no_eos": 1
+    },
+    "seconds": 337.91501278099986
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.16765719413923688,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 227,
+          "edits": 1671,
+          "chars": 49354,
+          "word_edits": 1118,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 3.38574381002553,
+          "wer": 9.79498861047836,
+          "exact_match": 31.310344827586206
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1565,
+          "edits": 19655,
+          "chars": 273153,
+          "word_edits": 12570,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 7.195601000172065,
+          "wer": 19.1802978515625,
+          "exact_match": 25.975103734439834
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 72,
+          "edits": 5655,
+          "chars": 51235,
+          "word_edits": 3057,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 11.037376793207768,
+          "wer": 25.963988449125193,
+          "exact_match": 9.809264305177111
+        }
+      },
+      "macro_cer": 7.206240534468454,
+      "no_eos": 1
+    },
+    "seconds": 338.9653022329994
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.1537504961883147,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 241,
+          "edits": 1641,
+          "chars": 49354,
+          "word_edits": 1037,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 3.324958463346436,
+          "wer": 9.085333800595759,
+          "exact_match": 33.241379310344826
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1647,
+          "edits": 19471,
+          "chars": 273153,
+          "word_edits": 12244,
+          "words": 65536,
+          "no_eos": 2,
+          "cer": 7.1282394848308455,
+          "wer": 18.682861328125,
+          "exact_match": 27.33609958506224
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 76,
+          "edits": 5528,
+          "chars": 51235,
+          "word_edits": 2924,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 10.789499365668,
+          "wer": 24.834380839137083,
+          "exact_match": 10.354223433242506
+        }
+      },
+      "macro_cer": 7.080899104615093,
+      "no_eos": 2
+    },
+    "seconds": 342.8717743270008
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.14179669803892386,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 252,
+          "edits": 1546,
+          "chars": 49354,
+          "word_edits": 993,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 3.132471532195972,
+          "wer": 8.699842298931138,
+          "exact_match": 34.758620689655174
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1703,
+          "edits": 18646,
+          "chars": 273153,
+          "word_edits": 11875,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.826210951371576,
+          "wer": 18.11981201171875,
+          "exact_match": 28.265560165975103
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 85,
+          "edits": 5167,
+          "chars": 51235,
+          "word_edits": 2755,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 10.08490289840929,
+          "wer": 23.399014778325125,
+          "exact_match": 11.580381471389646
+        }
+      },
+      "macro_cer": 6.681195127325612,
+      "no_eos": 1
+    },
+    "seconds": 366.3206576729999
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.13127576822855627,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 266,
+          "edits": 1481,
+          "chars": 49354,
+          "word_edits": 941,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 3.000769947724602,
+          "wer": 8.244261433327493,
+          "exact_match": 36.689655172413794
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1711,
+          "edits": 18045,
+          "chars": 273153,
+          "word_edits": 11638,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.606187740936399,
+          "wer": 17.7581787109375,
+          "exact_match": 28.398340248962654
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 88,
+          "edits": 5100,
+          "chars": 51235,
+          "word_edits": 2713,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 9.954132916951302,
+          "wer": 23.0422965856973,
+          "exact_match": 11.989100817438691
+        }
+      },
+      "macro_cer": 6.520363535204101,
+      "no_eos": 1
+    },
+    "seconds": 332.9386497969999
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.12173696314840078,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 273,
+          "edits": 1426,
+          "chars": 49354,
+          "word_edits": 907,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.8893301454795965,
+          "wer": 7.946381636586648,
+          "exact_match": 37.6551724137931
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1787,
+          "edits": 17251,
+          "chars": 273153,
+          "word_edits": 11231,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 6.3155081584313555,
+          "wer": 17.13714599609375,
+          "exact_match": 29.6597510373444
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 91,
+          "edits": 4953,
+          "chars": 51235,
+          "word_edits": 2635,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 9.667219674050942,
+          "wer": 22.379819942245625,
+          "exact_match": 12.397820163487738
+        }
+      },
+      "macro_cer": 6.290685992653965,
+      "no_eos": 0
+    },
+    "seconds": 332.4716054010005
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.11324886204862696,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 297,
+          "edits": 1375,
+          "chars": 49354,
+          "word_edits": 861,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.7859950561251368,
+          "wer": 7.54336779393727,
+          "exact_match": 40.96551724137931
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1769,
+          "edits": 17226,
+          "chars": 273153,
+          "word_edits": 11180,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 6.306355778629559,
+          "wer": 17.059326171875,
+          "exact_match": 29.360995850622405
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 107,
+          "edits": 4887,
+          "chars": 51235,
+          "word_edits": 2542,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 9.538401483360984,
+          "wer": 21.589943944284016,
+          "exact_match": 14.577656675749319
+        }
+      },
+      "macro_cer": 6.210250772705226,
+      "no_eos": 0
+    },
+    "seconds": 333.4229614770002
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.10566467194374443,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 293,
+          "edits": 1327,
+          "chars": 49354,
+          "word_edits": 831,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.6887385014385865,
+          "wer": 7.280532679165937,
+          "exact_match": 40.41379310344828
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1828,
+          "edits": 17156,
+          "chars": 273153,
+          "word_edits": 11072,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.28072911518453,
+          "wer": 16.89453125,
+          "exact_match": 30.3402489626556
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 112,
+          "edits": 4801,
+          "chars": 51235,
+          "word_edits": 2520,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 9.370547477310433,
+          "wer": 21.40309155766944,
+          "exact_match": 15.258855585831062
+        }
+      },
+      "macro_cer": 6.113338364644517,
+      "no_eos": 1
+    },
+    "seconds": 363.8634082110002
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.09864433562886438,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 310,
+          "edits": 1242,
+          "chars": 49354,
+          "word_edits": 787,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.516513352514487,
+          "wer": 6.895041177501314,
+          "exact_match": 42.758620689655174
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1856,
+          "edits": 16874,
+          "chars": 273153,
+          "word_edits": 10876,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.177490271020271,
+          "wer": 16.595458984375,
+          "exact_match": 30.804979253112034
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 114,
+          "edits": 4551,
+          "chars": 51235,
+          "word_edits": 2411,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.882599785303016,
+          "wer": 20.477322914897233,
+          "exact_match": 15.53133514986376
+        }
+      },
+      "macro_cer": 5.858867802945924,
+      "no_eos": 1
+    },
+    "seconds": 331.2776879309995
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.09203572441909524,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 300,
+          "edits": 1296,
+          "chars": 49354,
+          "word_edits": 807,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.625926976536856,
+          "wer": 7.07026458734887,
+          "exact_match": 41.37931034482759
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1890,
+          "edits": 16720,
+          "chars": 273153,
+          "word_edits": 10826,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.121111611441207,
+          "wer": 16.5191650390625,
+          "exact_match": 31.369294605809127
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 114,
+          "edits": 4583,
+          "chars": 51235,
+          "word_edits": 2405,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.945057089879965,
+          "wer": 20.426363173093257,
+          "exact_match": 15.53133514986376
+        }
+      },
+      "macro_cer": 5.897365225952676,
+      "no_eos": 1
+    },
+    "seconds": 332.07453324699964
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.0859855301087833,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 316,
+          "edits": 1217,
+          "chars": 49354,
+          "word_edits": 773,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.4658588969485757,
+          "wer": 6.772384790608025,
+          "exact_match": 43.58620689655172
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1867,
+          "edits": 16697,
+          "chars": 273153,
+          "word_edits": 10797,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.112691422023555,
+          "wer": 16.47491455078125,
+          "exact_match": 30.987551867219917
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 119,
+          "edits": 4363,
+          "chars": 51235,
+          "word_edits": 2323,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.515663120913437,
+          "wer": 19.729913368438933,
+          "exact_match": 16.212534059945504
+        }
+      },
+      "macro_cer": 5.698071146628522,
+      "no_eos": 1
+    },
+    "seconds": 332.6004398489995
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.08039530691585063,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 324,
+          "edits": 1195,
+          "chars": 49354,
+          "word_edits": 763,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.4212829760505734,
+          "wer": 6.684773085684247,
+          "exact_match": 44.689655172413794
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1895,
+          "edits": 16417,
+          "chars": 273153,
+          "word_edits": 10757,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.010184768243438,
+          "wer": 16.41387939453125,
+          "exact_match": 31.452282157676347
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 121,
+          "edits": 4317,
+          "chars": 51235,
+          "word_edits": 2283,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.425880745584074,
+          "wer": 19.390181756412435,
+          "exact_match": 16.4850136239782
+        }
+      },
+      "macro_cer": 5.619116163292695,
+      "no_eos": 1
+    },
+    "seconds": 373.7376563229991
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.07530301502370361,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 322,
+          "edits": 1153,
+          "chars": 49354,
+          "word_edits": 742,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.3361834906998418,
+          "wer": 6.500788505344314,
+          "exact_match": 44.41379310344828
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1899,
+          "edits": 16436,
+          "chars": 273153,
+          "word_edits": 10678,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 6.017140576892803,
+          "wer": 16.2933349609375,
+          "exact_match": 31.518672199170126
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 136,
+          "edits": 4167,
+          "chars": 51235,
+          "word_edits": 2211,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.133112130379624,
+          "wer": 18.778664854764735,
+          "exact_match": 18.52861035422343
+        }
+      },
+      "macro_cer": 5.495478732657422,
+      "no_eos": 1
+    },
+    "seconds": 332.55997826599923
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.070601600051592,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 328,
+          "edits": 1159,
+          "chars": 49354,
+          "word_edits": 729,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.348340560035661,
+          "wer": 6.386893288943403,
+          "exact_match": 45.241379310344826
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1877,
+          "edits": 16335,
+          "chars": 273153,
+          "word_edits": 10683,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.980164962493547,
+          "wer": 16.30096435546875,
+          "exact_match": 31.153526970954356
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 130,
+          "edits": 4191,
+          "chars": 51235,
+          "word_edits": 2240,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.179955108812335,
+          "wer": 19.024970273483948,
+          "exact_match": 17.71117166212534
+        }
+      },
+      "macro_cer": 5.50282021044718,
+      "no_eos": 1
+    },
+    "seconds": 334.25993215699964
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.06599837088939728,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 333,
+          "edits": 1126,
+          "chars": 49354,
+          "word_edits": 707,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.2814766786886573,
+          "wer": 6.194147538111092,
+          "exact_match": 45.93103448275862
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1905,
+          "edits": 16005,
+          "chars": 273153,
+          "word_edits": 10527,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.85935354910984,
+          "wer": 16.06292724609375,
+          "exact_match": 31.61825726141079
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 127,
+          "edits": 4148,
+          "chars": 51235,
+          "word_edits": 2209,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 8.09602810578706,
+          "wer": 18.761678274163412,
+          "exact_match": 17.302452316076295
+        }
+      },
+      "macro_cer": 5.412286111195185,
+      "no_eos": 1
+    },
+    "seconds": 332.413443428999
+  },
+  {
+    "epoch": 21,
+    "train_loss": 0.061986920003820854,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 339,
+          "edits": 1139,
+          "chars": 49354,
+          "word_edits": 704,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.3078169955829315,
+          "wer": 6.167864026633958,
+          "exact_match": 46.758620689655174
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1935,
+          "edits": 15945,
+          "chars": 273153,
+          "word_edits": 10437,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.837387837585529,
+          "wer": 15.92559814453125,
+          "exact_match": 32.11618257261411
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 141,
+          "edits": 4053,
+          "chars": 51235,
+          "word_edits": 2151,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.910607982824241,
+          "wer": 18.26906743672499,
+          "exact_match": 19.20980926430518
+        }
+      },
+      "macro_cer": 5.3519376053309005,
+      "no_eos": 1
+    },
+    "seconds": 374.8501383870007
+  },
+  {
+    "epoch": 22,
+    "train_loss": 0.05813520483307727,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 336,
+          "edits": 1219,
+          "chars": 49354,
+          "word_edits": 736,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.4699112533938483,
+          "wer": 6.448221482390047,
+          "exact_match": 46.3448275862069
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1943,
+          "edits": 15877,
+          "chars": 273153,
+          "word_edits": 10497,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.812493364524643,
+          "wer": 16.01715087890625,
+          "exact_match": 32.24896265560166
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 136,
+          "edits": 4030,
+          "chars": 51235,
+          "word_edits": 2138,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.865716795159559,
+          "wer": 18.158654662816375,
+          "exact_match": 18.52861035422343
+        }
+      },
+      "macro_cer": 5.382707137692684,
+      "no_eos": 0
+    },
+    "seconds": 333.3772684120013
+  },
+  {
+    "epoch": 23,
+    "train_loss": 0.05411069526076734,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 349,
+          "edits": 1113,
+          "chars": 49354,
+          "word_edits": 689,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.2551363617943836,
+          "wer": 6.0364464692482915,
+          "exact_match": 48.13793103448276
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1940,
+          "edits": 15882,
+          "chars": 273153,
+          "word_edits": 10480,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.814323840485003,
+          "wer": 15.9912109375,
+          "exact_match": 32.19917012448133
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 144,
+          "edits": 3931,
+          "chars": 51235,
+          "word_edits": 2086,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.672489509124622,
+          "wer": 17.717003567181926,
+          "exact_match": 19.618528610354222
+        }
+      },
+      "macro_cer": 5.247316570468003,
+      "no_eos": 0
+    },
+    "seconds": 336.13610245999917
+  },
+  {
+    "epoch": 24,
+    "train_loss": 0.051054020181334946,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 348,
+          "edits": 1078,
+          "chars": 49354,
+          "word_edits": 671,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.184220124002107,
+          "wer": 5.878745400385491,
+          "exact_match": 48.0
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1939,
+          "edits": 15949,
+          "chars": 273153,
+          "word_edits": 10434,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.838852218353816,
+          "wer": 15.9210205078125,
+          "exact_match": 32.18257261410788
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 148,
+          "edits": 3961,
+          "chars": 51235,
+          "word_edits": 2083,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.731043232165512,
+          "wer": 17.69152369627994,
+          "exact_match": 20.16348773841962
+        }
+      },
+      "macro_cer": 5.251371858173812,
+      "no_eos": 1
+    },
+    "seconds": 338.1078155089999
+  },
+  {
+    "epoch": 25,
+    "train_loss": 0.04760277332980664,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 354,
+          "edits": 1098,
+          "chars": 49354,
+          "word_edits": 664,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.2247436884548364,
+          "wer": 5.817417206938847,
+          "exact_match": 48.827586206896555
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1957,
+          "edits": 15833,
+          "chars": 273153,
+          "word_edits": 10415,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.796385176073483,
+          "wer": 15.89202880859375,
+          "exact_match": 32.481327800829874
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 148,
+          "edits": 3978,
+          "chars": 51235,
+          "word_edits": 2096,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.764223675222016,
+          "wer": 17.80193647018855,
+          "exact_match": 20.16348773841962
+        }
+      },
+      "macro_cer": 5.261784179916778,
+      "no_eos": 1
+    },
+    "seconds": 356.3779165579999
+  },
+  {
+    "epoch": 26,
+    "train_loss": 0.04484941116885602,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 358,
+          "edits": 1025,
+          "chars": 49354,
+          "word_edits": 639,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.0768326782023747,
+          "wer": 5.598387944629403,
+          "exact_match": 49.37931034482759
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1978,
+          "edits": 15879,
+          "chars": 273153,
+          "word_edits": 10370,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.8132255549087875,
+          "wer": 15.8233642578125,
+          "exact_match": 32.829875518672196
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 152,
+          "edits": 3909,
+          "chars": 51235,
+          "word_edits": 2068,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.629550112227969,
+          "wer": 17.56412434177,
+          "exact_match": 20.708446866485012
+        }
+      },
+      "macro_cer": 5.17320278177971,
+      "no_eos": 1
+    },
+    "seconds": 338.99774223299937
+  },
+  {
+    "epoch": 27,
+    "train_loss": 0.04205486142800125,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 358,
+          "edits": 1060,
+          "chars": 49354,
+          "word_edits": 644,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.147748915994651,
+          "wer": 5.642193797091291,
+          "exact_match": 49.37931034482759
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1956,
+          "edits": 15614,
+          "chars": 273153,
+          "word_edits": 10333,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.7162103290097495,
+          "wer": 15.76690673828125,
+          "exact_match": 32.46473029045643
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 155,
+          "edits": 3793,
+          "chars": 51235,
+          "word_edits": 2027,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.403142383136528,
+          "wer": 17.21589943944284,
+          "exact_match": 21.11716621253406
+        }
+      },
+      "macro_cer": 5.089033876046976,
+      "no_eos": 0
+    },
+    "seconds": 359.85875236100037
+  },
+  {
+    "epoch": 28,
+    "train_loss": 0.039614494125110686,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 374,
+          "edits": 1004,
+          "chars": 49354,
+          "word_edits": 616,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.034282935527009,
+          "wer": 5.396881023304713,
+          "exact_match": 51.58620689655172
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1979,
+          "edits": 15606,
+          "chars": 273153,
+          "word_edits": 10298,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.7132815674731745,
+          "wer": 15.7135009765625,
+          "exact_match": 32.84647302904564
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 153,
+          "edits": 3905,
+          "chars": 51235,
+          "word_edits": 2052,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.62174294915585,
+          "wer": 17.4282316969594,
+          "exact_match": 20.844686648501362
+        }
+      },
+      "macro_cer": 5.123102484052011,
+      "no_eos": 0
+    },
+    "seconds": 339.845660676001
+  },
+  {
+    "epoch": 29,
+    "train_loss": 0.03718603894317217,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 376,
+          "edits": 970,
+          "chars": 49354,
+          "word_edits": 598,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.9653928759573691,
+          "wer": 5.239179954441913,
+          "exact_match": 51.86206896551724
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1963,
+          "edits": 15638,
+          "chars": 273153,
+          "word_edits": 10364,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.724996613619473,
+          "wer": 15.814208984375,
+          "exact_match": 32.58091286307054
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 149,
+          "edits": 3762,
+          "chars": 51235,
+          "word_edits": 2000,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.342636869327608,
+          "wer": 16.986580601324953,
+          "exact_match": 20.29972752043597
+        }
+      },
+      "macro_cer": 5.011008786301484,
+      "no_eos": 0
+    },
+    "seconds": 335.46519766599886
+  },
+  {
+    "epoch": 30,
+    "train_loss": 0.03485682908064702,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 363,
+          "edits": 1037,
+          "chars": 49354,
+          "word_edits": 637,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.1011468168740124,
+          "wer": 5.580865603644647,
+          "exact_match": 50.06896551724138
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1973,
+          "edits": 15498,
+          "chars": 273153,
+          "word_edits": 10280,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.673743286729415,
+          "wer": 15.68603515625,
+          "exact_match": 32.74688796680498
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 149,
+          "edits": 3728,
+          "chars": 51235,
+          "word_edits": 1949,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.2762759832146,
+          "wer": 16.553422795991168,
+          "exact_match": 20.29972752043597
+        }
+      },
+      "macro_cer": 5.017055362272676,
+      "no_eos": 0
+    },
+    "seconds": 336.98117304300104
+  },
+  {
+    "epoch": 31,
+    "train_loss": 0.032628178554135384,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 366,
+          "edits": 1170,
+          "chars": 49354,
+          "word_edits": 654,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.370628520484662,
+          "wer": 5.729805502015069,
+          "exact_match": 50.48275862068966
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1954,
+          "edits": 15700,
+          "chars": 273153,
+          "word_edits": 10364,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.747694515527928,
+          "wer": 15.814208984375,
+          "exact_match": 32.43153526970954
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 164,
+          "edits": 3700,
+          "chars": 51235,
+          "word_edits": 1959,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.221625841709769,
+          "wer": 16.638355698997792,
+          "exact_match": 22.3433242506812
+        }
+      },
+      "macro_cer": 5.11331629257412,
+      "no_eos": 0
+    },
+    "seconds": 369.8353791919999
+  },
+  {
+    "epoch": 32,
+    "train_loss": 0.030849798510012554,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 371,
+          "edits": 967,
+          "chars": 49354,
+          "word_edits": 600,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.9593143412894598,
+          "wer": 5.256702295426669,
+          "exact_match": 51.172413793103445
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1963,
+          "edits": 15794,
+          "chars": 273153,
+          "word_edits": 10400,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.782107463582681,
+          "wer": 15.869140625,
+          "exact_match": 32.58091286307054
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 157,
+          "edits": 3816,
+          "chars": 51235,
+          "word_edits": 1981,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.44803357080121,
+          "wer": 16.825208085612367,
+          "exact_match": 21.38964577656676
+        }
+      },
+      "macro_cer": 5.063151791891117,
+      "no_eos": 0
+    },
+    "seconds": 340.07133526100006
+  },
+  {
+    "epoch": 33,
+    "train_loss": 0.029088803908822847,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 379,
+          "edits": 945,
+          "chars": 49354,
+          "word_edits": 585,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.9147384203914577,
+          "wer": 5.125284738041002,
+          "exact_match": 52.275862068965516
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 2001,
+          "edits": 15490,
+          "chars": 273153,
+          "word_edits": 10229,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.67081452519284,
+          "wer": 15.60821533203125,
+          "exact_match": 33.211618257261414
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 162,
+          "edits": 3644,
+          "chars": 51235,
+          "word_edits": 1942,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.112325558700108,
+          "wer": 16.49396976388653,
+          "exact_match": 22.070844686648503
+        }
+      },
+      "macro_cer": 4.899292834761469,
+      "no_eos": 0
+    },
+    "seconds": 340.00862081099876
+  },
+  {
+    "epoch": 34,
+    "train_loss": 0.027365733571236187,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 386,
+          "edits": 943,
+          "chars": 49354,
+          "word_edits": 592,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.9106860639461847,
+          "wer": 5.186612931487646,
+          "exact_match": 53.241379310344826
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1992,
+          "edits": 15524,
+          "chars": 273153,
+          "word_edits": 10241,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.6832617617232835,
+          "wer": 15.62652587890625,
+          "exact_match": 33.06224066390042
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 163,
+          "edits": 3682,
+          "chars": 51235,
+          "word_edits": 1909,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.186493607885235,
+          "wer": 16.213691183964666,
+          "exact_match": 22.20708446866485
+        }
+      },
+      "macro_cer": 4.926813811184901,
+      "no_eos": 0
+    },
+    "seconds": 339.0879617720002
+  },
+  {
+    "epoch": 35,
+    "train_loss": 0.02597465845626942,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 399,
+          "edits": 933,
+          "chars": 49354,
+          "word_edits": 569,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.89042428171982,
+          "wer": 4.985106010162958,
+          "exact_match": 55.03448275862069
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1969,
+          "edits": 15614,
+          "chars": 273153,
+          "word_edits": 10293,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.7162103290097495,
+          "wer": 15.70587158203125,
+          "exact_match": 32.6804979253112
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 175,
+          "edits": 3531,
+          "chars": 51235,
+          "word_edits": 1872,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.891773201912755,
+          "wer": 15.899439442840157,
+          "exact_match": 23.841961852861036
+        }
+      },
+      "macro_cer": 4.832802604214108,
+      "no_eos": 0
+    },
+    "seconds": 370.8602051130001
+  },
+  {
+    "epoch": 36,
+    "train_loss": 0.024416503668016648,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 385,
+          "edits": 961,
+          "chars": 49354,
+          "word_edits": 572,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.947157271953641,
+          "wer": 5.011389521640091,
+          "exact_match": 53.10344827586207
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1978,
+          "edits": 15745,
+          "chars": 273153,
+          "word_edits": 10286,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.76416879917116,
+          "wer": 15.6951904296875,
+          "exact_match": 32.829875518672196
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 177,
+          "edits": 3733,
+          "chars": 51235,
+          "word_edits": 1918,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.2860349370547475,
+          "wer": 16.29013079667063,
+          "exact_match": 24.114441416893733
+        }
+      },
+      "macro_cer": 4.99912033605985,
+      "no_eos": 1
+    },
+    "seconds": 341.0496228840002
+  },
+  {
+    "epoch": 37,
+    "train_loss": 0.02331903312072039,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 387,
+          "edits": 929,
+          "chars": 49354,
+          "word_edits": 567,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.8823195688292742,
+          "wer": 4.967583669178202,
+          "exact_match": 53.37931034482759
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1981,
+          "edits": 15749,
+          "chars": 273153,
+          "word_edits": 10332,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.765633179939448,
+          "wer": 15.765380859375,
+          "exact_match": 32.87966804979253
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 170,
+          "edits": 3524,
+          "chars": 51235,
+          "word_edits": 1862,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.878110666536547,
+          "wer": 15.814506539833532,
+          "exact_match": 23.160762942779293
+        }
+      },
+      "macro_cer": 4.84202113843509,
+      "no_eos": 1
+    },
+    "seconds": 341.1798313119998
+  },
+  {
+    "epoch": 38,
+    "train_loss": 0.022081073720756173,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 374,
+          "edits": 1017,
+          "chars": 49354,
+          "word_edits": 602,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 2.060623252421283,
+          "wer": 5.274224636411424,
+          "exact_match": 51.58620689655172
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1978,
+          "edits": 15371,
+          "chars": 273153,
+          "word_edits": 10239,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.627249197336291,
+          "wer": 15.62347412109375,
+          "exact_match": 32.829875518672196
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 177,
+          "edits": 3444,
+          "chars": 51235,
+          "word_edits": 1844,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.721967405094174,
+          "wer": 15.661627314421606,
+          "exact_match": 24.114441416893733
+        }
+      },
+      "macro_cer": 4.80327995161725,
+      "no_eos": 0
+    },
+    "seconds": 338.80456025700005
+  },
+  {
+    "epoch": 39,
+    "train_loss": 0.020782942308147492,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 397,
+          "edits": 916,
+          "chars": 49354,
+          "word_edits": 546,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.8559792519350002,
+          "wer": 4.783599088838269,
+          "exact_match": 54.758620689655174
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1974,
+          "edits": 15585,
+          "chars": 273153,
+          "word_edits": 10263,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.7055935684396655,
+          "wer": 15.66009521484375,
+          "exact_match": 32.76348547717842
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 166,
+          "edits": 3556,
+          "chars": 51235,
+          "word_edits": 1889,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.940567971113497,
+          "wer": 16.043825377951418,
+          "exact_match": 22.615803814713896
+        }
+      },
+      "macro_cer": 4.834046930496054,
+      "no_eos": 1
+    },
+    "seconds": 368.5885128789996
+  },
+  {
+    "epoch": 40,
+    "train_loss": 0.01979423451141916,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 398,
+          "edits": 950,
+          "chars": 49354,
+          "word_edits": 569,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.92486931150464,
+          "wer": 4.985106010162958,
+          "exact_match": 54.89655172413793
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1989,
+          "edits": 15282,
+          "chars": 273153,
+          "word_edits": 10157,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.594666725241898,
+          "wer": 15.49835205078125,
+          "exact_match": 33.01244813278009
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 170,
+          "edits": 3540,
+          "chars": 51235,
+          "word_edits": 1859,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.909339318825022,
+          "wer": 15.789026668931545,
+          "exact_match": 23.160762942779293
+        }
+      },
+      "macro_cer": 4.809625118523853,
+      "no_eos": 0
+    },
+    "seconds": 338.40113075800036
+  },
+  {
+    "epoch": 41,
+    "train_loss": 0.018766035355884305,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 410,
+          "edits": 907,
+          "chars": 49354,
+          "word_edits": 538,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.837743647931272,
+          "wer": 4.713509724899247,
+          "exact_match": 56.55172413793103
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1995,
+          "edits": 15231,
+          "chars": 273153,
+          "word_edits": 10125,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.575995870446233,
+          "wer": 15.44952392578125,
+          "exact_match": 33.11203319502075
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 177,
+          "edits": 3479,
+          "chars": 51235,
+          "word_edits": 1830,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.7902800819752125,
+          "wer": 15.542721250212333,
+          "exact_match": 24.114441416893733
+        }
+      },
+      "macro_cer": 4.734673200117572,
+      "no_eos": 0
+    },
+    "seconds": 340.517954343999
+  },
+  {
+    "epoch": 42,
+    "train_loss": 0.01797950973779864,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 397,
+          "edits": 871,
+          "chars": 49354,
+          "word_edits": 532,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.7648012319163593,
+          "wer": 4.66094270194498,
+          "exact_match": 54.758620689655174
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 2002,
+          "edits": 15406,
+          "chars": 273153,
+          "word_edits": 10273,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.640062529058806,
+          "wer": 15.67535400390625,
+          "exact_match": 33.22821576763486
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 165,
+          "edits": 3400,
+          "chars": 51235,
+          "word_edits": 1817,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.636088611300869,
+          "wer": 15.43230847630372,
+          "exact_match": 22.47956403269755
+        }
+      },
+      "macro_cer": 4.680317457425345,
+      "no_eos": 0
+    },
+    "seconds": 337.44551233899983
+  },
+  {
+    "epoch": 43,
+    "train_loss": 0.017183591957674313,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 395,
+          "edits": 933,
+          "chars": 49354,
+          "word_edits": 554,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.89042428171982,
+          "wer": 4.853688452777291,
+          "exact_match": 54.48275862068966
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1986,
+          "edits": 15477,
+          "chars": 273153,
+          "word_edits": 10224,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.666055287695906,
+          "wer": 15.6005859375,
+          "exact_match": 32.96265560165975
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 170,
+          "edits": 3532,
+          "chars": 51235,
+          "word_edits": 1861,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.893724992680784,
+          "wer": 15.80601324953287,
+          "exact_match": 23.160762942779293
+        }
+      },
+      "macro_cer": 4.816734854032171,
+      "no_eos": 0
+    },
+    "seconds": 371.40561150699796
+  },
+  {
+    "epoch": 44,
+    "train_loss": 0.016258134374264335,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 404,
+          "edits": 891,
+          "chars": 49354,
+          "word_edits": 542,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.8053247963690886,
+          "wer": 4.748554406868758,
+          "exact_match": 55.724137931034484
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1997,
+          "edits": 15425,
+          "chars": 273153,
+          "word_edits": 10176,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.647018337708171,
+          "wer": 15.52734375,
+          "exact_match": 33.14522821576764
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 168,
+          "edits": 3421,
+          "chars": 51235,
+          "word_edits": 1810,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.677076217429492,
+          "wer": 15.372855444199082,
+          "exact_match": 22.888283378746593
+        }
+      },
+      "macro_cer": 4.70980645050225,
+      "no_eos": 0
+    },
+    "seconds": 337.2079979560003
+  },
+  {
+    "epoch": 45,
+    "train_loss": 0.01570557405525095,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 399,
+          "edits": 913,
+          "chars": 49354,
+          "word_edits": 552,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.8499007172670907,
+          "wer": 4.836166111792536,
+          "exact_match": 55.03448275862069
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1970,
+          "edits": 15353,
+          "chars": 273153,
+          "word_edits": 10128,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.620659483878998,
+          "wer": 15.4541015625,
+          "exact_match": 32.697095435684645
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 180,
+          "edits": 3353,
+          "chars": 51235,
+          "word_edits": 1775,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.544354445203474,
+          "wer": 15.075590283675895,
+          "exact_match": 24.52316076294278
+        }
+      },
+      "macro_cer": 4.671638215449854,
+      "no_eos": 0
+    },
+    "seconds": 339.3625369479996
+  },
+  {
+    "epoch": 46,
+    "train_loss": 0.014974132276230985,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 414,
+          "edits": 863,
+          "chars": 49354,
+          "word_edits": 506,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.7485918061352677,
+          "wer": 4.433152269143157,
+          "exact_match": 57.10344827586207
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1984,
+          "edits": 15202,
+          "chars": 273153,
+          "word_edits": 10038,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.56537910987615,
+          "wer": 15.3167724609375,
+          "exact_match": 32.92946058091286
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 182,
+          "edits": 3439,
+          "chars": 51235,
+          "word_edits": 1787,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.712208451254026,
+          "wer": 15.177509767283846,
+          "exact_match": 24.795640326975477
+        }
+      },
+      "macro_cer": 4.675393122421815,
+      "no_eos": 0
+    },
+    "seconds": 338.60079647599923
+  },
+  {
+    "epoch": 47,
+    "train_loss": 0.014435188139803212,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 413,
+          "edits": 900,
+          "chars": 49354,
+          "word_edits": 543,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.8235604003728167,
+          "wer": 4.757315577361135,
+          "exact_match": 56.96551724137931
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1987,
+          "edits": 15586,
+          "chars": 273153,
+          "word_edits": 10301,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.705959663631737,
+          "wer": 15.71807861328125,
+          "exact_match": 32.97925311203319
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 173,
+          "edits": 3604,
+          "chars": 51235,
+          "word_edits": 1873,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 7.034253927978921,
+          "wer": 15.907932733140818,
+          "exact_match": 23.569482288828336
+        }
+      },
+      "macro_cer": 4.854591330661158,
+      "no_eos": 0
+    },
+    "seconds": 385.03895128800286
+  },
+  {
+    "epoch": 48,
+    "train_loss": 0.01389883696873175,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 415,
+          "edits": 1139,
+          "chars": 49354,
+          "word_edits": 599,
+          "words": 11414,
+          "no_eos": 1,
+          "cer": 2.3078169955829315,
+          "wer": 5.247941124934291,
+          "exact_match": 57.241379310344826
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 2019,
+          "edits": 15219,
+          "chars": 273153,
+          "word_edits": 10100,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.571602728141372,
+          "wer": 15.411376953125,
+          "exact_match": 33.510373443983404
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 160,
+          "edits": 3461,
+          "chars": 51235,
+          "word_edits": 1848,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.755147848150679,
+          "wer": 15.695600475624257,
+          "exact_match": 21.798365122615802
+        }
+      },
+      "macro_cer": 4.878189190624994,
+      "no_eos": 1
+    },
+    "seconds": 344.05626695200044
+  },
+  {
+    "epoch": 49,
+    "train_loss": 0.013307303207619515,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 400,
+          "edits": 882,
+          "chars": 49354,
+          "word_edits": 532,
+          "words": 11414,
+          "no_eos": 0,
+          "cer": 1.7870891923653605,
+          "wer": 4.66094270194498,
+          "exact_match": 55.172413793103445
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 2002,
+          "edits": 15504,
+          "chars": 273153,
+          "word_edits": 10230,
+          "words": 65536,
+          "no_eos": 1,
+          "cer": 5.675939857881846,
+          "wer": 15.6097412109375,
+          "exact_match": 33.22821576763486
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 171,
+          "edits": 3419,
+          "chars": 51235,
+          "word_edits": 1794,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.673172635893432,
+          "wer": 15.236962799388483,
+          "exact_match": 23.29700272479564
+        }
+      },
+      "macro_cer": 4.712067228713546,
+      "no_eos": 1
+    },
+    "seconds": 342.0745875249995
+  },
+  {
+    "epoch": 50,
+    "train_loss": 0.012665903033459616,
+    "handwriting": {
+      "per_source": {
+        "uit_hwdb": {
+          "n": 725,
+          "exact": 400,
+          "edits": 1193,
+          "chars": 49354,
+          "word_edits": 598,
+          "words": 11414,
+          "no_eos": 1,
+          "cer": 2.4172306196053004,
+          "wer": 5.239179954441913,
+          "exact_match": 55.172413793103445
+        },
+        "viet_htr": {
+          "n": 6025,
+          "exact": 1956,
+          "edits": 15409,
+          "chars": 273153,
+          "word_edits": 10241,
+          "words": 65536,
+          "no_eos": 0,
+          "cer": 5.641160814635022,
+          "wer": 15.62652587890625,
+          "exact_match": 32.46473029045643
+        },
+        "inkdata": {
+          "n": 734,
+          "exact": 168,
+          "edits": 3461,
+          "chars": 51235,
+          "word_edits": 1799,
+          "words": 11774,
+          "no_eos": 0,
+          "cer": 6.755147848150679,
+          "wer": 15.279429250891795,
+          "exact_match": 22.888283378746593
+        }
+      },
+      "macro_cer": 4.9378464274636675,
+      "no_eos": 1
+    },
+    "seconds": 340.6962054409996
+  }
+]

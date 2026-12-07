@@ -1,46 +1,86 @@
 # Nhóm 11 · OCR tiếng Việt
 
-Dự án nhận dạng văn bản từ ảnh dòng chữ. Phase 1 huấn luyện bốn model từ đầu trên chữ in. Phase 2 full fine-tune CRNN và Transformer OCR trên chữ viết tay.
+Phase 1 huấn luyện và đánh giá bốn model nhận dạng dòng chữ in. Phase 2 full fine-tune CRNN và Transformer OCR trên chữ viết tay, rồi đưa hai phiên bản của mỗi kiến trúc vào pipeline nhận dạng ảnh trang. [Google Drive của nhóm](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=drive_link) · [GitHub](https://github.com/minhduong05/ocr-vietnamese)
 
-## Phase 1 · So sánh bốn model chữ in
+## Chạy API cho frontend
 
-| Model | Notebook train từ đầu | CER Stage 1 ↓ | CER External 25k ↓ | WER External 25k ↓ | Dòng đúng External 25k ↑ |
-| --- | --- | ---: | ---: | ---: | ---: |
-| CRNN | [Colab trên Drive](https://drive.google.com/file/d/1ahz6xd5UTnRa34A0kZO2eP08ogfbGxi2/view) | **0,51%** | **6,38%** | 15,09% | 72,21% |
-| Transformer OCR | [Colab trên Drive](https://drive.google.com/file/d/1UuXzTuopPMGEq1TwzwInaeVNm_9VfQhn/view) | 11,05% | 8,74% | **12,78%** | **76,72%** |
-| MoE + Auxiliary CTC | [Kaggle](notebooks/Pipeline%20B%20-%20Auxiliary%20CTC%20-%20Kaggle%20Offline.ipynb) | 9,68% | 9,59% | 15,93% | 71,64% |
-| MoE + Position Attention | [Kaggle](notebooks/Pipeline%20B%20-%20Position%20Attention%20-%20Kaggle%20Offline.ipynb) | 13,52% | 10,53% | 17,05% | 69,68% |
-
-Các điểm lấy từ dòng `all` của hai bảng test. CRNN đứng đầu theo CER trên External 25k. Transformer OCR đứng đầu theo WER và tỷ lệ đúng nguyên dòng trên tập này. Đây là cơ sở chọn hai model cho Phase 2. [Bảng Stage 1](OCR_eval_4_models/20261130_202307_259488/stage1/comparison_test.csv) · [Bảng External 25k](OCR_eval_4_models/20261130_202307_259488/external_25k/comparison_test.csv)
-
-- Chạy lại đánh giá bốn checkpoint bằng [notebook Colab T4](notebooks/Test%204%20OCR%20Models%20-%20Colab%20T4.ipynb) hoặc [notebook Kaggle offline](notebooks/Compare%204%20OCR%20Models%20-%20Kaggle%20Offline.ipynb).
-- Đối chiếu epoch, đường dẫn và SHA-256 trong [danh sách checkpoint](OCR_eval_4_models/20261130_202307_259488/checkpoints.json). Thiết lập tiền xử lý, precision và giới hạn giải mã nằm trong [cấu hình đánh giá](OCR_eval_4_models/20261130_202307_259488/test_protocol.json).
-- Hai notebook MoE có hướng dẫn riêng cho [Auxiliary CTC](README_KAGGLE_B_AUX_CTC.md) và [Position Attention](README_KAGGLE_B_POSITION_ATTENTION.md).
-- Xem [notebook đã chạy và log Kaggle](notebooks/executed/phase1/README.md) của hai model MoE.
-
-## Phase 2 · Full fine-tuning trên chữ viết tay
-
-Chuẩn bị một gói dữ liệu chung từ InkData, UIT-HWDB và VietHTR, gồm 67.281 dòng train và 7.484 dòng validation. Xem [notebook và hướng dẫn chuẩn bị dữ liệu](notebooks/handwriting_data/README.md).
-
-| Model | Notebook full fine-tuning | Thư mục lượt chạy trên Drive | Checkpoint tốt nhất | Tổng kết |
-| --- | --- | --- | --- | --- |
-| CRNN | [Colab](notebooks/crnn_finetune/01_full_crnn_colab.ipynb) | `crnn_handwriting_runs/full/` | `best_merged.pt` | `result.json` |
-| Transformer OCR | [Colab](notebooks/transformer_ocr_finetune/01_full_transformer_ocr_colab.ipynb) | `transformer_ocr_handwriting_runs/full/` | `best_macro_cer.pt` | `results.json` |
-
-Dùng checkpoint Phase 1 làm điểm khởi đầu. Mỗi lượt chọn epoch theo macro CER trên validation chữ viết tay. Để tái lập, dùng cùng gói dữ liệu và giữ `RESUME_DIR = None` khi chạy mới. Để chạy tiếp, trỏ biến này vào thư mục chứa `last.pt` của lượt tương ứng.
-
-Khi viết báo cáo Phase 2, lấy macro CER và CER theo từng nguồn từ JSON tổng kết. Dùng `baseline.json` nếu muốn so với checkpoint gốc trên cùng validation. Đây là kết quả **validation chữ viết tay**. Bảng **External 25k** ở Phase 1 ghi điểm test của checkpoint chữ in.
-
-Ảnh, split, gói chữ viết tay và checkpoint được lưu trên Drive. Mount tài khoản có quyền truy cập khi chạy trên Colab. [Thư mục dự án](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=sharing)
-
-## Web demo
-
-Giao diện nhận dạng đoạn văn nằm ở `apps/web` (Next.js + TypeScript). Hiện chạy chế độ mô phỏng,
-chưa cần model; khi backend FastAPI sẵn sàng, đặt `NEXT_PUBLIC_OCR_API_URL` để nối vào.
-Hợp đồng API và cách chạy: [apps/web/README.md](apps/web/README.md).
+Tại thư mục gốc repo, dùng Python 3.11 trở lên.
 
 ```bash
-cd apps/web
-npm install
-npm run dev   # http://localhost:3000
+python -m pip install -r apps/api/requirements.txt gdown
+python scripts/fetch_api_checkpoints.py
+python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
 ```
+
+Script chỉ lấy bốn checkpoint suy luận vào `checkpoints/`. Dùng `--drive-root "đường/dẫn/Hoc_sau_project"` nếu bạn đã đồng bộ Drive về máy. Dataset phục vụ huấn luyện và benchmark nằm trên Drive. Xem [cấu hình checkpoint](configs/ocr_checkpoints.json) và [hợp đồng API, cấu hình CORS và ví dụ gọi](apps/api/README.md).
+
+| Loại chữ (`mode`) | `model=crnn` | `model=transformer` |
+| --- | --- | --- |
+| `printed` | CRNN gốc, epoch 15 | Transformer OCR gốc, epoch 14 |
+| `handwritten` | CRNN full fine-tuned, epoch 76 | Transformer OCR full fine-tuned, epoch 45 |
+
+Pipeline xoay ảnh theo EXIF, dùng PP-OCRv6 Medium để phát hiện vùng chữ, cắt và nắn vùng theo bốn góc rồi nhận dạng. API trả văn bản ghép cùng tọa độ từng vùng để frontend vẽ overlay. Hai bản Transformer OCR dùng greedy. Beam search được lưu trong benchmark và notebook demo để so sánh.
+
+## Cấu trúc repo
+
+| Thư mục | Nội dung |
+| --- | --- |
+| [notebooks/data](notebooks/data/) | Chuẩn bị split Phase 1, làm sạch và gộp chữ viết tay |
+| [notebooks/eda](notebooks/eda/) | Khám phá dữ liệu chữ viết tay |
+| [notebooks/train/phase1](notebooks/train/phase1/) | Train từ đầu bốn kiến trúc và notebook MoE đã chạy |
+| [notebooks/fine_tune](notebooks/fine_tune/) | Full fine-tuning CRNN và Transformer OCR |
+| [notebooks/evaluate](notebooks/evaluate/) | Đánh giá bốn checkpoint gốc, đánh giá lại chữ in sau fine-tune, benchmark EOS |
+| [notebooks/demo](notebooks/demo/) | Thử ảnh trang trên Colab, xem vùng cắt và văn bản |
+| [reports](reports/) | Bảng điểm, cấu hình benchmark và lịch sử huấn luyện dùng cho báo cáo |
+| [apps/api](apps/api/) · [src/pipeline](src/pipeline/) | FastAPI, detector và recognizer |
+| [apps/web](apps/web/) | Frontend Next.js của nhóm |
+
+## Dữ liệu và Drive
+
+Trên Colab, thêm thư mục nhóm vào My Drive bằng shortcut có tên `Hoc_sau_project`, rồi mount Drive trong notebook. Các đường dẫn dưới đây tính từ thư mục nhóm. Giữ split đã chốt để tái lập mốc trong báo cáo.
+
+| Tài nguyên | Vị trí trên Drive | Dùng cho |
+| --- | --- | --- |
+| Bộ ảnh gốc Phase 1 | [DATA/ocr_dataset.zip](https://drive.google.com/file/d/1PTFSlEBqPHhA6gsAqDKoLX81GP0fMQVZ/view) | Train và chấm chữ in |
+| Metadata và split chữ in | [DATA/ocr_metadata.parquet](https://drive.google.com/file/d/1RRQ1UNeCEdnwLDDmTXyejMEQzps7SiVT/view) · [DATA/stage1_printed_splits/](https://drive.google.com/drive/folders/1IYJ1ef2BfQrCxWAmHuuDh5PEwANsvpA2) | Notebook tạo split dùng metadata. Các notebook train/test dùng split, vocab và data card đã xuất |
+| External 25k | [DATA/external_ocr_test_25k.zip](https://drive.google.com/file/d/131Mf3tmaM37omqQWgUUaUucbNpcBHufR/view) | Test độc lập chữ in |
+| Nguồn chữ viết tay | [handwriting_input/](https://drive.google.com/drive/folders/1ApOjuIFp_Ruup3R9kjvGxHt00M7ejOgH) | InkData, UIT-HWDB-Line, VietHTR-Line |
+| Gói chữ viết tay đã chia | [handwriting_train_val.zip](https://drive.google.com/file/d/1pbGTd07YGvNRhl21w318sT09MIq5-_6T/view) | 67.281 dòng train, 7.484 dòng validation |
+| Checkpoint và output huấn luyện | [Drive của nhóm](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=drive_link) | Đường dẫn và SHA-256 trong hồ sơ checkpoint dưới đây |
+
+Để chạy trên Kaggle offline, gắn ZIP ảnh và thư mục split hoặc ZIP chứa split qua **Add Input**. Với chữ viết tay, xem [quy trình làm sạch và chia theo nhóm](notebooks/data/handwriting.md) và [thống kê split](reports/phase2/handwriting/split_summary.json). Ảnh, nhãn từng dòng, dự đoán chi tiết và trọng số lớn lưu trên Drive hoặc máy chạy. [Báo cáo khám phá dữ liệu chữ viết tay](reports/phase2/handwriting/eda.pdf)
+
+## Phase 1 · Huấn luyện và đánh giá chữ in
+
+| Model | Notebook train từ đầu | CER Stage 1 ↓ | CER External 25k ↓ | WER External 25k ↓ | Exact match External 25k ↑ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CRNN | [Colab](notebooks/train/phase1/crnn_colab.ipynb) | **0,51%** | **6,38%** | 15,09% | 72,21% |
+| Transformer OCR | [Colab](notebooks/train/phase1/transformer_ocr_colab.ipynb) | 11,05% | 8,74% | **12,78%** | **76,72%** |
+| MoE + Auxiliary CTC | [Kaggle](notebooks/train/phase1/Pipeline%20B%20-%20Auxiliary%20CTC%20-%20Kaggle%20Offline.ipynb) | 9,68% | 9,59% | 15,93% | 71,64% |
+| MoE + Position Attention | [Kaggle](notebooks/train/phase1/Pipeline%20B%20-%20Position%20Attention%20-%20Kaggle%20Offline.ipynb) | 13,52% | 10,53% | 17,05% | 69,68% |
+
+Số liệu từ dòng `all` của lượt `20261130_202307_259488`. CRNN có CER thấp nhất trên External 25k. Transformer OCR có WER thấp nhất và exact match cao nhất trên cùng tập. Nhóm chọn hai model này để fine-tune. [Stage 1](reports/phase1/stage1/comparison_test.csv) · [External 25k](reports/phase1/external_25k/comparison_test.csv) · [Checkpoint và mã băm](reports/phase1/checkpoints.json) · [Cấu hình test](reports/phase1/test_protocol.json)
+
+Xem [data card](reports/phase1/data_card.json), [quy trình tạo split và gắn dữ liệu Kaggle](notebooks/data/stage1.md) và [notebook tạo External 25k](notebooks/data/prepare_external_25k_colab.ipynb). Notebook Transformer OCR gốc lưu log của lần chạy T4 có lỗi FP16; khi train lại trên L4/A100, dùng BF16 và tên lượt chạy mới. Các bảng điểm ở trên lấy từ checkpoint tốt nhất đã lưu trên Drive.
+
+Chạy lại bằng [Colab T4](notebooks/evaluate/Test%204%20OCR%20Models%20-%20Colab%20T4.ipynb) hoặc [Kaggle offline](notebooks/evaluate/Compare%204%20OCR%20Models%20-%20Kaggle%20Offline.ipynb). Xem thêm [hướng dẫn Auxiliary CTC](notebooks/train/phase1/auxiliary_ctc.md), [Position Attention](notebooks/train/phase1/position_attention.md) và [các phiên MoE đã chạy](notebooks/train/phase1/executed_moe/README.md).
+
+## Phase 2 · Chữ viết tay và demo
+
+| Model | Notebook | Best epoch | Macro CER validation chữ viết tay ↓ | Kết quả |
+| --- | --- | ---: | ---: | --- |
+| CRNN Full | [Colab](notebooks/fine_tune/01_full_crnn_colab.ipynb) | 76 | 5,43% | [Result](reports/phase2/handwriting/crnn/result.json) |
+| Transformer OCR Full | [Colab](notebooks/fine_tune/02_full_transformer_ocr_colab.ipynb) | 45 | 4,67% | [Results](reports/phase2/handwriting/transformer/results.json) |
+
+Cả hai dùng checkpoint Phase 1, gói chữ viết tay chung và chọn best theo trung bình CER của ba nguồn validation. Chạy mới để `RESUME_DIR = None`. Để tiếp tục, trỏ `RESUME_DIR` tới thư mục lượt chạy chứa `last.pt`. [Hướng dẫn fine-tune](notebooks/fine_tune/README.md)
+
+Khi viết báo cáo, dùng `baseline.json` và `result.json` hoặc `results.json` để đối chiếu trước/sau trên validation chữ viết tay. Dùng riêng benchmark chữ in để đo mức giữ được trên dữ liệu cũ.
+
+| Benchmark | Kết quả để trích |
+| --- | --- |
+| Hai bản fine-tuned trên test chữ in | [Stage 1, 54.828 dòng](reports/phase2/printed/stage1/comparison_test.csv) · [External 25k](reports/phase2/printed/external_25k/comparison_test.csv) · [Cấu hình](reports/phase2/printed/test_protocol.json) · [Notebook](notebooks/evaluate/Test%202%20Fine-tuned%20OCR%20Models%20-%20Colab%20A100.ipynb) |
+| Greedy và beam fallback của Transformer OCR | [Stage 1](reports/phase2/transformer_eos/stage1_test/comparison.csv) · [External 25k](reports/phase2/transformer_eos/external_25k/comparison.csv) · [Validation chữ viết tay](reports/phase2/transformer_eos/handwriting_val/comparison.csv) · [Notebook](notebooks/evaluate/Benchmark%20Transformer%20OCR%20EOS%20-%20Colab.ipynb) |
+
+Trên External 25k của benchmark EOS, beam giảm CER từ 8,67% xuống 7,08% nhưng số ký tự mất cuối dòng tăng từ 3.125 lên 3.836. Trên validation chữ viết tay, greedy sinh EOS đủ 7.484 dòng. Web dùng greedy cho cả hai phiên bản Transformer OCR.
+
+Để thử ảnh riêng, chạy setup một lần trong [notebook demo pipeline](notebooks/demo/Test%20OCR%20Phase%202%20on%20Your%20Images%20-%20Colab.ipynb), rồi chỉ chạy lại ô **OCR ảnh mới** mỗi khi đổi ảnh hoặc model. Notebook hiển thị khung detector, ảnh cắt, kết quả từng vùng và văn bản ghép.

@@ -1,0 +1,3089 @@
+[
+  {
+    "epoch": 1,
+    "train_smoothed_CE": 2.3626941524621503,
+    "train_lines": 426167,
+    "updates": 1846,
+    "skipped_updates": 0,
+    "lr": 0.00015,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.5115596556904048,
+            "CER (%)": 18.2990471321048,
+            "WER (%)": 36.5411900224294,
+            "Exact match (%)": 25.869269863634077,
+            "No EOS": 53,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.5215530240135656,
+            "CER (%)": 16.636347943859462,
+            "WER (%)": 34.24197492613944,
+            "Exact match (%)": 28.004012036108325,
+            "No EOS": 95,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.17837717963618496,
+            "CER (%)": 6.087115773913669,
+            "WER (%)": 16.25013055609436,
+            "Exact match (%)": 61.87069963893998,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 2.4849641432933303,
+            "CER (%)": 68.57987352213362,
+            "WER (%)": 98.96193771626298,
+            "Exact match (%)": 3.4146341463414633,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 27.40059609300289,
+          "WER (%)": 46.49880830523155,
+          "Exact match (%)": 29.789653921255965,
+          "CE NLL/token": 0.9241135006583714,
+          "N": 55312,
+          "No EOS": 148,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "1"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": ""
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": ""
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.49225213824231673,
+            "CER (%)": 22.011854124251673,
+            "WER (%)": 42.931929817989406,
+            "Exact match (%)": 23.04634428621748,
+            "No EOS": 172,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.445699181029654,
+            "CER (%)": 18.76191487868401,
+            "WER (%)": 37.20912219357552,
+            "Exact match (%)": 30.050150451354064,
+            "No EOS": 153,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.17391464728484934,
+            "CER (%)": 6.481520846891689,
+            "WER (%)": 16.95438743080527,
+            "Exact match (%)": 65.33823829961169,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 2.966770021472745,
+            "CER (%)": 81.36513610118229,
+            "WER (%)": 102.07612456747405,
+            "Exact match (%)": 1.829268292682927,
+            "No EOS": 1,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 32.15510648775241,
+          "WER (%)": 49.79289100246106,
+          "Exact match (%)": 30.06600033246654,
+          "CE NLL/token": 1.0196589970073913,
+          "N": 55312,
+          "No EOS": 326,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "1"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": ""
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "\""
+          }
+        ]
+      }
+    ],
+    "selected": "raw",
+    "macro_cer": 27.40059609300289,
+    "session_epoch_seconds": 7467.190835651
+  },
+  {
+    "epoch": 2,
+    "train_smoothed_CE": 0.6486535204028202,
+    "train_lines": 426167,
+    "updates": 3691,
+    "skipped_updates": 0,
+    "lr": 0.0003,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.16570003199138325,
+            "CER (%)": 11.811003411679794,
+            "WER (%)": 18.28206725073633,
+            "Exact match (%)": 65.61666582800785,
+            "No EOS": 480,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1661288886573181,
+            "CER (%)": 14.204716821864384,
+            "WER (%)": 18.43858231994069,
+            "Exact match (%)": 73.90170511534603,
+            "No EOS": 673,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.06493707273392739,
+            "CER (%)": 1.7764580069789422,
+            "WER (%)": 4.69106697900658,
+            "Exact match (%)": 88.77988963825874,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.5164526664850219,
+            "CER (%)": 15.727247731646962,
+            "WER (%)": 57.554786620530564,
+            "Exact match (%)": 43.292682926829265,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 10.87985649304252,
+          "WER (%)": 24.741625792553542,
+          "Exact match (%)": 67.89773587711048,
+          "CE NLL/token": 0.22830466496691265,
+          "N": 55312,
+          "No EOS": 1153,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1474225158198388,
+            "CER (%)": 11.656179062368135,
+            "WER (%)": 17.11096231018126,
+            "Exact match (%)": 68.95285060131837,
+            "No EOS": 511,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.15054410451835745,
+            "CER (%)": 14.850799636554706,
+            "WER (%)": 18.380489748044216,
+            "Exact match (%)": 77.4222668004012,
+            "No EOS": 765,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.05277372796249603,
+            "CER (%)": 1.6459707564663137,
+            "WER (%)": 4.146461556825472,
+            "Exact match (%)": 90.32631650657402,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.43973508219994345,
+            "CER (%)": 13.032719274127027,
+            "WER (%)": 53.748558246828146,
+            "Exact match (%)": 46.34146341463415,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 10.296417182379045,
+          "WER (%)": 23.346617965469775,
+          "Exact match (%)": 70.76072433073193,
+          "CE NLL/token": 0.19761885762515893,
+          "N": 55312,
+          "No EOS": 1277,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "í"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "\""
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "\""
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 10.296417182379045,
+    "session_epoch_seconds": 7692.240282746998
+  },
+  {
+    "epoch": 3,
+    "train_smoothed_CE": 0.5361422293270737,
+    "train_lines": 426167,
+    "updates": 5536,
+    "skipped_updates": 0,
+    "lr": 0.0002994893817044971,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.12420157558260823,
+            "CER (%)": 8.795419334768642,
+            "WER (%)": 13.188861157806508,
+            "Exact match (%)": 75.74598701756152,
+            "No EOS": 391,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13381739008520768,
+            "CER (%)": 11.609383565671491,
+            "WER (%)": 14.206123510340477,
+            "Exact match (%)": 83.72116349047141,
+            "No EOS": 625,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.053547575071595965,
+            "CER (%)": 1.0350680397806244,
+            "WER (%)": 2.7081064144074247,
+            "Exact match (%)": 93.16029702295796,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.3216663438604756,
+            "CER (%)": 9.39648061589222,
+            "WER (%)": 45.55940023068051,
+            "Exact match (%)": 55.73170731707317,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 7.709087889028244,
+          "WER (%)": 18.91562282830873,
+          "Exact match (%)": 77.08978871201602,
+          "CE NLL/token": 0.15830822114997187,
+          "N": 55312,
+          "No EOS": 1016,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "\""
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11581096786223183,
+            "CER (%)": 9.205375320711248,
+            "WER (%)": 13.085845129449005,
+            "Exact match (%)": 78.29718713832838,
+            "No EOS": 443,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12543969362844185,
+            "CER (%)": 12.50234740893476,
+            "WER (%)": 15.344737919511358,
+            "Exact match (%)": 86.47943831494483,
+            "No EOS": 706,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.046395029152779814,
+            "CER (%)": 0.972277182391089,
+            "WER (%)": 2.4007400665463066,
+            "Exact match (%)": 94.20941481027317,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.2600641176121514,
+            "CER (%)": 7.354962881495738,
+            "WER (%)": 38.75432525951557,
+            "Exact match (%)": 62.68292682926829,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 7.508740698383209,
+          "WER (%)": 17.396412093755558,
+          "Exact match (%)": 80.41724177320367,
+          "CE NLL/token": 0.13692745206390122,
+          "N": 55312,
+          "No EOS": 1149,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "í"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 7.508740698383209,
+    "session_epoch_seconds": 6722.696967464
+  },
+  {
+    "epoch": 4,
+    "train_smoothed_CE": 0.5099742343196337,
+    "train_lines": 426167,
+    "updates": 7381,
+    "skipped_updates": 1,
+    "lr": 0.00029796101485870695,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1242340402942955,
+            "CER (%)": 9.80680836996038,
+            "WER (%)": 14.491077407180217,
+            "Exact match (%)": 78.19151612740905,
+            "No EOS": 520,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13919432620869987,
+            "CER (%)": 13.440267689978887,
+            "WER (%)": 17.98822657209565,
+            "Exact match (%)": 85.01504513540623,
+            "No EOS": 771,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04959660630899532,
+            "CER (%)": 0.8836505034714841,
+            "WER (%)": 2.2142313603198995,
+            "Exact match (%)": 94.41378840520471,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.28455670182808906,
+            "CER (%)": 8.083585372559803,
+            "WER (%)": 41.1764705882353,
+            "Exact match (%)": 59.390243902439025,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 8.05357798399264,
+          "WER (%)": 18.96750148195777,
+          "Exact match (%)": 79.25264839261476,
+          "CE NLL/token": 0.14939541866001993,
+          "N": 55312,
+          "No EOS": 1292,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "1"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "!"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1153431724461933,
+            "CER (%)": 8.152918818858591,
+            "WER (%)": 11.832327366207933,
+            "Exact match (%)": 81.69375534644996,
+            "No EOS": 437,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1325023991784414,
+            "CER (%)": 11.202214815896749,
+            "WER (%)": 13.595321611543271,
+            "Exact match (%)": 89.39317953861585,
+            "No EOS": 648,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04452692539483165,
+            "CER (%)": 0.6776180026620707,
+            "WER (%)": 1.8307694603184077,
+            "Exact match (%)": 95.22447033176647,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.22385623250670542,
+            "CER (%)": 5.987077261479241,
+            "WER (%)": 35.6401384083045,
+            "Exact match (%)": 65.60975609756098,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.504957224724164,
+          "WER (%)": 15.724639211593528,
+          "Exact match (%)": 82.98029032859833,
+          "CE NLL/token": 0.12905718238154293,
+          "N": 55312,
+          "No EOS": 1085,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "í"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 6.504957224724164,
+    "session_epoch_seconds": 6360.182276095
+  },
+  {
+    "epoch": 5,
+    "train_smoothed_CE": 0.4990962012599642,
+    "train_lines": 426167,
+    "updates": 9227,
+    "skipped_updates": 1,
+    "lr": 0.0002954253397579299,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.12640570655515201,
+            "CER (%)": 8.699116125448791,
+            "WER (%)": 11.83981944099757,
+            "Exact match (%)": 81.06979318673577,
+            "No EOS": 472,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.14453544229082524,
+            "CER (%)": 11.975674204299505,
+            "WER (%)": 13.699334978367434,
+            "Exact match (%)": 87.45235707121364,
+            "No EOS": 702,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04819098874733314,
+            "CER (%)": 0.7580687886924131,
+            "WER (%)": 1.8262932513689738,
+            "Exact match (%)": 95.340282035561,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.243020146528384,
+            "CER (%)": 7.100632389331867,
+            "WER (%)": 37.48558246828143,
+            "Exact match (%)": 63.90243902439025,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 7.133372876943144,
+          "WER (%)": 16.21275753475385,
+          "Exact match (%)": 81.94121782947516,
+          "CE NLL/token": 0.1405380710304236,
+          "N": 55312,
+          "No EOS": 1175,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10734535738959684,
+            "CER (%)": 8.162980348190516,
+            "WER (%)": 11.009603903370966,
+            "Exact match (%)": 84.57203240577668,
+            "No EOS": 477,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1263335918166754,
+            "CER (%)": 11.662212122304274,
+            "WER (%)": 13.225188939174311,
+            "Exact match (%)": 91.55967903711134,
+            "No EOS": 731,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04259383917436293,
+            "CER (%)": 0.5700232522393771,
+            "WER (%)": 1.4816251622625745,
+            "Exact match (%)": 96.29402547857484,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1826817987119233,
+            "CER (%)": 4.990376684080286,
+            "WER (%)": 29.988465974625143,
+            "Exact match (%)": 70.85365853658537,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.346398101703613,
+          "WER (%)": 13.926220994858248,
+          "Exact match (%)": 85.81984886451207,
+          "CE NLL/token": 0.11473864677313962,
+          "N": 55312,
+          "No EOS": 1209,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 6.346398101703613,
+    "session_epoch_seconds": 7599.5870466569995
+  },
+  {
+    "epoch": 6,
+    "train_smoothed_CE": 0.4920513109718818,
+    "train_lines": 426167,
+    "updates": 11072,
+    "skipped_updates": 2,
+    "lr": 0.0002918996776342448,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11121924896589398,
+            "CER (%)": 8.52088332014041,
+            "WER (%)": 11.275572558403065,
+            "Exact match (%)": 83.63608916620541,
+            "No EOS": 488,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12827107597735643,
+            "CER (%)": 12.461943521815254,
+            "WER (%)": 13.951069456585484,
+            "Exact match (%)": 89.9247743229689,
+            "No EOS": 786,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.046431562167966185,
+            "CER (%)": 0.584412823724479,
+            "WER (%)": 1.6174035003953984,
+            "Exact match (%)": 95.83759111656107,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.21891892142060568,
+            "CER (%)": 5.615892218861699,
+            "WER (%)": 32.75663206459054,
+            "Exact match (%)": 67.5609756097561,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.79578297113546,
+          "WER (%)": 14.900169394993622,
+          "Exact match (%)": 84.23985755387288,
+          "CE NLL/token": 0.12621020213295556,
+          "N": 55312,
+          "No EOS": 1275,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "|"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10604219062198134,
+            "CER (%)": 8.047067423540078,
+            "WER (%)": 10.66637322707074,
+            "Exact match (%)": 86.17219342826951,
+            "No EOS": 478,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12563706755592044,
+            "CER (%)": 11.721300436096415,
+            "WER (%)": 13.433768935412125,
+            "Exact match (%)": 91.75025075225678,
+            "No EOS": 734,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04162056798482582,
+            "CER (%)": 0.5239112163439369,
+            "WER (%)": 1.3354023365810717,
+            "Exact match (%)": 96.62783568362967,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1610358938286813,
+            "CER (%)": 4.598570250206214,
+            "WER (%)": 27.10495963091119,
+            "Exact match (%)": 73.29268292682927,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.22271233154666,
+          "WER (%)": 13.135126032493782,
+          "Exact match (%)": 86.9607406977463,
+          "CE NLL/token": 0.10858392999785221,
+          "N": 55312,
+          "No EOS": 1212,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 6.22271233154666,
+    "session_epoch_seconds": 7593.563299955
+  },
+  {
+    "epoch": 7,
+    "train_smoothed_CE": 0.4871915392428891,
+    "train_lines": 426167,
+    "updates": 12917,
+    "skipped_updates": 2,
+    "lr": 0.0002874081123349311,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11563380673174935,
+            "CER (%)": 8.226121578181676,
+            "WER (%)": 11.894605237896787,
+            "Exact match (%)": 84.10406078599104,
+            "No EOS": 479,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1359103413002508,
+            "CER (%)": 11.879691261189317,
+            "WER (%)": 14.799221006273998,
+            "Exact match (%)": 90.74222668004012,
+            "No EOS": 748,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.045319744101769345,
+            "CER (%)": 0.5216219663349434,
+            "WER (%)": 1.4204503066203131,
+            "Exact match (%)": 96.15096396212276,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.21280571905278417,
+            "CER (%)": 5.63651361011823,
+            "WER (%)": 33.79469434832757,
+            "Exact match (%)": 67.4390243902439,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.565987103956041,
+          "WER (%)": 15.477242724779668,
+          "Exact match (%)": 84.60906895459945,
+          "CE NLL/token": 0.12741740279663843,
+          "N": 55312,
+          "No EOS": 1228,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "í"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": ":"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10241583568954564,
+            "CER (%)": 7.58290238160506,
+            "WER (%)": 10.237920200038397,
+            "Exact match (%)": 87.32451064258039,
+            "No EOS": 463,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12078835599861837,
+            "CER (%)": 10.885243476100058,
+            "WER (%)": 12.978987086851161,
+            "Exact match (%)": 93.00902708124373,
+            "No EOS": 708,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.041508824911452046,
+            "CER (%)": 0.44117118030460106,
+            "WER (%)": 1.1294967249071186,
+            "Exact match (%)": 97.12514476462974,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1519302282933745,
+            "CER (%)": 4.0830354687929615,
+            "WER (%)": 26.874279123414073,
+            "Exact match (%)": 73.78048780487805,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.74808812670067,
+          "WER (%)": 12.805170783802687,
+          "Exact match (%)": 87.80979257333297,
+          "CE NLL/token": 0.10416081122324763,
+          "N": 55312,
+          "No EOS": 1172,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "1"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.74808812670067,
+    "session_epoch_seconds": 7497.9352315860015
+  },
+  {
+    "epoch": 8,
+    "train_smoothed_CE": 0.484211307304966,
+    "train_lines": 426167,
+    "updates": 14763,
+    "skipped_updates": 3,
+    "lr": 0.0002819813258053701,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1117261377340785,
+            "CER (%)": 7.909696747559309,
+            "WER (%)": 10.65841289760675,
+            "Exact match (%)": 85.8551803955115,
+            "No EOS": 474,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13254243976077754,
+            "CER (%)": 11.616496926079856,
+            "WER (%)": 14.092151416905491,
+            "Exact match (%)": 91.283851554664,
+            "No EOS": 741,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.044916439171079105,
+            "CER (%)": 0.5026538948318546,
+            "WER (%)": 1.278703689888244,
+            "Exact match (%)": 96.64146058995844,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.2011843909388762,
+            "CER (%)": 4.935386307396206,
+            "WER (%)": 28.95040369088812,
+            "Exact match (%)": 71.95121951219512,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.241058468966806,
+          "WER (%)": 13.74491792382215,
+          "Exact match (%)": 86.43292801308226,
+          "CE NLL/token": 0.12259235190120284,
+          "N": 55312,
+          "No EOS": 1216,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10397648757277744,
+            "CER (%)": 7.233828914987264,
+            "WER (%)": 9.59734780552447,
+            "Exact match (%)": 87.73209882755498,
+            "No EOS": 443,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12307182901309871,
+            "CER (%)": 10.591319424026466,
+            "WER (%)": 12.181735695395748,
+            "Exact match (%)": 93.16449348044132,
+            "No EOS": 691,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04132425947708442,
+            "CER (%)": 0.4058513230229873,
+            "WER (%)": 1.0295280583697648,
+            "Exact match (%)": 97.39764289120512,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.15731633749011398,
+            "CER (%)": 4.021171295023371,
+            "WER (%)": 27.10495963091119,
+            "Exact match (%)": 73.65853658536585,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.563042739265022,
+          "WER (%)": 12.478392797550292,
+          "Exact match (%)": 87.98819294614182,
+          "CE NLL/token": 0.10642222838826863,
+          "N": 55312,
+          "No EOS": 1134,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.563042739265022,
+    "session_epoch_seconds": 7574.4111350409985
+  },
+  {
+    "epoch": 9,
+    "train_smoothed_CE": 0.4819974668135559,
+    "train_lines": 426167,
+    "updates": 16608,
+    "skipped_updates": 3,
+    "lr": 0.000275656388500248,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10954584743374496,
+            "CER (%)": 8.003843914879463,
+            "WER (%)": 10.904714856316053,
+            "Exact match (%)": 86.61500528355054,
+            "No EOS": 476,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12593941583505117,
+            "CER (%)": 11.507140865401944,
+            "WER (%)": 14.284686798048089,
+            "Exact match (%)": 91.92076228686058,
+            "No EOS": 740,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.043430008210097085,
+            "CER (%)": 0.47812621616406725,
+            "WER (%)": 1.184703301950135,
+            "Exact match (%)": 97.01614551399959,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.19142310222138625,
+            "CER (%)": 4.577948858949684,
+            "WER (%)": 29.296424452133795,
+            "Exact match (%)": 71.58536585365853,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.1417649638487894,
+          "WER (%)": 13.917632352112019,
+          "Exact match (%)": 86.7843197345173,
+          "CE NLL/token": 0.11758459342506987,
+          "N": 55312,
+          "No EOS": 1217,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1053343439236202,
+            "CER (%)": 7.413293744295472,
+            "WER (%)": 9.64464152763405,
+            "Exact match (%)": 88.93976752377598,
+            "No EOS": 475,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12779083237264935,
+            "CER (%)": 11.037848768060822,
+            "WER (%)": 12.665840461199695,
+            "Exact match (%)": 93.47542627883651,
+            "No EOS": 725,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04113916627740528,
+            "CER (%)": 0.3626826085676817,
+            "WER (%)": 0.9638769937780696,
+            "Exact match (%)": 97.50664214183527,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.15380110085337292,
+            "CER (%)": 3.7737145999450097,
+            "WER (%)": 27.10495963091119,
+            "Exact match (%)": 73.53658536585365,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.646884930217246,
+          "WER (%)": 12.59482965338075,
+          "Exact match (%)": 88.36460532757536,
+          "CE NLL/token": 0.10701636085676194,
+          "N": 55312,
+          "No EOS": 1201,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.646884930217246,
+    "session_epoch_seconds": 7072.0172361390005
+  },
+  {
+    "epoch": 10,
+    "train_smoothed_CE": 0.48025111423039896,
+    "train_lines": 426167,
+    "updates": 18453,
+    "skipped_updates": 4,
+    "lr": 0.0002684765061547608,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10389618230954753,
+            "CER (%)": 7.001079047686516,
+            "WER (%)": 9.912014946689204,
+            "Exact match (%)": 86.10677804055754,
+            "No EOS": 386,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1164466529746596,
+            "CER (%)": 9.81435077782225,
+            "WER (%)": 12.235955429165791,
+            "Exact match (%)": 91.79538615847542,
+            "No EOS": 590,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04322968312904951,
+            "CER (%)": 0.45490668035856197,
+            "WER (%)": 1.1459094910550425,
+            "Exact match (%)": 96.92077116969821,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.20038766450069764,
+            "CER (%)": 4.536706076436624,
+            "WER (%)": 29.52710495963091,
+            "Exact match (%)": 70.97560975609755,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.4517606455759875,
+          "WER (%)": 13.205246206635238,
+          "Exact match (%)": 86.44963628120718,
+          "CE NLL/token": 0.11599004572848856,
+          "N": 55312,
+          "No EOS": 977,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "!"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1074018399517688,
+            "CER (%)": 7.567399412940564,
+            "WER (%)": 9.888602212971591,
+            "Exact match (%)": 88.51708348009862,
+            "No EOS": 468,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12981070449045032,
+            "CER (%)": 10.829664420109376,
+            "WER (%)": 12.442875637635135,
+            "Exact match (%)": 93.45536609829489,
+            "No EOS": 709,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04103663870735563,
+            "CER (%)": 0.3600663228431177,
+            "WER (%)": 0.9459721579803345,
+            "Exact match (%)": 97.52026704816404,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1581157909981123,
+            "CER (%)": 3.9043167445697002,
+            "WER (%)": 26.528258362168398,
+            "Exact match (%)": 74.26829268292683,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.66536172511569,
+          "WER (%)": 12.451427092688863,
+          "Exact match (%)": 88.4402523273711,
+          "CE NLL/token": 0.10909124353692176,
+          "N": 55312,
+          "No EOS": 1177,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "raw",
+    "macro_cer": 5.4517606455759875,
+    "session_epoch_seconds": 7585.816668892
+  },
+  {
+    "epoch": 11,
+    "train_smoothed_CE": 0.47877095959576055,
+    "train_lines": 426167,
+    "updates": 20298,
+    "skipped_updates": 5,
+    "lr": 0.00026049072464563315,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1086941780645595,
+            "CER (%)": 7.375409006300776,
+            "WER (%)": 9.20260911504549,
+            "Exact match (%)": 87.12323252654355,
+            "No EOS": 446,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12861983138290278,
+            "CER (%)": 11.149101724847633,
+            "WER (%)": 11.650603609485135,
+            "Exact match (%)": 92.32698094282848,
+            "No EOS": 712,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04256695068914723,
+            "CER (%)": 0.449020037478293,
+            "WER (%)": 1.1280046552573073,
+            "Exact match (%)": 97.08427004564344,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1940514308798967,
+            "CER (%)": 4.687929612317844,
+            "WER (%)": 28.489042675893888,
+            "Exact match (%)": 73.17073170731707,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.915365095236137,
+          "WER (%)": 12.617565013920455,
+          "Exact match (%)": 87.42630380558315,
+          "CE NLL/token": 0.11848309775412655,
+          "N": 55312,
+          "No EOS": 1159,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1056149598162548,
+            "CER (%)": 7.358879350969757,
+            "WER (%)": 9.401617351645212,
+            "Exact match (%)": 89.4278669551653,
+            "No EOS": 462,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12489139037368518,
+            "CER (%)": 10.766308090072215,
+            "WER (%)": 12.193907472364534,
+            "Exact match (%)": 93.83149448345036,
+            "No EOS": 705,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04089138105215089,
+            "CER (%)": 0.34077121562445833,
+            "WER (%)": 0.8579400486414706,
+            "Exact match (%)": 97.80639008106819,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.15667964049815192,
+            "CER (%)": 3.698102832004399,
+            "WER (%)": 25.374855824682815,
+            "Exact match (%)": 75.48780487804878,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.541015372167707,
+          "WER (%)": 11.957080174333509,
+          "Exact match (%)": 89.13838909943316,
+          "CE NLL/token": 0.1070193429350607,
+          "N": 55312,
+          "No EOS": 1168,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.541015372167707,
+    "session_epoch_seconds": 7727.626747348
+  },
+  {
+    "epoch": 12,
+    "train_smoothed_CE": 0.477525265029327,
+    "train_lines": 426167,
+    "updates": 22142,
+    "skipped_updates": 5,
+    "lr": 0.0002517535949580483,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10794831836158263,
+            "CER (%)": 7.56585938294078,
+            "WER (%)": 10.033292907346448,
+            "Exact match (%)": 88.05414381321391,
+            "No EOS": 468,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12463716188243457,
+            "CER (%)": 10.880311546216925,
+            "WER (%)": 12.948557644429199,
+            "Exact match (%)": 92.62788365095285,
+            "No EOS": 707,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.042064792939942364,
+            "CER (%)": 0.35254450138499627,
+            "WER (%)": 0.9758135509765596,
+            "Exact match (%)": 97.41808025069828,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.17869487502270381,
+            "CER (%)": 4.371734946384382,
+            "WER (%)": 28.258362168396772,
+            "Exact match (%)": 73.53658536585365,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.792612594231771,
+          "WER (%)": 13.054006567787244,
+          "Exact match (%)": 87.90917327017968,
+          "CE NLL/token": 0.11333628705166585,
+          "N": 55312,
+          "No EOS": 1176,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10542461209427355,
+            "CER (%)": 7.313294462976139,
+            "WER (%)": 9.296728304590301,
+            "Exact match (%)": 89.92603029235646,
+            "No EOS": 474,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12322687698562497,
+            "CER (%)": 10.930294758686362,
+            "WER (%)": 12.524205238290197,
+            "Exact match (%)": 94.10230692076229,
+            "No EOS": 721,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.040439663455924875,
+            "CER (%)": 0.25149046527371255,
+            "WER (%)": 0.7057489443607228,
+            "Exact match (%)": 98.03801348865727,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1527827342803445,
+            "CER (%)": 3.5468792961231785,
+            "WER (%)": 23.18339100346021,
+            "Exact match (%)": 77.4390243902439,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.510489745764848,
+          "WER (%)": 11.427518372675356,
+          "Exact match (%)": 89.87634377300498,
+          "CE NLL/token": 0.10546847170404197,
+          "N": 55312,
+          "No EOS": 1196,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.510489745764848,
+    "session_epoch_seconds": 7649.678461695003
+  },
+  {
+    "epoch": 13,
+    "train_smoothed_CE": 0.4765597681457107,
+    "train_lines": 426167,
+    "updates": 23987,
+    "skipped_updates": 6,
+    "lr": 0.0002423248005471053,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1171538818669801,
+            "CER (%)": 7.6853657109240485,
+            "WER (%)": 9.90452287189957,
+            "Exact match (%)": 88.21013435314245,
+            "No EOS": 481,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13780462076210181,
+            "CER (%)": 10.829854109720264,
+            "WER (%)": 12.104832195456607,
+            "Exact match (%)": 92.81344032096288,
+            "No EOS": 691,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04237353987515186,
+            "CER (%)": 0.26457189389653246,
+            "WER (%)": 0.8579400486414706,
+            "Exact match (%)": 97.58839157980789,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1806784309408027,
+            "CER (%)": 4.096783062963981,
+            "WER (%)": 26.758938869665513,
+            "Exact match (%)": 73.78048780487805,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.719143694376207,
+          "WER (%)": 12.40655849641579,
+          "Exact match (%)": 88.09811351469781,
+          "CE NLL/token": 0.11950261836125911,
+          "N": 55312,
+          "No EOS": 1172,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10877482313092286,
+            "CER (%)": 7.409289666296033,
+            "WER (%)": 9.45218885647526,
+            "Exact match (%)": 89.95119005686107,
+            "No EOS": 476,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13007133166489546,
+            "CER (%)": 11.105757648759335,
+            "WER (%)": 12.611620727429653,
+            "Exact match (%)": 94.04212637913741,
+            "No EOS": 735,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.040228580780882345,
+            "CER (%)": 0.26359078674982095,
+            "WER (%)": 0.7296220587577028,
+            "Exact match (%)": 98.05845084815041,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.15489081732607807,
+            "CER (%)": 3.3612867748144075,
+            "WER (%)": 22.491349480968857,
+            "Exact match (%)": 78.04878048780488,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.534981219154899,
+          "WER (%)": 11.321195280907869,
+          "Exact match (%)": 90.02513694298845,
+          "CE NLL/token": 0.1084913882256947,
+          "N": 55312,
+          "No EOS": 1212,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.534981219154899,
+    "session_epoch_seconds": 7689.300007354999
+  },
+  {
+    "epoch": 14,
+    "train_smoothed_CE": 0.4757828629426015,
+    "train_lines": 426167,
+    "updates": 25833,
+    "skipped_updates": 6,
+    "lr": 0.00023226874963930283,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.09134667651442856,
+            "CER (%)": 6.690198325063372,
+            "WER (%)": 9.153910628912854,
+            "Exact match (%)": 88.49695566849495,
+            "No EOS": 400,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.09909036845559492,
+            "CER (%)": 9.087080809671136,
+            "WER (%)": 11.606342602325915,
+            "Exact match (%)": 92.85356068204614,
+            "No EOS": 564,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04167945937112617,
+            "CER (%)": 0.40846760874755134,
+            "WER (%)": 1.0369884066188209,
+            "Exact match (%)": 97.44533006335581,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.19502616356035335,
+            "CER (%)": 4.323618366785812,
+            "WER (%)": 27.220299884659745,
+            "Exact match (%)": 73.41463414634147,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.127341277566968,
+          "WER (%)": 12.254385380629333,
+          "Exact match (%)": 88.0526201400596,
+          "CE NLL/token": 0.10678566697537575,
+          "N": 55312,
+          "No EOS": 965,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "!"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10680157408527105,
+            "CER (%)": 7.3900906256320535,
+            "WER (%)": 9.315926746238745,
+            "Exact match (%)": 90.44432144115132,
+            "No EOS": 476,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12609150383653003,
+            "CER (%)": 10.814204716821864,
+            "WER (%)": 12.398614630475917,
+            "Exact match (%)": 94.21765295887663,
+            "No EOS": 724,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.040118554110543034,
+            "CER (%)": 0.23840903665089264,
+            "WER (%)": 0.6550185762671401,
+            "Exact match (%)": 98.2015123646025,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.158708891625536,
+            "CER (%)": 3.5193841077811383,
+            "WER (%)": 22.837370242214533,
+            "Exact match (%)": 77.6829268292683,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.4905221217214875,
+          "WER (%)": 11.301732548799084,
+          "Exact match (%)": 90.13660339847468,
+          "CE NLL/token": 0.10793013091447004,
+          "N": 55312,
+          "No EOS": 1201,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "raw",
+    "macro_cer": 5.127341277566968,
+    "session_epoch_seconds": 7740.2921562830015
+  },
+  {
+    "epoch": 15,
+    "train_smoothed_CE": 0.4750110441356684,
+    "train_lines": 426167,
+    "updates": 27679,
+    "skipped_updates": 7,
+    "lr": 0.00022165413525904247,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.1146017140225717,
+            "CER (%)": 7.887212309562457,
+            "WER (%)": 10.108213655242814,
+            "Exact match (%)": 88.47682785689126,
+            "No EOS": 491,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13869243046150362,
+            "CER (%)": 11.474893631550694,
+            "WER (%)": 12.365418875106503,
+            "Exact match (%)": 92.91374122367101,
+            "No EOS": 727,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04176149129451659,
+            "CER (%)": 0.29923767974700516,
+            "WER (%)": 0.860924187941093,
+            "Exact match (%)": 97.6224538456298,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.19783669127416076,
+            "CER (%)": 4.179268627990102,
+            "WER (%)": 26.29757785467128,
+            "Exact match (%)": 74.02439024390245,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.960153062212564,
+          "WER (%)": 12.408033643240422,
+          "Exact match (%)": 88.25935329252363,
+          "CE NLL/token": 0.12322308176318818,
+          "N": 55312,
+          "No EOS": 1219,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "l"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10643374237248815,
+            "CER (%)": 7.172946395662454,
+            "WER (%)": 8.894497539321685,
+            "Exact match (%)": 90.3688421476375,
+            "No EOS": 460,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1288632834442987,
+            "CER (%)": 10.785277051161184,
+            "WER (%)": 11.91395660208248,
+            "Exact match (%)": 94.1073219658977,
+            "No EOS": 709,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04024888214393868,
+            "CER (%)": 0.26228264388753897,
+            "WER (%)": 0.6684472031154415,
+            "Exact match (%)": 98.22194972409565,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.15655232037387048,
+            "CER (%)": 3.3750343689854274,
+            "WER (%)": 22.3760092272203,
+            "Exact match (%)": 78.17073170731707,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.398885114924151,
+          "WER (%)": 10.963227642934978,
+          "Exact match (%)": 90.21721138623698,
+          "CE NLL/token": 0.108024557083649,
+          "N": 55312,
+          "No EOS": 1170,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.398885114924151,
+    "session_epoch_seconds": 7741.016656202002
+  },
+  {
+    "epoch": 16,
+    "train_smoothed_CE": 0.4743115439956079,
+    "train_lines": 426167,
+    "updates": 29525,
+    "skipped_updates": 8,
+    "lr": 0.00021055346598561892,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10791789435077959,
+            "CER (%)": 7.189373382326821,
+            "WER (%)": 9.416601501224486,
+            "Exact match (%)": 89.19639712172294,
+            "No EOS": 450,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13009291064519082,
+            "CER (%)": 10.975346041272665,
+            "WER (%)": 12.292941475883284,
+            "Exact match (%)": 93.28485456369107,
+            "No EOS": 705,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04102542319001151,
+            "CER (%)": 0.29989175117814615,
+            "WER (%)": 0.7982572626490204,
+            "Exact match (%)": 97.77914026841066,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.18885966244079502,
+            "CER (%)": 4.069287874621941,
+            "WER (%)": 26.182237600922722,
+            "Exact match (%)": 74.26829268292683,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.633474762349894,
+          "WER (%)": 12.172509460169877,
+          "Exact match (%)": 88.63217115918786,
+          "CE NLL/token": 0.11697397265669424,
+          "N": 55312,
+          "No EOS": 1156,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10878188901742382,
+            "CER (%)": 7.32633338364098,
+            "WER (%)": 9.172640815886945,
+            "Exact match (%)": 90.37387410053842,
+            "No EOS": 473,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13264147981287217,
+            "CER (%)": 11.146635759906065,
+            "WER (%)": 12.25974572051387,
+            "Exact match (%)": 94.07723169508526,
+            "No EOS": 732,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04010215455110371,
+            "CER (%)": 0.2668611439055259,
+            "WER (%)": 0.6803837603139314,
+            "Exact match (%)": 98.23557463042441,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.15574821997346636,
+            "CER (%)": 3.2994226010448173,
+            "WER (%)": 20.876585928489042,
+            "Exact match (%)": 79.7560975609756,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.509813222124348,
+          "WER (%)": 10.747339056300946,
+          "Exact match (%)": 90.61069449675593,
+          "CE NLL/token": 0.1093184358387165,
+          "N": 55312,
+          "No EOS": 1206,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.509813222124348,
+    "session_epoch_seconds": 4489.747014592
+  },
+  {
+    "epoch": 17,
+    "train_smoothed_CE": 0.47378290870015727,
+    "train_lines": 426167,
+    "updates": 31371,
+    "skipped_updates": 8,
+    "lr": 0.00019904257064610017,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10746524989344523,
+            "CER (%)": 7.067197669010592,
+            "WER (%)": 9.293918776544187,
+            "Exact match (%)": 89.51844210738187,
+            "No EOS": 428,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.12777712713214542,
+            "CER (%)": 10.182822846975494,
+            "WER (%)": 11.283237250063625,
+            "Exact match (%)": 93.41023069207623,
+            "No EOS": 635,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04112017982412151,
+            "CER (%)": 0.30054582260928714,
+            "WER (%)": 0.7520031035048717,
+            "Exact match (%)": 97.8881395190408,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.18190156837551041,
+            "CER (%)": 3.86307396205664,
+            "WER (%)": 27.10495963091119,
+            "Exact match (%)": 74.02439024390245,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.353410075163003,
+          "WER (%)": 12.108529690255967,
+          "Exact match (%)": 88.71030064060034,
+          "CE NLL/token": 0.11456603130630565,
+          "N": 55312,
+          "No EOS": 1064,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "1"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "1"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10830880460273618,
+            "CER (%)": 7.275101718981486,
+            "WER (%)": 8.95677541101054,
+            "Exact match (%)": 90.55502440497158,
+            "No EOS": 464,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13130425593413722,
+            "CER (%)": 10.950117323024335,
+            "WER (%)": 11.53829130381862,
+            "Exact match (%)": 94.05215646940823,
+            "No EOS": 718,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.040053623916081076,
+            "CER (%)": 0.23742792950418115,
+            "WER (%)": 0.6266692529207264,
+            "Exact match (%)": 98.36501124054772,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.16286542204672635,
+            "CER (%)": 3.5193841077811383,
+            "WER (%)": 22.491349480968857,
+            "Exact match (%)": 78.04878048780488,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.495507769822786,
+          "WER (%)": 10.903271362179686,
+          "Exact match (%)": 90.25524315068311,
+          "CE NLL/token": 0.1106330266249202,
+          "N": 55312,
+          "No EOS": 1183,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "raw",
+    "macro_cer": 5.353410075163003,
+    "session_epoch_seconds": 3222.1105857330003
+  },
+  {
+    "epoch": 18,
+    "train_smoothed_CE": 0.4732240839543803,
+    "train_lines": 426167,
+    "updates": 33214,
+    "skipped_updates": 9,
+    "lr": 0.00018720008032754946,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11934132222835837,
+            "CER (%)": 8.023966973543311,
+            "WER (%)": 10.106808891219757,
+            "Exact match (%)": 89.4731545312736,
+            "No EOS": 509,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.14610222105782594,
+            "CER (%)": 12.069380872079018,
+            "WER (%)": 12.461133303088312,
+            "Exact match (%)": 93.23470411233701,
+            "No EOS": 782,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04130505833782338,
+            "CER (%)": 0.27601814394149987,
+            "WER (%)": 0.7714000089524179,
+            "Exact match (%)": 97.86770215954765,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.18916076643223728,
+            "CER (%)": 3.9661809183392904,
+            "WER (%)": 26.412918108419838,
+            "Exact match (%)": 74.63414634146342,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 6.08388672697578,
+          "WER (%)": 12.438065077920081,
+          "Exact match (%)": 88.80242678615542,
+          "CE NLL/token": 0.12397734201406124,
+          "N": 55312,
+          "No EOS": 1292,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": ":"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10986850581140833,
+            "CER (%)": 7.342349695638737,
+            "WER (%)": 9.05510889262452,
+            "Exact match (%)": 90.80159009711669,
+            "No EOS": 474,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13532153974112482,
+            "CER (%)": 11.021061237497083,
+            "WER (%)": 11.562081595166697,
+            "Exact match (%)": 94.20762286860582,
+            "No EOS": 722,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.040095336506492475,
+            "CER (%)": 0.21486246512981683,
+            "WER (%)": 0.5998119992241238,
+            "Exact match (%)": 98.3718236937121,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.16215776591350842,
+            "CER (%)": 3.4231509485839977,
+            "WER (%)": 23.298731257208765,
+            "Exact match (%)": 77.3170731707317,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.500356086712409,
+          "WER (%)": 11.128933436056027,
+          "Exact match (%)": 90.17452745754157,
+          "CE NLL/token": 0.11186078699313351,
+          "N": 55312,
+          "No EOS": 1197,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.500356086712409,
+    "session_epoch_seconds": 7569.858528924
+  },
+  {
+    "epoch": 19,
+    "train_smoothed_CE": 0.47280555978221106,
+    "train_lines": 426167,
+    "updates": 35060,
+    "skipped_updates": 9,
+    "lr": 0.00017510689124696969,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11467598718987035,
+            "CER (%)": 7.6637026222604145,
+            "WER (%)": 9.445165036359976,
+            "Exact match (%)": 89.5989533537966,
+            "No EOS": 487,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.14229934903826547,
+            "CER (%)": 11.60720213514626,
+            "WER (%)": 12.151306252973786,
+            "Exact match (%)": 93.4603811434303,
+            "No EOS": 755,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04152757570242467,
+            "CER (%)": 0.2714396439235129,
+            "WER (%)": 0.7863207054505305,
+            "Exact match (%)": 97.92220178486274,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.18732592132391446,
+            "CER (%)": 3.8080835853725596,
+            "WER (%)": 25.02883506343714,
+            "Exact match (%)": 75.73170731707317,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.837606996675688,
+          "WER (%)": 11.852906764555359,
+          "Exact match (%)": 89.1783108997907,
+          "CE NLL/token": 0.12145720831361874,
+          "N": 55312,
+          "No EOS": 1243,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.10946587383973944,
+            "CER (%)": 7.243787775652536,
+            "WER (%)": 8.808338679240865,
+            "Exact match (%)": 90.8519096261259,
+            "No EOS": 466,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13632748459163493,
+            "CER (%)": 10.840192193513753,
+            "WER (%)": 11.17313799475507,
+            "Exact match (%)": 94.20260782347042,
+            "No EOS": 708,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.03997009160907526,
+            "CER (%)": 0.16744228637209468,
+            "WER (%)": 0.5177481684845049,
+            "Exact match (%)": 98.39226105320526,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.16547490039259535,
+            "CER (%)": 3.3544129777288973,
+            "WER (%)": 21.337946943483274,
+            "Exact match (%)": 78.90243902439025,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.4014588083168205,
+          "WER (%)": 10.45929294649093,
+          "Exact match (%)": 90.58730438179796,
+          "CE NLL/token": 0.11280958760826124,
+          "N": 55312,
+          "No EOS": 1174,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.4014588083168205,
+    "session_epoch_seconds": 7811.081416338002
+  },
+  {
+    "epoch": 20,
+    "train_smoothed_CE": 0.47234871959054014,
+    "train_lines": 426167,
+    "updates": 36905,
+    "skipped_updates": 10,
+    "lr": 0.00016284561214811367,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11362227899607762,
+            "CER (%)": 7.096560907673148,
+            "WER (%)": 8.796632312382059,
+            "Exact match (%)": 90.04176520907764,
+            "No EOS": 437,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.1404526572015539,
+            "CER (%)": 10.42012455019851,
+            "WER (%)": 11.009372268265965,
+            "Exact match (%)": 93.6308926780341,
+            "No EOS": 664,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.041291864720753566,
+            "CER (%)": 0.26195560817196845,
+            "WER (%)": 0.7176855015592127,
+            "Exact match (%)": 98.07207575447919,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.18730078625673585,
+            "CER (%)": 3.78058839703052,
+            "WER (%)": 24.452133794694348,
+            "Exact match (%)": 75.85365853658537,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.3898073657685375,
+          "WER (%)": 11.243955969225397,
+          "Exact match (%)": 89.39959804454408,
+          "CE NLL/token": 0.12066689679378023,
+          "N": 55312,
+          "No EOS": 1102,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "1"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11039666414522341,
+            "CER (%)": 7.179825196328157,
+            "WER (%)": 8.81348948065874,
+            "Exact match (%)": 90.76636642681025,
+            "No EOS": 463,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13671994166002704,
+            "CER (%)": 10.650976806651277,
+            "WER (%)": 11.56816748365109,
+            "Exact match (%)": 94.17251755265798,
+            "No EOS": 692,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.040351362031118804,
+            "CER (%)": 0.2429875366688796,
+            "WER (%)": 0.6341296011697826,
+            "Exact match (%)": 98.34457388105457,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.1693644075058614,
+            "CER (%)": 3.326917789386857,
+            "WER (%)": 22.14532871972318,
+            "Exact match (%)": 78.41463414634147,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.350176832258794,
+          "WER (%)": 10.7902788213007,
+          "Exact match (%)": 90.42452300171608,
+          "CE NLL/token": 0.11420809383555768,
+          "N": 55312,
+          "No EOS": 1156,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.350176832258794,
+    "session_epoch_seconds": 3346.135712878
+  },
+  {
+    "epoch": 21,
+    "train_smoothed_CE": 0.4719612938841757,
+    "train_lines": 426167,
+    "updates": 38751,
+    "skipped_updates": 10,
+    "lr": 0.00015049999999999997,
+    "candidates": [
+      {
+        "kind": "raw",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.11596893670781262,
+            "CER (%)": 7.553539142942505,
+            "WER (%)": 9.59172874943224,
+            "Exact match (%)": 89.77507170532884,
+            "No EOS": 482,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.14227901677009192,
+            "CER (%)": 11.616496926079856,
+            "WER (%)": 13.091852655107166,
+            "Exact match (%)": 93.63590772316951,
+            "No EOS": 757,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.041247440128746614,
+            "CER (%)": 0.28026960824391633,
+            "WER (%)": 0.7266379194580803,
+            "Exact match (%)": 98.08570066080796,
+            "No EOS": 1,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.18630455388410724,
+            "CER (%)": 3.615617266978279,
+            "WER (%)": 24.33679354094579,
+            "Exact match (%)": 76.58536585365853,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.766480736061139,
+          "WER (%)": 11.93675321623582,
+          "Exact match (%)": 89.52051148574121,
+          "CE NLL/token": 0.1214499868726896,
+          "N": 55312,
+          "No EOS": 1240,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      },
+      {
+        "kind": "ema",
+        "domains": {
+          "vi": {
+            "N": 19873,
+            "CE NLL/token": 0.111176169221594,
+            "CER (%)": 6.809396647046684,
+            "WER (%)": 8.363496738606193,
+            "Exact match (%)": 90.9978362602526,
+            "No EOS": 431,
+            "Width compressed": 129
+          },
+          "en": {
+            "N": 19940,
+            "CE NLL/token": 0.13679620849745427,
+            "CER (%)": 10.129614911120933,
+            "WER (%)": 11.075763779004792,
+            "Exact match (%)": 94.1925777331996,
+            "No EOS": 660,
+            "Width compressed": 281
+          },
+          "meta": {
+            "N": 14679,
+            "CE NLL/token": 0.04002034049107295,
+            "CER (%)": 0.15992046491397324,
+            "WER (%)": 0.5267005863833724,
+            "Exact match (%)": 98.42632331902718,
+            "No EOS": 0,
+            "Width compressed": 0
+          },
+          "random": {
+            "N": 820,
+            "CE NLL/token": 0.16702499149055963,
+            "CER (%)": 3.416277151498488,
+            "WER (%)": 22.722029988465973,
+            "Exact match (%)": 77.5609756097561,
+            "No EOS": 0,
+            "Width compressed": 0
+          }
+        },
+        "macro": {
+          "CER (%)": 5.12880229364502,
+          "WER (%)": 10.671997773115082,
+          "Exact match (%)": 90.29442823055886,
+          "CE NLL/token": 0.11375442742517022,
+          "N": 55312,
+          "No EOS": 1091,
+          "Width compressed": 410
+        },
+        "examples": [
+          {
+            "path": "random/00042288.jpg",
+            "reference": "{",
+            "prediction": "{"
+          },
+          {
+            "path": "random/00021694.jpg",
+            "reference": "'",
+            "prediction": "'"
+          },
+          {
+            "path": "random/00017941.jpg",
+            "reference": "'",
+            "prediction": "'"
+          }
+        ]
+      }
+    ],
+    "selected": "ema",
+    "macro_cer": 5.12880229364502,
+    "session_epoch_seconds": 7965.140084067999
+  }
+]
