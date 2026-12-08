@@ -1,7 +1,15 @@
 import { mockOcr } from "./mockOcr";
 import { MODEL_OPTIONS, type ModelsResponse, type OcrRequest, type OcrResponse, type PipelineStep } from "./types";
 
-const configured = (process.env.NEXT_PUBLIC_OCR_API_URL ?? "").trim().replace(/\/+$/, "");
+function normalizeApiUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed || trimmed.toLowerCase() === "mock") return trimmed;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const scheme = /^(localhost|127\.0\.0\.1|\[::1\])(?::|\/|$)/i.test(trimmed) ? "http://" : "https://";
+  return `${scheme}${trimmed}`;
+}
+
+const configured = normalizeApiUrl(process.env.NEXT_PUBLIC_OCR_API_URL ?? "");
 
 /** Đặt NEXT_PUBLIC_OCR_API_URL=mock để chạy chế độ mô phỏng (không cần backend). */
 export const IS_MOCK = configured.toLowerCase() === "mock";
