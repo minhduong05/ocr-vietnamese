@@ -1,6 +1,6 @@
 # Backend OCR tiếng Việt (FastAPI)
 
-Nhận ảnh đoạn văn, tách vùng/dòng chữ bằng PP-OCRv6 Medium (hoặc chiếu ngang Otsu khi offline/thiếu thư viện detector), rồi nhận dạng từng dòng bằng checkpoint của nhóm. Web demo trong `apps/web` gọi backend này. Có thể chạy OCR bằng dòng lệnh qua `apps/api/ocr_cli.py`.
+Backend chạy bằng FastAPI/Uvicorn, sử dụng detector **PP-OCRv6 Medium** (Transformers/PyTorch + OpenCV nắn phối cảnh 4 góc trong `src/pipeline/detector.py`) để phát hiện vùng/dòng chữ, sau đó nhận dạng từng dòng bằng checkpoint của nhóm. Web demo trong `apps/web` gọi backend này qua HTTP; có thể chạy OCR bằng dòng lệnh qua `apps/api/ocr_cli.py`.
 
 | Model (`model`) | Chữ in (`printed`) | Chữ viết tay (`handwritten`) |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Nhận ảnh đoạn văn, tách vùng/dòng chữ bằng PP-OCRv6 Medium (hoặ
 
 Tiền xử lý và giải mã giống lúc chấm test: ảnh xám cao 64 px, rộng tối đa 3.200 px, đệm trắng đến bội số 4, chuẩn hóa 0,5/0,5. CRNN giải mã CTC greedy; ba Transformer giải mã greedy tối đa 342 bước. Độ tin cậy của một dòng là trung bình xác suất của các ký tự model chọn.
 
-## 1. Cài môi trường Python
+## Khởi động
 
 Cần Python 3.11 trở lên. Chạy tại thư mục gốc repo:
 
@@ -20,24 +20,21 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 
 # Máy không có GPU NVIDIA:
-pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 # Hoặc máy có GPU NVIDIA (driver CUDA 12.6 trở lên):
-# pip install torch --index-url https://download.pytorch.org/whl/cu126
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 
 python -m pip install -r apps/api/requirements.txt gdown
+python scripts/fetch_api_checkpoints.py
+python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 Nếu PowerShell chặn `Activate.ps1`, chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` một lần.
+Có thể chạy từ thư mục `apps/api` bằng `uvicorn main:app --port 8000`. Nhật ký nằm trong `apps/api/logs/api.log` và `apps/api/logs/crash.log`.
 
-## 2. Tải checkpoint từ Drive của nhóm
+## Tải checkpoint từ Drive của nhóm
 
-Checkpoint không nằm trong Git. Với bốn checkpoint chính (`crnn` và `transformer` cho cả `printed` và `handwritten`), tải tự động và kiểm tra SHA-256 bằng script:
-
-```powershell
-python scripts/fetch_api_checkpoints.py
-# Hoặc nếu đã đồng bộ thư mục Drive về máy:
-python scripts/fetch_api_checkpoints.py --drive-root "D:/Hoc_sau_project"
-```
+Checkpoint không nằm trong Git. Script `scripts/fetch_api_checkpoints.py` tự tải bốn checkpoint chính (`crnn` và `transformer` cho `printed`/`handwritten`) và kiểm tra SHA-256. Nếu thư mục Drive đã đồng bộ về máy, dùng `--drive-root "D:/Hoc_sau_project"`.
 
 | ID | Tệp trên Drive | Đường dẫn mặc định (`fetch_api_checkpoints.py`) | Đường dẫn rút gọn được hỗ trợ | Biến ghi đè |
 | --- | --- | --- | --- | --- |
@@ -53,7 +50,7 @@ python scripts/fetch_api_checkpoints.py --drive-root "D:/Hoc_sau_project"
 
 Không cần đủ cả sáu tệp: model nào thiếu tệp sẽ bị khóa trên web. Backend tự nhận dạng loại checkpoint và báo lỗi nếu đặt nhầm.
 
-## 3. Chạy OCR bằng dòng lệnh
+## Chạy OCR bằng dòng lệnh
 
 ```powershell
 python apps/api/ocr_cli.py --list
@@ -62,40 +59,29 @@ python apps/api/ocr_cli.py anh_viet_tay.jpg --model transformer --mode handwritt
 python apps/api/ocr_cli.py anh.png --json > ket_qua.json
 ```
 
-## 4. Chạy máy chủ cho web
-
-Từ thư mục gốc repo:
-
-```powershell
-python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
-```
-
-Hoặc từ thư mục `apps/api`:
-
-```powershell
-cd apps/api
-uvicorn main:app --port 8000
-```
-
-Mở <http://127.0.0.1:8000/docs> để thử API trên trình duyệt. Sau đó chạy web theo [apps/web/README.md](../web/README.md).
-Nhật ký nằm trong `apps/api/logs/api.log` và `apps/api/logs/crash.log`.
+## Biến môi trường
 
 | Biến môi trường | Mặc định | Ý nghĩa |
 | --- | --- | --- |
 | `OCR_CHECKPOINT_DIR` | `<repo>/checkpoints` | Thư mục chứa checkpoint |
 | `OCR_DEVICE` | `auto` | `cpu`, `cuda`, `cuda:0` hoặc `auto` (dùng GPU nếu có, tự chuyển CPU nếu CUDA lỗi) |
-| `OCR_DETECTOR` | `auto` | `auto` (ưu tiên PP-OCRv6, tự chuyển `projection` nếu thiếu gói/offline), `paddle`, hoặc `projection` |
+| `OCR_DETECTOR` | `paddle` | `paddle` (PP-OCRv6 Medium mặc định), `projection` (chiếu ngang Otsu), hoặc `auto` (ưu tiên PP-OCRv6, fallback `projection`) |
 | `OCR_DETECTOR_CHECKPOINT` | *(trống)* | Thư mục cục bộ chứa `config.json`, `preprocessor_config.json`, `model.safetensors` của [PP-OCRv6](https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_safetensors) để chạy offline |
 | `OCR_MAX_LOADED_MODELS` | `3` | Số model giữ trong bộ nhớ cùng lúc |
 | `OCR_CORS_ORIGINS` / `OCR_WEB_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Danh sách origin được phép gọi API (phân cách dấu phẩy) |
 
-## 5. Hợp đồng API
+## Gọi từ frontend
 
-| Phương thức | Đường dẫn | Mô tả |
-| --- | --- | --- |
-| GET | `/health` · `/api/v1/health` | Trạng thái, thiết bị, detector và checkpoint hiện có trên đĩa |
-| GET | `/api/v1/models` | Danh sách model và trạng thái dùng được cho từng kiểu chữ (`printed` / `handwritten`) |
-| POST | `/api/v1/ocr` | `multipart/form-data`: `image` (JPG/PNG/WebP/BMP, ≤ 15 MB, ≤ 20 triệu pixel), `mode`, `model` |
+| Endpoint | Mô tả |
+| --- | --- |
+| `GET /health` · `GET /api/v1/health` | Trạng thái, thiết bị, detector và checkpoint hiện có trên đĩa |
+| `GET /api/v1/models` | Danh sách model và trạng thái dùng được cho từng kiểu chữ (`printed` / `handwritten`) |
+| `POST /api/v1/ocr` | `multipart/form-data`: `image` (JPG/PNG/WebP/BMP, ≤ 15 MB, ≤ 20 triệu pixel), `mode`, `model` |
+| `GET /docs` · `GET /openapi.json` | Swagger UI và OpenAPI schema |
+
+Trọng số detector và recognizer được nạp lười (lazy load) khi có yêu cầu đầu tiên và giữ trong bộ nhớ. Dùng một worker nếu chia sẻ một GPU.
+
+Đặt `NEXT_PUBLIC_OCR_API_URL=http://localhost:8000` trong `apps/web/.env.local` (hoặc địa chỉ máy backend nếu chạy qua LAN, đồng thời cấu hình `OCR_CORS_ORIGINS` / `OCR_WEB_ORIGINS`).
 
 ```bash
 curl -F "image=@apps/web/public/samples/thong-bao.jpg" -F "mode=printed" -F "model=crnn" http://127.0.0.1:8000/api/v1/ocr
@@ -119,7 +105,7 @@ Ví dụ JSON trả về:
   "text": "Xin chào Việt Nam",
   "timing": { "detection_ms": 10, "recognition_ms": 84, "total_ms": 94 },
   "model": { "id": "crnn_printed", "name": "crnn", "mode": "printed", "version": "original-epoch-15" },
-  "device": "cpu",
+  "device": "cuda",
   "detector": "paddle"
 }
 ```
@@ -127,6 +113,6 @@ Ví dụ JSON trả về:
 - `polygon` gồm bốn góc theo chiều kim đồng hồ từ góc trên trái, theo pixel của ảnh sau khi áp dụng EXIF.
 - `text` là các dòng ghép bằng dấu xuống dòng. Ảnh trống trả `lines: []` và `text: ""`.
 - `finished: false` / `no_eos: true` khi Transformer chạm giới hạn 342 bước mà chưa sinh EOS.
-- Lỗi trả `{"detail": "..."}`: `400` khi ảnh/tham số không hợp lệ, `409` khi model chưa có checkpoint, `413` khi ảnh quá lớn, `503` khi không nạp được detector.
+- Lỗi trả `{"detail": "..."}`: `400` khi ảnh/tham số không hợp lệ, `409` khi model chưa có checkpoint, `413` khi ảnh quá lớn, `503` khi không nạp được detector PP-OCRv6.
 
 [Notebook demo Colab](../../notebooks/demo/Test%20OCR%20Phase%202%20on%20Your%20Images%20-%20Colab.ipynb)

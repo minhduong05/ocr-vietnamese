@@ -3,8 +3,8 @@
 Frontend Next.js (React + TypeScript) cho phần 3 của đề xuất: người dùng tải ảnh đoạn văn,
 xem khung từng dòng trên ảnh, sửa văn bản nhận dạng, rồi sao chép hoặc tải TXT/JSON.
 
-Web gọi backend OCR thật trong `apps/api` (mặc định `http://localhost:8000`). Backend tách dòng
-(PP-OCRv6 Medium hoặc chiếu ngang Otsu) và nhận dạng bằng checkpoint của nhóm. Cách cài backend
+Web gọi backend OCR thật trong `apps/api` (mặc định `http://localhost:8000`). Backend dùng **PP-OCRv6 Medium**
+để phát hiện và nắn vùng chữ, sau đó nhận dạng bằng checkpoint của nhóm. Cách cài backend
 và tải checkpoint: [apps/api/README.md](../api/README.md).
 
 ## Chạy
@@ -33,51 +33,29 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 ## Tính năng
 
 - Tải ảnh bằng nút chọn tệp, kéo thả vào khung, hoặc dán bằng Ctrl+V. Có 2 ảnh mẫu trong `public/samples/`.
-- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
+- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình nhận dạng (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
 - Ảnh hiện khung từng dòng, đánh số theo thứ tự đọc. Rê chuột hoặc bấm vào khung sẽ làm nổi dòng tương ứng ở danh sách, và ngược lại.
 - Mỗi dòng có ảnh cắt, ô sửa văn bản, độ tin cậy; dòng dưới 80% được tô vàng. Có nút khôi phục bản gốc.
 - Tab Toàn văn để sửa cả đoạn. Sao chép, tải `.txt`, tải `.json` (kèm toạ độ, độ tin cậy và bản đã sửa).
 - Thanh tiến trình theo 4 bước của pipeline: tìm vùng chữ, ghép theo dòng, nhận dạng, ghép văn bản; kèm thời gian từng phần.
 
-## Hợp đồng API
+## Nối với backend thật
 
-Đổi địa chỉ backend bằng `NEXT_PUBLIC_OCR_API_URL` trong `apps/web/.env.local`, ví dụ `http://192.168.1.20:8000`
-(khi đó thêm địa chỉ web vào `OCR_CORS_ORIGINS` hoặc `OCR_WEB_ORIGINS` của backend). Web gửi:
+Backend dùng chung của nhóm nằm ở [apps/api](../api/README.md). Đổi địa chỉ backend bằng `NEXT_PUBLIC_OCR_API_URL`
+trong `apps/web/.env.local`, ví dụ:
 
-```
-POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
-  image  tệp ảnh
-  mode   "printed" | "handwritten"
-  model  "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
+```bash
+NEXT_PUBLIC_OCR_API_URL=http://localhost:8000
 ```
 
-API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten` (hai bản MoE hỗ trợ `printed`). Xem chi tiết tại [hợp đồng API](../api/README.md).
+Khởi động lại `npm run dev` sau khi đổi URL. Nếu chạy trên hai máy khác nhau, thêm origin của web vào
+`OCR_CORS_ORIGINS` hoặc `OCR_WEB_ORIGINS` phía backend.
 
-Frontend chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
+1. Web đọc `GET /api/v1/models` để lấy trạng thái khả dụng của từng model theo kiểu chữ (`printed` / `handwritten`).
+2. Khi nhận dạng, web gửi `image`, `mode`, `model` qua `POST /api/v1/ocr` (`multipart/form-data`).
+3. Phản hồi `OcrResponse` (`lib/types.ts`) gồm `image`, `lines[]` (`polygon`, `text`, `confidence`, `finished`, `no_eos`), `text`, `timing`, `model`, `device`, `detector`.
 
-```json
-{
-  "image": { "width": 1400, "height": 980 },
-  "lines": [
-    {
-      "id": "line-1",
-      "polygon": [[110, 90], [480, 90], [480, 150], [110, 150]],
-      "text": "Truyện Kiều",
-      "confidence": 0.96,
-      "finished": true,
-      "no_eos": false
-    }
-  ],
-  "text": "Truyện Kiều",
-  "timing": { "detection_ms": 12, "recognition_ms": 340, "total_ms": 352 },
-  "model": { "id": "crnn_printed", "name": "crnn", "mode": "printed", "version": "original-epoch-15" },
-  "device": "cpu",
-  "detector": "paddle"
-}
-```
-
-`GET /api/v1/models` cho biết model nào dùng được với từng kiểu chữ. Lỗi trả mã HTTP khác 2xx với
-`{"detail": "..."}`, web hiện nguyên nội dung `detail`.
+Chi tiết hợp đồng và JSON mẫu: [Tích hợp API](../api/README.md#gọi-từ-frontend).
 
 ## Cấu trúc
 

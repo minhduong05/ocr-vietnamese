@@ -14,6 +14,16 @@ Mở [thư mục Drive của nhóm](https://drive.google.com/drive/folders/1niiF
 
 Tải ZIP nguyên file. Notebook tự đọc nhãn từ các archive.
 
+Nếu cần tạo lại `viet_htr.zip`, xin quyền truy cập VietHTR-Line trên Hugging Face, rồi đăng nhập bằng tài khoản đã được cấp quyền. Chạy từ thư mục gốc repo. [Nguồn VietHTR-Line](https://huggingface.co/datasets/5CD-AI/VietHTR-Line)
+
+```bash
+python -m pip install datasets huggingface_hub
+hf auth login
+python scripts/data/prepare_viethtr.py
+```
+
+Script tải hoặc dùng lại cache `VietHTR-line/`, rồi tạo `data/viet_htr.zip` với các shard Arrow trong `viet_htr/train/` và `viet_htr/test/`. Đặt `--cache-dir` hoặc `--output` để chọn vị trí khác. Để chạy lại đúng split dùng trong báo cáo, dùng gói gốc đã lưu dưới `handwriting_input/`.
+
 ## 2. Mở notebook và kết nối Drive
 
 1. Dùng shortcut đã có tới **`Hoc_sau_project`** trong **My Drive**. Nếu thư mục nhóm đã nằm trong My Drive, dùng đường dẫn trực tiếp đến thư mục đó. [Cách tạo shortcut trên Drive](https://support.google.com/drive/answer/9700156)
