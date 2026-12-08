@@ -7,7 +7,7 @@ python-multipart>=0.0.20
 torch>=2.4
 uvicorn[standard]>=0.30
 
-# Dùng cho detector PP-OCRv6 Medium (nếu thiếu, backend tự chuyển sang projection detector khi OCR_DETECTOR=auto):
+# Dùng cho detector PP-OCRv6 Medium (mặc định; đặt OCR_DETECTOR=projection nếu muốn chạy không cần các gói này):
 opencv-python-headless>=4.9
 torchvision
 transformers==5.20.2

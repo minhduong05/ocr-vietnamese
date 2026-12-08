@@ -113,7 +113,7 @@ class Registry:
         self._loaded: OrderedDict[tuple[str, str], Recognizer] = OrderedDict()
         self._errors: dict[tuple[str, str], str] = {}
         self._detector: PaddleTextDetector | ProjectionDetector | None = None
-        self.detector_name: str = os.environ.get("OCR_DETECTOR", "auto").strip().lower() or "auto"
+        self.detector_name: str = os.environ.get("OCR_DETECTOR", "paddle").strip().lower() or "paddle"
         self._lock = threading.Lock()
         if self.device.type == "cpu":
             torch.set_num_threads(max(1, min(8, os.cpu_count() or 1)))
@@ -204,13 +204,13 @@ class Registry:
         with self._lock:
             if self._detector is not None:
                 return self._detector
-            kind = os.environ.get("OCR_DETECTOR", "auto").strip().lower() or "auto"
+            kind = os.environ.get("OCR_DETECTOR", "paddle").strip().lower() or "paddle"
             if kind == "projection":
                 self._detector = ProjectionDetector()
                 self.detector_name = "projection"
                 return self._detector
             if kind not in ("paddle", "auto"):
-                raise DetectorUnavailable("Đặt OCR_DETECTOR thành auto, paddle hoặc projection.")
+                raise DetectorUnavailable("Đặt OCR_DETECTOR thành paddle, projection hoặc auto.")
             model_path = os.environ.get("OCR_DETECTOR_CHECKPOINT") or None
             try:
                 self._detector = PaddleTextDetector(self.device, model_path)

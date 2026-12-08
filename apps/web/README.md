@@ -4,8 +4,8 @@ Frontend Next.js (React + TypeScript) cho phần 3 của đề xuất: người 
 xem khung từng dòng trên ảnh, sửa văn bản nhận dạng, rồi sao chép hoặc tải TXT/JSON.
 
 Web gọi backend OCR thật trong `apps/api` (mặc định `http://localhost:8000`). Backend dùng **PP-OCRv6 Medium**
-để phát hiện và nắn vùng chữ, sau đó nhận dạng bằng checkpoint của nhóm. Cách cài backend
-và tải checkpoint: [apps/api/README.md](../api/README.md).
+tách vùng chữ và nhận dạng bằng checkpoint của nhóm. Cách cài backend và tải checkpoint:
+[apps/api/README.md](../api/README.md).
 
 ## Chạy
 
@@ -33,7 +33,7 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 ## Tính năng
 
 - Tải ảnh bằng nút chọn tệp, kéo thả vào khung, hoặc dán bằng Ctrl+V. Có 2 ảnh mẫu trong `public/samples/`.
-- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình nhận dạng (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
+- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
 - Ảnh hiện khung từng dòng, đánh số theo thứ tự đọc. Rê chuột hoặc bấm vào khung sẽ làm nổi dòng tương ứng ở danh sách, và ngược lại.
 - Mỗi dòng có ảnh cắt, ô sửa văn bản, độ tin cậy; dòng dưới 80% được tô vàng. Có nút khôi phục bản gốc.
 - Tab Toàn văn để sửa cả đoạn. Sao chép, tải `.txt`, tải `.json` (kèm toạ độ, độ tin cậy và bản đã sửa).
@@ -41,21 +41,27 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 
 ## Nối với backend thật
 
-Backend dùng chung của nhóm nằm ở [apps/api](../api/README.md). Đổi địa chỉ backend bằng `NEXT_PUBLIC_OCR_API_URL`
-trong `apps/web/.env.local`, ví dụ:
+Backend dùng chung của nhóm nằm ở [apps/api](../api/README.md). Chạy FastAPI từ thư mục gốc repo. Frontend trao đổi qua HTTP và có thể chạy trên máy khác.
+
+Tạo `apps/web/.env.local` nếu cần đổi URL backend (để trống thì mặc định là `http://localhost:8000`):
 
 ```bash
 NEXT_PUBLIC_OCR_API_URL=http://localhost:8000
 ```
 
-Khởi động lại `npm run dev` sau khi đổi URL. Nếu chạy trên hai máy khác nhau, thêm origin của web vào
-`OCR_CORS_ORIGINS` hoặc `OCR_WEB_ORIGINS` phía backend.
+Khởi động lại `npm run dev` sau khi đổi URL. Nếu hai dịch vụ chạy trên hai máy, đặt URL theo địa chỉ máy backend và khai báo origin của web bằng `OCR_CORS_ORIGINS` hoặc `OCR_WEB_ORIGINS` phía API.
 
-1. Web đọc `GET /api/v1/models` để lấy trạng thái khả dụng của từng model theo kiểu chữ (`printed` / `handwritten`).
-2. Khi nhận dạng, web gửi `image`, `mode`, `model` qua `POST /api/v1/ocr` (`multipart/form-data`).
-3. Phản hồi `OcrResponse` (`lib/types.ts`) gồm `image`, `lines[]` (`polygon`, `text`, `confidence`, `finished`, `no_eos`), `text`, `timing`, `model`, `device`, `detector`.
+Web gọi:
 
-Chi tiết hợp đồng và JSON mẫu: [Tích hợp API](../api/README.md#gọi-từ-frontend).
+```
+GET  {NEXT_PUBLIC_OCR_API_URL}/api/v1/models
+POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
+  image  tệp ảnh
+  mode   "printed" | "handwritten"
+  model  "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
+```
+
+API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten` (hai bản MoE hỗ trợ `printed`). Hợp đồng và JSON mẫu chi tiết xem tại [Tích hợp API](../api/README.md#gọi-từ-frontend).
 
 ## Cấu trúc
 
