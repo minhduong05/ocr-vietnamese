@@ -49,11 +49,18 @@ export default function ImageStage(props: Props) {
       onDrop={onDrop}
     >
       <div className="stage-bar">
-        <span className="stage-title">{props.fileName ?? "Chưa có ảnh"}</span>
+        <div className="stage-bar-left">
+          <span className="stage-title">{props.fileName ?? "Ảnh tài liệu đầu vào"}</span>
+          {dims && (
+            <span className="dim-pill">
+              {dims.width} × {dims.height} px
+            </span>
+          )}
+        </div>
         {result && (
           <label className="toggle">
             <input type="checkbox" checked={showBoxes} onChange={props.onToggleBoxes} />
-            Hiện khung dòng
+            Hiện khung dòng ({result.lines.length})
           </label>
         )}
       </div>
@@ -61,17 +68,38 @@ export default function ImageStage(props: Props) {
       <div className="paper">
         {!imageUrl ? (
           <div className="empty">
+            <div className="empty-icon" aria-hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+                <path
+                  d="M7 15.5 10.5 12l2.5 2.5 2.5-3 2.5 4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="9" cy="8.5" r="1.3" fill="currentColor" />
+              </svg>
+            </div>
             <h2>Thả ảnh đoạn văn vào đây</h2>
-            <p>Hoặc dán ảnh bằng Ctrl+V, chọn tệp từ máy, hay thử một ảnh mẫu. Hỗ trợ JPG, PNG, WEBP, tối đa 10 MB.</p>
+            <p>
+              Hỗ trợ kéo thả, dán bằng <kbd>Ctrl+V</kbd>, chọn tệp từ máy, hoặc thử nhanh ảnh mẫu. Định dạng JPG, PNG,
+              WEBP, BMP (tối đa 10 MB).
+            </p>
             <div className="empty-actions">
               <button type="button" className="btn primary" onClick={props.onPickFile}>
                 Chọn ảnh từ máy
               </button>
               {SAMPLES.map((s) => (
                 <button key={s.id} type="button" className="btn" onClick={() => props.onSample(s.id)}>
-                  Thử ảnh “{s.label}”
+                  Thử “{s.label}”
                 </button>
               ))}
+            </div>
+            <div className="empty-pills" aria-hidden>
+              <span>PP-OCRv6 tách dòng</span>
+              <span>Nắn phối cảnh 4 góc</span>
+              <span>4 mô hình Stage 1 · 2 mô hình Fine-tuned</span>
             </div>
           </div>
         ) : (

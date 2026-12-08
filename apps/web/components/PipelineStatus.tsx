@@ -8,14 +8,21 @@ interface Props {
   step: PipelineStep | null;
   result: OcrResponse | null;
   lineCount: number;
+  runLabel?: string;
 }
 
 function ms(v: number) {
   return v >= 1000 ? `${(v / 1000).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} giây` : `${v} ms`;
 }
 
-export default function PipelineStatus({ status, step, result, lineCount }: Props) {
+export default function PipelineStatus({ status, step, result, lineCount, runLabel }: Props) {
   const current = step ? PIPELINE_STEPS.findIndex((s) => s.id === step) : -1;
+  const detName =
+    result?.detector === "paddle"
+      ? "PP-OCRv6"
+      : result?.detector === "projection"
+        ? "Chiếu ngang"
+        : null;
 
   return (
     <footer className="pipeline" aria-label="Tiến trình xử lý">
@@ -34,10 +41,11 @@ export default function PipelineStatus({ status, step, result, lineCount }: Prop
       </ol>
       {status === "done" && result && (
         <p className="timing">
-          {lineCount} dòng. Tìm và ghép dòng {ms(result.timing.detection_ms)}, nhận dạng{" "}
-          {ms(result.timing.recognition_ms)}, tổng {ms(result.timing.total_ms)}.{" "}
+          <strong>{lineCount} dòng</strong> · Tách dòng{detName ? ` (${detName})` : ""}{" "}
+          {ms(result.timing.detection_ms)}, nhận dạng {ms(result.timing.recognition_ms)}, tổng{" "}
+          {ms(result.timing.total_ms)} ·{" "}
           <span className="model-name">
-            {MODEL_OPTIONS.find((m) => m.id === result.model.name)?.label ?? result.model.name}
+            {runLabel ?? MODEL_OPTIONS.find((m) => m.id === result.model.name)?.label ?? result.model.name}
             {result.mock ? " (mô phỏng)" : ""}
           </span>
         </p>

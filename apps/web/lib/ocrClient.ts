@@ -28,6 +28,7 @@ export async function fetchModels(): Promise<ModelsResponse> {
   if (IS_MOCK) {
     return {
       device: "trình duyệt",
+      detector: "projection",
       checkpoint_dir: "",
       models: MODEL_OPTIONS.map((m) => ({
         id: m.id,
