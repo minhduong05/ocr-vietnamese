@@ -5,15 +5,14 @@ from pprint import pformat
 
 import nbformat as nbf
 
-from scripts.build_b_vietocr_kaggle_notebook import SOURCE, VARIANTS
-from scripts.build_transformer_notebooks import NOTEBOOKS, inline_source
+from scripts.build_b_vietocr_kaggle_notebook import NOTEBOOKS, SOURCE, VARIANTS, inline_source
 
 
-OUTPUT = NOTEBOOKS / "Pipeline B - Compare Aux CTC and Position Attention - Kaggle Offline.ipynb"
-FOUR_OUTPUT = NOTEBOOKS / "Compare 4 OCR Models - Kaggle Offline.ipynb"
-COLAB_OUTPUT = NOTEBOOKS / "Test 4 OCR Models - Colab T4.ipynb"
+OUTPUT = NOTEBOOKS / "evaluate" / "Pipeline B - Compare Aux CTC and Position Attention - Kaggle Offline.ipynb"
+FOUR_OUTPUT = NOTEBOOKS / "evaluate" / "Compare 4 OCR Models - Kaggle Offline.ipynb"
+COLAB_OUTPUT = NOTEBOOKS / "evaluate" / "Test 4 OCR Models - Colab T4.ipynb"
 VIETOCR_NAMES = {"aux_ctc": "Auxiliary CTC", "position_attention": "Position Attention"}
-REFERENCE_NAMES = {"crnn": "CRNN", "hoang_transformer": "Model 2 của Hoàng"}
+REFERENCE_NAMES = {"crnn": "CRNN", "hoang_transformer": "Transformer OCR"}
 REFERENCE_LAYOUTS = {
     "crnn": ("crnn_best_macro_cer.pt", "checkpoints_model1_crnn/crnn_best_macro_cer.pt"),
     "hoang_transformer": ("hoang_best_macro_cer.pt", "cnn_transformer_scratch_t4_v1/best_macro_cer.pt",
@@ -659,7 +658,7 @@ def build(four_models=False, colab=False):
     if colab:
         introduction = """# Test 4 model OCR trên Google Colab
 
-Một lượt chạy chấm **CRNN**, **Model 2 của Hoàng**, **Auxiliary CTC** và **Position Attention**
+Một lượt chạy chấm **CRNN**, **Transformer OCR**, **Auxiliary CTC** và **Position Attention**
 trên **54.828 dòng Stage 1** và **25.000 dòng External**. Bốn checkpoint lần lượt dùng cùng
 GPU, batch, tiền xử lý và nhãn. Notebook chấm CER, WER, Exact Match và số dòng thiếu EOS.
 
@@ -667,14 +666,14 @@ GPU, batch, tiền xử lý và nhãn. Notebook chấm CER, WER, Exact Match và
 
 1. Dùng tài khoản Google chạy Colab để thêm lối tắt đến thư mục **DATA** của nhóm vào **My Drive**,
    đặt tên **OCR_DATA**. Nếu lối tắt `OCR_DATA` sẵn có mở ra thư mục cha chứa `DATA`, notebook
-   cũng nhận cấu trúc đó. CRNN, Model 2 của Hoàng, split Stage 1 và hai ZIP được đọc từ thư mục này.
+   cũng nhận cấu trúc đó. CRNN, Transformer OCR, split Stage 1 và hai ZIP được đọc từ thư mục này.
    [DATA của nhóm](https://drive.google.com/drive/folders/15phi71lVMWaNjh33PhPZkQazUabvTCUq)
 2. Notebook đọc các checkpoint đã có sẵn trong **DATA**.
 
    | Model | Epoch best | Đường dẫn trong DATA |
    | --- | ---: | --- |
    | CRNN | 15 | `checkpoints_model1_crnn/crnn_best_macro_cer.pt` |
-   | Model 2 của Hoàng | 14 | `checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt` |
+   | Transformer OCR | 14 | `checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt` |
    | Auxiliary CTC | 13 | `checkpoints_model3_moe_ctc/best_macro_cer.zip` |
    | Position Attention | 19 | `checkpoints_model4_moe_posstionattention/best_macro_cer.zip` |
 
@@ -723,7 +722,7 @@ trên cả Stage 1 và External OCR 25k. Bốn model lần lượt dùng cùng G
    `best_macro_cer.pt` của Hoàng thành `hoang_best_macro_cer.pt`. Đưa hai tệp vào một Kaggle Dataset
    riêng, ví dụ **OCR Reference Checkpoints**, rồi gắn dataset đó vào notebook.
    [CRNN epoch 15](https://drive.google.com/file/d/1lWtQMXzQmCI7GNdFSZn6hNrFBnRLnuAZ/view) ·
-   [Model 2 của Hoàng epoch 14](https://drive.google.com/file/d/1uyi89edGya6bCThU0U-cn9qBI7MMwyvO/view)
+   [Transformer OCR epoch 14](https://drive.google.com/file/d/1uyi89edGya6bCThU0U-cn9qBI7MMwyvO/view)
 4. Gắn output của hai phiên Kaggle đã train **Auxiliary CTC** và **Position Attention** qua
    **Add Input → Notebook Output Files**. Mỗi output cần có `best_macro_cer.pt` trong thư mục
    run tương ứng. Position Attention của bạn chọn phiên có best ở epoch 19. Nếu muốn lưu bản

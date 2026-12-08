@@ -1,0 +1,7 @@
+﻿group,lines,delta_cer,delta_wer,delta_exact_match,delta_no_eos,delta_no_eos_pct,delta_deleted_chars,delta_tail_deleted_chars,delta_lines_with_tail_deletion,checkpoint_kind,checkpoint_version
+all,54828,-0.9537940262897173,-1.0231303040824127,0.009119428029478627,-121,-0.22069015831327077,228,84,13,original,original-epoch-14
+vi,19699,-0.8244407639573144,-0.9072797374191968,0.010152799634511211,-43,-0.21828519214173303,54,35,5,original,original-epoch-14
+greedy_no_eos,981,-17.991621568755278,-20.169814590192317,0.509683995922528,-121,-12.334352701325173,228,84,13,original,original-epoch-14
+en,19631,-1.3651909922373378,-1.5495902606818888,0.01528195201466076,-78,-0.39733075238143734,174,49,8,original,original-epoch-14
+meta,14773,0.0,0.0,0.0,0,0.0,0,0,0,original,original-epoch-14
+random,725,0.0,0.0,0.0,0,0.0,0,0,0,original,original-epoch-14

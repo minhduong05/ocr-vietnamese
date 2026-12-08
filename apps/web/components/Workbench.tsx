@@ -103,7 +103,7 @@ export default function Workbench() {
             original: l.text.normalize("NFC"),
             text: l.text.normalize("NFC"),
             confidence: l.confidence,
-            finished: l.finished !== false,
+            finished: l.finished !== undefined ? l.finished : l.no_eos !== true,
           })),
         );
         setLastRun({ mode: m, model: mdl });

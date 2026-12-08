@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-11-05T12:48:16",
+  "seed": 42,
+  "split_pct": {
+    "train": 80,
+    "val": 10,
+    "test": 10
+  },
+  "oov_policy": "drop",
+  "max_seq_len_train": 170,
+  "max_aspect_ratio_train": 35.0,
+  "max_ppc": 120.0,
+  "stride": 4,
+  "input_height": 64,
+  "char_mapping": {
+    "“": "\"",
+    "”": "\"",
+    "‘": "'",
+    "’": "'",
+    "—": "-",
+    "–": "-",
+    "−": "-",
+    "…": "...",
+    "Ð": "Đ",
+    "ð": "đ",
+    " ": " ",
+    "​": null,
+    "‌": null,
+    "‍": null,
+    "﻿": null
+  },
+  "counts": {
+    "raw_total": 594000,
+    "quality_ok": 549472,
+    "train": 426167,
+    "val": 55312,
+    "test": 54828,
+    "val_small": 10000,
+    "test_unseen": 32624
+  },
+  "reject_breakdown": {
+    "GIỮ (OK)": 549472,
+    "ký tự ngoài bảng chuẩn 229": 44519,
+    "PPC quá cao": 9
+  }
+}

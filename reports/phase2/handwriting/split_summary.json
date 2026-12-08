@@ -1,0 +1,77 @@
+{
+  "seed": 2026,
+  "val_fraction_target": 0.1,
+  "original_counts": [
+    {
+      "source": "viet_htr",
+      "original_split": "train",
+      "samples": 59247
+    },
+    {
+      "source": "uit_hwdb",
+      "original_split": "train",
+      "samples": 7028
+    },
+    {
+      "source": "inkdata",
+      "original_split": "train",
+      "samples": 5483
+    },
+    {
+      "source": "viet_htr",
+      "original_split": "test",
+      "samples": 1000
+    },
+    {
+      "source": "uit_hwdb",
+      "original_split": "test",
+      "samples": 201
+    },
+    {
+      "source": "inkdata",
+      "original_split": "test",
+      "samples": 1813
+    }
+  ],
+  "prepared_counts": [
+    {
+      "source": "inkdata",
+      "train": 6555,
+      "val": 734,
+      "val_pct": 10.07
+    },
+    {
+      "source": "uit_hwdb",
+      "train": 6504,
+      "val": 725,
+      "val_pct": 10.03
+    },
+    {
+      "source": "viet_htr",
+      "train": 54222,
+      "val": 6025,
+      "val_pct": 10.0
+    }
+  ],
+  "excluded_counts": [
+    {
+      "source": "inkdata",
+      "reason": "duplicate_image",
+      "samples": 7
+    }
+  ],
+  "image": {
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "modes": [
+      "L",
+      "RGB"
+    ],
+    "orientation": "EXIF",
+    "size": "native",
+    "alpha_background": "white"
+  },
+  "label_normalization": "NFC; collapse Unicode whitespace; reject remaining Cc, Cf, Cs"
+}

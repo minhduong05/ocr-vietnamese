@@ -16,7 +16,7 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[1]
 TMP = ROOT / 'tmp' / 'pdfs'
 ASSETS = TMP / 'assets'
-OUTPUT = ROOT / 'output' / 'pdf'
+OUTPUT = ROOT / 'reports' / 'phase2' / 'handwriting'
 for directory in (TMP, ASSETS, OUTPUT):
     directory.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault('MPLCONFIGDIR', str(TMP / 'matplotlib'))
@@ -859,7 +859,7 @@ def background(canvas,doc):
     canvas.drawRightString(PAGE_W-48,26,f'{doc.page} / {len(PAGES)}')
     canvas.restoreState()
 
-pdf_path=OUTPUT/'Bao_cao_EDA_va_de_xuat_huan_luyen_chu_viet_tay.pdf'
+pdf_path=OUTPUT/'eda.pdf'
 HEIGHT=PAGE_H-65-47
 doc=ReportDoc(str(pdf_path),pagesize=A4,leftMargin=48,rightMargin=48,topMargin=65,bottomMargin=47,
     title='Phân tích chi tiết UIT_HWDB_line và viet_htr - Đề xuất chuẩn bị huấn luyện',

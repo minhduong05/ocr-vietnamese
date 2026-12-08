@@ -24,16 +24,22 @@ export interface OcrLine {
   confidence: number;
   /** false nếu decoder chưa sinh ký hiệu kết thúc trong giới hạn bước (dòng có thể bị lặp). */
   finished?: boolean;
+  /** true nếu decoder chạm giới hạn bước mà chưa sinh EOS (tương đương !finished). */
+  no_eos?: boolean;
 }
 
 export interface OcrResponse {
   image: { width: number; height: number };
   /** Các dòng đã sắp theo thứ tự đọc. */
   lines: OcrLine[];
+  /** Toàn văn đã ghép bằng dấu xuống dòng. */
+  text?: string;
   timing: { detection_ms: number; recognition_ms: number; total_ms: number };
-  model: { name: OcrModel; mode: OcrMode; version?: string | null };
+  model: { id?: string; name: OcrModel; mode: OcrMode; version?: string | null };
   /** Thiết bị chạy model, ví dụ "cpu" hoặc "cuda". */
   device?: string;
+  /** Bộ phát hiện dòng đã dùng, ví dụ "paddle" hoặc "projection". */
+  detector?: string;
   /** true nếu kết quả do bộ mô phỏng tạo ra, không phải model thật. */
   mock?: boolean;
 }

@@ -4,16 +4,16 @@ Frontend Next.js (React + TypeScript) cho phần 3 của đề xuất: người 
 xem khung từng dòng trên ảnh, sửa văn bản nhận dạng, rồi sao chép hoặc tải TXT/JSON.
 
 Web gọi backend OCR thật trong `apps/api` (mặc định `http://localhost:8000`). Backend tách dòng
-và nhận dạng bằng checkpoint của nhóm. Cách cài backend và tải checkpoint: [apps/api/README.md](../api/README.md).
+(PP-OCRv6 Medium hoặc chiếu ngang Otsu) và nhận dạng bằng checkpoint của nhóm. Cách cài backend
+và tải checkpoint: [apps/api/README.md](../api/README.md).
 
 ## Chạy
 
 Cần Node.js 20.9 trở lên. Mở hai cửa sổ terminal:
 
 ```powershell
-# Terminal 1: backend (sau khi đã cài Python và checkpoint theo apps/api/README.md)
-cd apps/api
-uvicorn main:app --port 8000
+# Terminal 1: backend (từ thư mục gốc repo, sau khi đã cài Python và checkpoint theo apps/api/README.md)
+python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
 
 # Terminal 2: web
 cd apps/web
@@ -42,7 +42,7 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 ## Hợp đồng API
 
 Đổi địa chỉ backend bằng `NEXT_PUBLIC_OCR_API_URL` trong `apps/web/.env.local`, ví dụ `http://192.168.1.20:8000`
-(khi đó thêm địa chỉ web vào `OCR_CORS_ORIGINS` của backend). Web gửi:
+(khi đó thêm địa chỉ web vào `OCR_CORS_ORIGINS` hoặc `OCR_WEB_ORIGINS` của backend). Web gửi:
 
 ```
 POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
@@ -51,7 +51,9 @@ POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
   model  "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
 ```
 
-và nhận JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
+API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten` (hai bản MoE hỗ trợ `printed`). Xem chi tiết tại [hợp đồng API](../api/README.md).
+
+Frontend chờ JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
 
 ```json
 {
@@ -62,12 +64,15 @@ và nhận JSON đúng kiểu `OcrResponse` trong `lib/types.ts`:
       "polygon": [[110, 90], [480, 90], [480, 150], [110, 150]],
       "text": "Truyện Kiều",
       "confidence": 0.96,
-      "finished": true
+      "finished": true,
+      "no_eos": false
     }
   ],
+  "text": "Truyện Kiều",
   "timing": { "detection_ms": 12, "recognition_ms": 340, "total_ms": 352 },
-  "model": { "name": "crnn", "mode": "printed", "version": "epoch 15" },
-  "device": "cpu"
+  "model": { "id": "crnn_printed", "name": "crnn", "mode": "printed", "version": "original-epoch-15" },
+  "device": "cpu",
+  "detector": "paddle"
 }
 ```
 

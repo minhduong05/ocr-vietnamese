@@ -1,19 +1,25 @@
 """Chạy OCR từ dòng lệnh, không cần web.
 
-Ví dụ (trong thư mục apps/api):
-    python ocr_cli.py --list
-    python ocr_cli.py anh.png
-    python ocr_cli.py anh.png --model transformer --mode handwritten
-    python ocr_cli.py anh.png --json > ket_qua.json
+Ví dụ (từ gốc repo hoặc trong apps/api):
+    python apps/api/ocr_cli.py --list
+    python apps/api/ocr_cli.py apps/web/public/samples/truyen-kieu.png
+    python apps/api/ocr_cli.py anh.png --model transformer --mode handwritten
+    python apps/api/ocr_cli.py anh.png --json > ket_qua.json
 """
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
-from PIL import Image, ImageOps
+API_DIR = Path(__file__).resolve().parent
+REPO_ROOT = API_DIR.parents[1]
+for _path in (str(REPO_ROOT), str(API_DIR)):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
-from ocr_service.registry import MODES, SPECS, ModelUnavailable, Registry
+from ocr_service.registry import DetectorUnavailable, MODES, ModelUnavailable, Registry, SPECS
+from src.pipeline.detector import open_page
 
 
 def main():
@@ -29,7 +35,7 @@ def main():
 
     registry = Registry()
     if args.list or not args.image:
-        print(f"Thư mục checkpoint: {registry.root}\nThiết bị: {registry.device}\n")
+        print(f"Thư mục checkpoint: {registry.root}\nThiết bị: {registry.device}\nDetector: {registry.detector_name}\n")
         for model in registry.status():
             for mode, entry in model["modes"].items():
                 mark = "OK   " if entry["available"] else "THIẾU"
@@ -39,10 +45,11 @@ def main():
                     print(f"        tải từ Drive: {entry['drive_source']}")
         return
 
-    image = ImageOps.exif_transpose(Image.open(args.image)).convert("RGB")
+    with open(args.image, "rb") as stream:
+        image = open_page(stream)
     try:
         result = registry.run(image, args.model, args.mode)
-    except ModelUnavailable as exc:
+    except (ModelUnavailable, DetectorUnavailable) as exc:
         sys.exit(f"Lỗi: {exc}")
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -50,8 +57,10 @@ def main():
     for i, line in enumerate(result["lines"], 1):
         print(f"{i:>3}. [{line['confidence']:.0%}] {line['text']}")
     t = result["timing"]
-    print(f"\n{len(result['lines'])} dòng | tách dòng {t['detection_ms']} ms | nhận dạng {t['recognition_ms']} ms "
-          f"| {result['device']}")
+    print(
+        f"\n{len(result['lines'])} dòng | tách dòng {t['detection_ms']} ms ({result['detector']}) "
+        f"| nhận dạng {t['recognition_ms']} ms | {result['device']}"
+    )
 
 
 if __name__ == "__main__":

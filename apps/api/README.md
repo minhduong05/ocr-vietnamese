@@ -1,22 +1,19 @@
-# Backend OCR (FastAPI)
+# Backend OCR tiếng Việt (FastAPI)
 
-Nhận ảnh đoạn văn, tách thành từng dòng, rồi nhận dạng mỗi dòng bằng checkpoint của nhóm.
-Web demo trong `apps/web` gọi backend này. Có thể chạy OCR bằng dòng lệnh mà không cần web.
+Nhận ảnh đoạn văn, tách vùng/dòng chữ bằng PP-OCRv6 Medium (hoặc chiếu ngang Otsu khi offline/thiếu thư viện detector), rồi nhận dạng từng dòng bằng checkpoint của nhóm. Web demo trong `apps/web` gọi backend này. Có thể chạy OCR bằng dòng lệnh qua `apps/api/ocr_cli.py`.
 
-| Model (`--model`) | Chữ in (`printed`) | Chữ viết tay (`handwritten`) |
+| Model (`model`) | Chữ in (`printed`) | Chữ viết tay (`handwritten`) |
 | --- | --- | --- |
-| `crnn` | Phase 1, CER External 6,38% | Phase 2 full fine-tune |
-| `transformer` | Phase 1, CER External 8,74% | Phase 2 full fine-tune |
+| `crnn` | Phase 1 gốc, epoch 15 (CER External 6,38%) | Phase 2 full fine-tune, epoch 76 |
+| `transformer` | Phase 1 gốc, epoch 14 (CER External 8,74%) | Phase 2 full fine-tune, epoch 45 |
 | `moe_aux_ctc` | Phase 1, CER External 9,59% | Chưa train |
 | `moe_position_attention` | Phase 1, CER External 10,53% | Chưa train |
 
-Tiền xử lý và giải mã giống lúc chấm test: ảnh xám cao 64 px, rộng tối đa 3.200 px, đệm trắng
-đến bội số 4, chuẩn hóa 0,5/0,5. CRNN giải mã CTC greedy, ba Transformer giải mã greedy tối đa 342 bước.
-Độ tin cậy của một dòng là trung bình xác suất của các ký tự model chọn.
+Tiền xử lý và giải mã giống lúc chấm test: ảnh xám cao 64 px, rộng tối đa 3.200 px, đệm trắng đến bội số 4, chuẩn hóa 0,5/0,5. CRNN giải mã CTC greedy; ba Transformer giải mã greedy tối đa 342 bước. Độ tin cậy của một dòng là trung bình xác suất của các ký tự model chọn.
 
 ## 1. Cài môi trường Python
 
-Cần Python 3.10 trở lên. Chạy các lệnh sau trong PowerShell, tại thư mục gốc của repo.
+Cần Python 3.11 trở lên. Chạy tại thư mục gốc repo:
 
 ```powershell
 python -m venv .venv
@@ -27,76 +24,109 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 # Hoặc máy có GPU NVIDIA (driver CUDA 12.6 trở lên):
 # pip install torch --index-url https://download.pytorch.org/whl/cu126
 
-pip install -r apps/api/requirements.txt
+python -m pip install -r apps/api/requirements.txt gdown
 ```
 
 Nếu PowerShell chặn `Activate.ps1`, chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` một lần.
 
 ## 2. Tải checkpoint từ Drive của nhóm
 
-Checkpoint không nằm trong Git. Tải từ [thư mục dự án trên Drive](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=sharing)
-(đường dẫn dưới đây tính từ `Hoc_sau_project/`), rồi **đổi tên** và đặt vào thư mục `checkpoints/` ở gốc repo:
+Checkpoint không nằm trong Git. Với bốn checkpoint chính (`crnn` và `transformer` cho cả `printed` và `handwritten`), tải tự động và kiểm tra SHA-256 bằng script:
 
-| Tệp trên Drive | Lưu thành |
-| --- | --- |
-| `DATA/checkpoints_model1_crnn/crnn_best_macro_cer.pt` | `checkpoints/printed/crnn.pt` |
-| `DATA/checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt` | `checkpoints/printed/transformer.pt` |
-| `DATA/checkpoints_model3_moe_ctc/best_macro_cer.zip` | `checkpoints/printed/moe_aux_ctc.zip` (giữ nguyên ZIP) |
-| `DATA/checkpoints_model4_moe_posstionattention/best_macro_cer.zip` | `checkpoints/printed/moe_position_attention.zip` |
-| `crnn_handwriting_runs/full/<mã lượt chạy>/best_merged.pt` | `checkpoints/handwritten/crnn.pt` |
-| `transformer_ocr_handwriting_runs/full/<mã lượt chạy>/best_macro_cer.pt` | `checkpoints/handwritten/transformer.pt` |
+```powershell
+python scripts/fetch_api_checkpoints.py
+# Hoặc nếu đã đồng bộ thư mục Drive về máy:
+python scripts/fetch_api_checkpoints.py --drive-root "D:/Hoc_sau_project"
+```
 
-Không cần đủ cả sáu tệp: model nào thiếu tệp sẽ bị khóa trên web. Nên có ít nhất `printed/crnn.pt`.
-Với chữ viết tay, chọn lượt chạy có `result.json` / `results.json` tốt nhất. Thư mục `checkpoints/`
-và mọi tệp `.pt`, `.zip` đã nằm trong `.gitignore`. Backend tự nhận dạng loại checkpoint và báo lỗi
-nếu đặt nhầm, ví dụ để tệp Transformer vào chỗ của CRNN.
+| ID | Tệp trên Drive | Đường dẫn mặc định (`fetch_api_checkpoints.py`) | Đường dẫn rút gọn được hỗ trợ | Biến ghi đè |
+| --- | --- | --- | --- | --- |
+| `crnn_printed` | [CRNN gốc](https://drive.google.com/file/d/1lWtQMXzQmCI7GNdFSZn6hNrFBnRLnuAZ/view) | `checkpoints/crnn/printed/crnn_best_macro_cer.pt` | `checkpoints/printed/crnn.pt` | `OCR_CRNN_PRINTED_CHECKPOINT` |
+| `transformer_printed` | [Transformer OCR gốc](https://drive.google.com/file/d/1uyi89edGya6bCThU0U-cn9qBI7MMwyvO/view) | `checkpoints/transformer_ocr/printed/best_macro_cer.pt` | `checkpoints/printed/transformer.pt` | `OCR_TRANSFORMER_PRINTED_CHECKPOINT` |
+| `crnn_handwritten` | [CRNN Full](https://drive.google.com/file/d/13aB0imyJE_NyO6oJRotB3JBrKquBxSfB/view) | `checkpoints/crnn/handwritten/best_merged.pt` | `checkpoints/handwritten/crnn.pt` | `OCR_CRNN_HANDWRITTEN_CHECKPOINT` |
+| `transformer_handwritten` | [Transformer OCR Full](https://drive.google.com/file/d/1CGcYfCh-g0vPNjcC0f9yc4hfl6eCW-jh/view) | `checkpoints/transformer_ocr/handwritten/best_macro_cer.pt` | `checkpoints/handwritten/transformer.pt` | `OCR_TRANSFORMER_HANDWRITTEN_CHECKPOINT` |
+
+Để dùng thêm hai bản MoE Phase 1 (`printed`), tải từ [thư mục dự án trên Drive](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=sharing):
+
+- `DATA/checkpoints_model3_moe_ctc/best_macro_cer.zip` → `checkpoints/printed/moe_aux_ctc.zip` (giữ nguyên ZIP)
+- `DATA/checkpoints_model4_moe_posstionattention/best_macro_cer.zip` → `checkpoints/printed/moe_position_attention.zip`
+
+Không cần đủ cả sáu tệp: model nào thiếu tệp sẽ bị khóa trên web. Backend tự nhận dạng loại checkpoint và báo lỗi nếu đặt nhầm.
 
 ## 3. Chạy OCR bằng dòng lệnh
 
 ```powershell
-cd apps/api
-python ocr_cli.py --list                                   # xem checkpoint đã có / còn thiếu
-python ocr_cli.py ..\web\public\samples\truyen-kieu.png     # CRNN, chữ in
-python ocr_cli.py anh_viet_tay.jpg --model transformer --mode handwritten
-python ocr_cli.py anh.png --json > ket_qua.json            # toàn bộ kết quả, kèm toạ độ dòng
+python apps/api/ocr_cli.py --list
+python apps/api/ocr_cli.py apps/web/public/samples/truyen-kieu.png
+python apps/api/ocr_cli.py anh_viet_tay.jpg --model transformer --mode handwritten
+python apps/api/ocr_cli.py anh.png --json > ket_qua.json
 ```
 
-Mỗi dòng in ra kèm độ tin cậy, ví dụ `  2. [97%] Trăm năm trong cõi người ta,`.
-
 ## 4. Chạy máy chủ cho web
+
+Từ thư mục gốc repo:
+
+```powershell
+python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Hoặc từ thư mục `apps/api`:
 
 ```powershell
 cd apps/api
 uvicorn main:app --port 8000
 ```
 
-Mở <http://localhost:8000/docs> để thử API trên trình duyệt. Sau đó chạy web theo [apps/web/README.md](../web/README.md).
-Lần đầu dùng một model, backend mất vài giây để nạp checkpoint. Các lần sau dùng bản đã nạp.
+Mở <http://127.0.0.1:8000/docs> để thử API trên trình duyệt. Sau đó chạy web theo [apps/web/README.md](../web/README.md).
+Nhật ký nằm trong `apps/api/logs/api.log` và `apps/api/logs/crash.log`.
 
 | Biến môi trường | Mặc định | Ý nghĩa |
 | --- | --- | --- |
-| `OCR_CHECKPOINT_DIR` | `<repo>/checkpoints` | Thư mục chứa `printed/` và `handwritten/` |
-| `OCR_DEVICE` | `auto` | `cpu`, `cuda` hoặc `auto` (dùng GPU nếu có) |
+| `OCR_CHECKPOINT_DIR` | `<repo>/checkpoints` | Thư mục chứa checkpoint |
+| `OCR_DEVICE` | `auto` | `cpu`, `cuda`, `cuda:0` hoặc `auto` (dùng GPU nếu có, tự chuyển CPU nếu CUDA lỗi) |
+| `OCR_DETECTOR` | `auto` | `auto` (ưu tiên PP-OCRv6, tự chuyển `projection` nếu thiếu gói/offline), `paddle`, hoặc `projection` |
+| `OCR_DETECTOR_CHECKPOINT` | *(trống)* | Thư mục cục bộ chứa `config.json`, `preprocessor_config.json`, `model.safetensors` của [PP-OCRv6](https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_safetensors) để chạy offline |
 | `OCR_MAX_LOADED_MODELS` | `3` | Số model giữ trong bộ nhớ cùng lúc |
-| `OCR_CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Địa chỉ web được phép gọi API |
+| `OCR_CORS_ORIGINS` / `OCR_WEB_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Danh sách origin được phép gọi API (phân cách dấu phẩy) |
 
-## API
+## 5. Hợp đồng API
 
 | Phương thức | Đường dẫn | Mô tả |
 | --- | --- | --- |
-| GET | `/api/v1/health` | Trạng thái, thiết bị, thư mục checkpoint |
-| GET | `/api/v1/models` | Model nào dùng được cho từng kiểu chữ, kèm lý do nếu thiếu |
-| POST | `/api/v1/ocr` | `multipart/form-data`: `image`, `mode` (`printed`/`handwritten`), `model` |
+| GET | `/health` · `/api/v1/health` | Trạng thái, thiết bị, detector và checkpoint hiện có trên đĩa |
+| GET | `/api/v1/models` | Danh sách model và trạng thái dùng được cho từng kiểu chữ (`printed` / `handwritten`) |
+| POST | `/api/v1/ocr` | `multipart/form-data`: `image` (JPG/PNG/WebP/BMP, ≤ 15 MB, ≤ 20 triệu pixel), `mode`, `model` |
 
-`/api/v1/ocr` trả về `image`, `lines` (mỗi dòng có `polygon`, `text`, `confidence`, `finished`), `timing`,
-`model`, `device`, đúng kiểu `OcrResponse` trong `apps/web/lib/types.ts`. Lỗi trả về `{"detail": "..."}`:
-400 khi ảnh không đọc được, 409 khi model chưa có checkpoint, 413 khi ảnh quá 15 MB.
+```bash
+curl -F "image=@apps/web/public/samples/thong-bao.jpg" -F "mode=printed" -F "model=crnn" http://127.0.0.1:8000/api/v1/ocr
+```
 
-## Giới hạn
+Ví dụ JSON trả về:
 
-- Tách dòng (`ocr_service/detector.py`) dùng ngưỡng Otsu và chiếu ngang, không phải model học sâu.
-  Phù hợp với ảnh văn bản thẳng, một cột, nền đồng đều. Ảnh nghiêng, nhiều cột hoặc chụp ngoài trời
-  nên thay bằng detector như DBNet/PP-OCR, theo đề xuất ban đầu.
-- Các model được train trên ảnh **một dòng**. Ảnh đã cắt sẵn một dòng cho kết quả sát nhất với bảng điểm.
-- Ba model Transformer nhận dạng từng dòng một, để kết quả không đổi theo các dòng khác trong ảnh.
-  Trên CPU, mỗi dòng mất khoảng vài trăm mili giây đến vài giây.
+```json
+{
+  "image": { "width": 800, "height": 600 },
+  "lines": [
+    {
+      "id": "line-1",
+      "polygon": [[24, 82], [354, 82], [354, 124], [24, 124]],
+      "text": "Xin chào Việt Nam",
+      "confidence": 0.95,
+      "finished": true,
+      "no_eos": false
+    }
+  ],
+  "text": "Xin chào Việt Nam",
+  "timing": { "detection_ms": 10, "recognition_ms": 84, "total_ms": 94 },
+  "model": { "id": "crnn_printed", "name": "crnn", "mode": "printed", "version": "original-epoch-15" },
+  "device": "cpu",
+  "detector": "paddle"
+}
+```
+
+- `polygon` gồm bốn góc theo chiều kim đồng hồ từ góc trên trái, theo pixel của ảnh sau khi áp dụng EXIF.
+- `text` là các dòng ghép bằng dấu xuống dòng. Ảnh trống trả `lines: []` và `text: ""`.
+- `finished: false` / `no_eos: true` khi Transformer chạm giới hạn 342 bước mà chưa sinh EOS.
+- Lỗi trả `{"detail": "..."}`: `400` khi ảnh/tham số không hợp lệ, `409` khi model chưa có checkpoint, `413` khi ảnh quá lớn, `503` khi không nạp được detector.
+
+[Notebook demo Colab](../../notebooks/demo/Test%20OCR%20Phase%202%20on%20Your%20Images%20-%20Colab.ipynb)

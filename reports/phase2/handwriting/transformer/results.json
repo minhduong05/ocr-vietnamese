@@ -1,0 +1,100 @@
+{
+  "best_epoch": 45,
+  "epochs_completed": 50,
+  "handwriting": {
+    "per_source": {
+      "uit_hwdb": {
+        "n": 725,
+        "exact": 399,
+        "edits": 913,
+        "chars": 49354,
+        "word_edits": 552,
+        "words": 11414,
+        "no_eos": 0,
+        "cer": 1.8499007172670907,
+        "wer": 4.836166111792536,
+        "exact_match": 55.03448275862069
+      },
+      "viet_htr": {
+        "n": 6025,
+        "exact": 1970,
+        "edits": 15353,
+        "chars": 273153,
+        "word_edits": 10128,
+        "words": 65536,
+        "no_eos": 0,
+        "cer": 5.620659483878998,
+        "wer": 15.4541015625,
+        "exact_match": 32.697095435684645
+      },
+      "inkdata": {
+        "n": 734,
+        "exact": 180,
+        "edits": 3353,
+        "chars": 51235,
+        "word_edits": 1775,
+        "words": 11774,
+        "no_eos": 0,
+        "cer": 6.544354445203474,
+        "wer": 15.075590283675895,
+        "exact_match": 24.52316076294278
+      }
+    },
+    "macro_cer": 4.671638215449854,
+    "no_eos": 0
+  },
+  "printed": {
+    "per_source": {
+      "vi": {
+        "n": 19873,
+        "exact": 9996,
+        "edits": 89521,
+        "chars": 974007,
+        "word_edits": 39687,
+        "words": 213559,
+        "no_eos": 55,
+        "cer": 9.191001707379927,
+        "wer": 18.583623261019202,
+        "exact_match": 50.29940119760479
+      },
+      "en": {
+        "n": 19940,
+        "exact": 10795,
+        "edits": 117382,
+        "chars": 1054354,
+        "word_edits": 39309,
+        "words": 180746,
+        "no_eos": 54,
+        "cer": 11.133072952727453,
+        "wer": 21.74819913027121,
+        "exact_match": 54.137412236710134
+      },
+      "meta": {
+        "n": 14679,
+        "exact": 8297,
+        "edits": 30289,
+        "chars": 305777,
+        "word_edits": 13541,
+        "words": 67021,
+        "no_eos": 0,
+        "cer": 9.905584788914798,
+        "wer": 20.20411512809418,
+        "exact_match": 56.52292390489816
+      },
+      "random": {
+        "n": 820,
+        "exact": 26,
+        "edits": 11403,
+        "chars": 14548,
+        "word_edits": 4341,
+        "words": 867,
+        "no_eos": 1,
+        "cer": 78.38190816607094,
+        "wer": 500.69204152249137,
+        "exact_match": 3.1707317073170733
+      }
+    },
+    "macro_cer": 27.15289190377328,
+    "no_eos": 110
+  }
+}
