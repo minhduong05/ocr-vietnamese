@@ -346,114 +346,90 @@ kbd {
   flex-wrap: wrap;
 }
 
-.stage-stepper {
-  display: flex;
+.mode-tabs {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-subtle);
   flex-wrap: wrap;
 }
 
-.stage-arrow {
-  display: inline-flex;
-  color: var(--ink-soft);
-  opacity: 0.55;
-}
-
-.stage-tab {
+.mode-tab {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 12px 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-subtle);
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
   color: var(--ink-soft);
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.stage-tab:hover:not(:disabled) {
-  border-color: var(--line-strong);
+.mode-tab:hover:not(:disabled) {
   color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
 
-.stage-tab:disabled {
+.mode-tab:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-.stage-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  flex-shrink: 0;
-}
-
-.stage-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.stage-name {
+.mode-tab-name {
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--ink);
+  color: inherit;
 }
 
-.stage-count {
+.mode-tab-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
   font-size: 0.72rem;
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
-.stage-tab.on.accent-printed {
+.mode-tab.on.accent-printed {
   background: var(--s1-soft);
   border-color: var(--s1-border);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--s1) 14%, transparent);
+  color: var(--s1);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--s1) 14%, transparent);
 }
-.stage-tab.on.accent-printed .stage-num {
-  background: var(--s1);
-  border-color: var(--s1);
-  color: var(--tim-ink);
-}
-.stage-tab.on.accent-printed .stage-name {
+.mode-tab.on.accent-printed .mode-tab-count {
+  background: var(--surface);
+  border-color: var(--s1-border);
   color: var(--s1);
 }
 
-.stage-tab.on.accent-handwritten {
+.mode-tab.on.accent-handwritten {
   background: var(--s2-soft);
   border-color: var(--s2-border);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--s2) 14%, transparent);
+  color: var(--s2);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--s2) 14%, transparent);
 }
-.stage-tab.on.accent-handwritten .stage-num {
-  background: var(--s2);
-  border-color: var(--s2);
-  color: var(--tim-ink);
-}
-.stage-tab.on.accent-handwritten .stage-name {
+.mode-tab.on.accent-handwritten .mode-tab-count {
+  background: var(--surface);
+  border-color: var(--s2-border);
   color: var(--s2);
 }
 
-.stage-tab.on.accent-mixed {
+.mode-tab.on.accent-mixed {
   background: var(--s3-soft);
   border-color: var(--s3-border);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--s3) 14%, transparent);
+  color: var(--s3);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--s3) 14%, transparent);
 }
-.stage-tab.on.accent-mixed .stage-num {
-  background: var(--s3);
-  border-color: var(--s3);
-  color: var(--tim-ink);
-}
-.stage-tab.on.accent-mixed .stage-name {
+.mode-tab.on.accent-mixed .mode-tab-count {
+  background: var(--surface);
+  border-color: var(--s3-border);
   color: var(--s3);
 }
 
@@ -1411,11 +1387,12 @@ kbd {
   .app {
     padding: 10px 12px;
   }
-  .stage-arrow {
-    display: none;
+  .mode-tabs {
+    width: 100%;
   }
-  .stage-tab {
+  .mode-tab {
     flex: 1 1 auto;
+    justify-content: center;
   }
   .deck-actions {
     width: 100%;

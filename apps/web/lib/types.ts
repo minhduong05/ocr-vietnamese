@@ -1,14 +1,14 @@
 /**
  * Hợp đồng dữ liệu giữa web và backend OCR (apps/api),
- * kèm cấu hình 3 giai đoạn trình bày:
- *   1. Chữ in (Stage 1): 4 mô hình gốc → chọn 2 mô hình tốt nhất (CRNN, CNN + Transformer)
- *   2. Chữ viết tay (Stage 2): 2 mô hình tốt nhất được full fine-tune
- *   3. Hỗn hợp · In & Viết tay: áp dụng ngược 2 mô hình đã fine-tune cho văn bản hỗn hợp / chữ in
+ * kèm cấu hình 3 chế độ tài liệu:
+ *   - Chữ in: 4 mô hình chữ in gốc (CRNN, CNN + Transformer, 2 bản MoE)
+ *   - Chữ viết tay: 2 mô hình đã full fine-tune (CRNN, CNN + Transformer)
+ *   - Hỗn hợp · In & Viết tay: 2 mô hình đã fine-tune + 2 mô hình chữ in gốc để so sánh trực tiếp
  */
 
 export type OcrMode = "printed" | "handwritten";
 export type OcrModel = "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention";
-export type DemoStage = "printed_s1" | "handwritten_s2" | "mixed_s2";
+export type DemoTab = "printed" | "handwritten" | "mixed";
 
 /** Điểm [x, y] theo pixel của ảnh gốc. */
 export type Point = [number, number];
@@ -49,7 +49,7 @@ export interface OcrRequest {
   model: OcrModel;
 }
 
-/** Các bước của pipeline nhận dạng đoạn văn, theo slide đề xuất. */
+/** Các bước của pipeline nhận dạng đoạn văn. */
 export type PipelineStep = "detect" | "group" | "recognize" | "merge";
 
 export const PIPELINE_STEPS: { id: PipelineStep; label: string }[] = [
@@ -66,149 +66,168 @@ export const MODEL_OPTIONS: { id: OcrModel; label: string }[] = [
   { id: "moe_position_attention", label: "Transformer + MoE (Position Attention)" },
 ];
 
-export interface StageModelCard {
-  /** Khóa duy nhất trong từng giai đoạn. */
+export interface ModelCardSpec {
+  /** Khóa duy nhất cho từng thẻ (cho phép cùng kiến trúc xuất hiện bản gốc và bản fine-tuned). */
   key: string;
   /** Tên model gửi lên API. */
   model: OcrModel;
-  /** Checkpoint mode gửi lên API ("printed" = Stage 1 gốc, "handwritten" = Stage 2 full fine-tuned). */
+  /** Checkpoint mode gửi lên API ("printed" = chữ in gốc, "handwritten" = full fine-tuned). */
   apiMode: OcrMode;
   title: string;
   subtitle: string;
-  /** Huy hiệu ngắn (vd. "Top 1 CER", "Fine-tuned · Ep 45"). */
+  /** Huy hiệu ngắn nổi bật (nếu có). */
   badge?: string;
-  /** Đánh dấu 2 mô hình tốt nhất được chọn sang Stage 2 / bản refine nổi bật. */
+  /** Đánh dấu huy hiệu màu vàng nổi bật. */
   featured?: boolean;
-  /** Chỉ số thực tế từ báo cáo để hỗ trợ thuyết trình. */
+  /** Chỉ số đối chuẩn xác thực từ thư mục reports/. */
   metric: string;
+  /** Tooltip giải thích nguồn gốc chỉ số. */
+  metricTitle: string;
 }
 
-export interface StageDefinition {
-  id: DemoStage;
-  stepNum: number;
+export interface TabDefinition {
+  id: DemoTab;
   label: string;
-  shortLabel: string;
   countLabel: string;
-  /** Tóm tắt 1 dòng vai trò của giai đoạn trong mạch thuyết trình. */
+  /** Mô tả ngắn 1 dòng về chế độ hiện tại. */
   summary: string;
-  /** Kiểu chữ tương ứng để lọc/gợi ý mẫu. */
-  apiMode: OcrMode;
   accent: "printed" | "handwritten" | "mixed";
-  models: StageModelCard[];
+  models: ModelCardSpec[];
 }
 
-export const STAGE_DEFINITIONS: StageDefinition[] = [
+export const TAB_DEFINITIONS: TabDefinition[] = [
   {
-    id: "printed_s1",
-    stepNum: 1,
+    id: "printed",
     label: "Chữ in",
-    shortLabel: "Giai đoạn 1 · Chữ in",
     countLabel: "4 mô hình",
-    summary: "Đối chuẩn 4 kiến trúc chữ in gốc trên External 25k, chọn 2 mô hình tốt nhất (CRNN & CNN + Transformer) sang Giai đoạn 2.",
-    apiMode: "printed",
+    summary:
+      "So sánh 4 mô hình nhận dạng chữ in gốc (chỉ số đo trên tập độc lập External 25k, dòng all).",
     accent: "printed",
     models: [
       {
-        key: "s1-crnn",
+        key: "printed-crnn",
         model: "crnn",
         apiMode: "printed",
         title: "CRNN",
-        subtitle: "CNN + BiLSTM + CTC",
-        badge: "★ Chọn Stage 2",
+        subtitle: "CNN + BiLSTM + CTC · Ep 15",
+        badge: "★ CER tốt nhất",
         featured: true,
-        metric: "CER 6,38% · Top 1",
+        metric: "Ext 25k: CER 6,38% · WER 15,09%",
+        metricTitle: "External 25k (all, 25.000 dòng): CER 6,38%, WER 15,09%, Exact match 72,21%",
       },
       {
-        key: "s1-transformer",
+        key: "printed-transformer",
         model: "transformer",
         apiMode: "printed",
         title: "CNN + Transformer",
-        subtitle: "Encoder-Decoder Greedy",
-        badge: "★ Chọn Stage 2",
+        subtitle: "Encoder-Decoder Greedy · Ep 14",
+        badge: "★ WER tốt nhất",
         featured: true,
-        metric: "WER 12,78% · EM 76,7%",
+        metric: "Ext 25k: CER 8,74% · WER 12,78%",
+        metricTitle: "External 25k (all, 25.000 dòng): CER 8,74%, WER 12,78%, Exact match 76,72%",
       },
       {
-        key: "s1-moe-ctc",
+        key: "printed-moe-ctc",
         model: "moe_aux_ctc",
         apiMode: "printed",
         title: "Transformer + MoE",
         subtitle: "Auxiliary CTC",
-        badge: "Stage 1",
-        metric: "CER 9,59% · WER 15,9%",
+        metric: "Ext 25k: CER 9,59% · WER 15,93%",
+        metricTitle: "External 25k (all, 25.000 dòng): CER 9,59%, WER 15,93%, Exact match 71,64%",
       },
       {
-        key: "s1-moe-pos",
+        key: "printed-moe-pos",
         model: "moe_position_attention",
         apiMode: "printed",
         title: "Transformer + MoE",
         subtitle: "Position Attention",
-        badge: "Stage 1",
-        metric: "CER 10,53% · WER 17,1%",
+        metric: "Ext 25k: CER 10,53% · WER 17,05%",
+        metricTitle: "External 25k (all, 25.000 dòng): CER 10,53%, WER 17,05%, Exact match 69,68%",
       },
     ],
   },
   {
-    id: "handwritten_s2",
-    stepNum: 2,
+    id: "handwritten",
     label: "Chữ viết tay",
-    shortLabel: "Giai đoạn 2 · Chữ viết tay",
     countLabel: "2 mô hình",
-    summary: "Full fine-tune 2 mô hình tốt nhất từ Giai đoạn 1 trên 67.281 dòng chữ viết tay (UIT-HWDB, VietHTR, InkData).",
-    apiMode: "handwritten",
+    summary:
+      "Hai mô hình tốt nhất được full fine-tune trên 67.281 dòng chữ viết tay (chỉ số Macro CER trên 7.484 dòng validation).",
     accent: "handwritten",
     models: [
       {
-        key: "s2-crnn",
+        key: "hw-crnn",
         model: "crnn",
         apiMode: "handwritten",
         title: "CRNN · Fine-tuned",
         subtitle: "Full fine-tune · Epoch 76",
-        badge: "Viết tay · Nhẹ",
-        featured: true,
-        metric: "Macro CER 63,8% → 5,43%",
+        badge: "Nhẹ · Không lỗi EOS",
+        metric: "Val viết tay: Macro CER 63,78% → 5,43%",
+        metricTitle:
+          "Macro CER trên 3 nguồn validation viết tay (UIT-HWDB 2,54%, VietHTR 5,58%, InkData 8,17%)",
       },
       {
-        key: "s2-transformer",
+        key: "hw-transformer",
         model: "transformer",
         apiMode: "handwritten",
         title: "CNN + Transformer · Fine-tuned",
         subtitle: "Full fine-tune · Epoch 45",
-        badge: "★ Tốt nhất viết tay",
+        badge: "★ Viết tay tốt nhất",
         featured: true,
-        metric: "Macro CER 59,7% → 4,67%",
+        metric: "Val viết tay: Macro CER 59,70% → 4,67%",
+        metricTitle:
+          "Macro CER trên 3 nguồn validation viết tay (UIT-HWDB 1,85%, VietHTR 5,62%, InkData 6,54%)",
       },
     ],
   },
   {
-    id: "mixed_s2",
-    stepNum: 3,
+    id: "mixed",
     label: "Hỗn hợp · In & Viết tay",
-    shortLabel: "Áp dụng ngược · In + Viết tay",
-    countLabel: "2 mô hình refine",
-    summary: "Áp dụng ngược 2 mô hình vừa fine-tune cho tài liệu hỗn hợp (vừa chữ in vừa chữ viết tay) hoặc kiểm chứng lại trên chữ in.",
-    apiMode: "handwritten",
+    countLabel: "4 mô hình",
+    summary:
+      "Dùng 2 mô hình đã fine-tune cho tài liệu vừa chữ in vừa chữ viết tay, kèm 2 mô hình chữ in gốc để tự so sánh trực tiếp.",
     accent: "mixed",
     models: [
       {
-        key: "s3-crnn",
+        key: "mix-crnn-ft",
         model: "crnn",
         apiMode: "handwritten",
         title: "CRNN · Fine-tuned",
-        subtitle: "Áp dụng ngược In + Viết tay",
-        badge: "Đa miền · Ep 76",
+        subtitle: "Bản đã refine · Epoch 76",
+        badge: "★ Fine-tuned",
         featured: true,
-        metric: "Chữ in 7,12% · Viết tay 5,43%",
+        metric: "In 7,12% · Viết tay 5,43%",
+        metricTitle: "CER chữ in External 25k (all): 7,12% · Macro CER val viết tay: 5,43%",
       },
       {
-        key: "s3-transformer",
+        key: "mix-tf-ft",
         model: "transformer",
         apiMode: "handwritten",
         title: "CNN + Transformer · Fine-tuned",
-        subtitle: "Áp dụng ngược In + Viết tay",
-        badge: "★ Ổn định đa miền · Ep 45",
+        subtitle: "Bản đã refine · Epoch 45",
+        badge: "★ Fine-tuned",
         featured: true,
-        metric: "Chữ in 8,38% · Viết tay 4,67%",
+        metric: "In 8,38% · Viết tay 4,67%",
+        metricTitle: "CER chữ in External 25k (all): 8,38% · Macro CER val viết tay: 4,67%",
+      },
+      {
+        key: "mix-crnn-orig",
+        model: "crnn",
+        apiMode: "printed",
+        title: "CRNN · Chữ in gốc",
+        subtitle: "Bản ban đầu để so sánh · Ep 15",
+        badge: "Chữ in gốc",
+        metric: "In 6,38% · Viết tay 63,78%",
+        metricTitle: "CER chữ in External 25k (all): 6,38% · Macro CER val viết tay: 63,78%",
+      },
+      {
+        key: "mix-tf-orig",
+        model: "transformer",
+        apiMode: "printed",
+        title: "CNN + Transformer · Chữ in gốc",
+        subtitle: "Bản ban đầu để so sánh · Ep 14",
+        badge: "Chữ in gốc",
+        metric: "In 8,74% · Viết tay 59,70%",
+        metricTitle: "CER chữ in External 25k (all): 8,74% · Macro CER val viết tay: 59,70%",
       },
     ],
   },

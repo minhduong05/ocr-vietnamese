@@ -99,7 +99,7 @@ export default function ImageStage(props: Props) {
             <div className="empty-pills" aria-hidden>
               <span>PP-OCRv6 tách dòng</span>
               <span>Nắn phối cảnh 4 góc</span>
-              <span>4 mô hình Stage 1 · 2 mô hình Fine-tuned</span>
+              <span>Chữ in · Chữ viết tay · Hỗn hợp</span>
             </div>
           </div>
         ) : (

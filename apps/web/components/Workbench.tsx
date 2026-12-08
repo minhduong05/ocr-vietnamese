@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ImageStage from "./ImageStage";
 import ResultPanel from "./ResultPanel";
 import PipelineStatus from "./PipelineStatus";
@@ -8,14 +8,14 @@ import { IS_MOCK, OCR_API_URL, fetchModels, runOcr } from "@/lib/ocrClient";
 import { cropLines, validateImage } from "@/lib/image";
 import { SAMPLES, loadSampleFile } from "@/lib/samples";
 import {
-  STAGE_DEFINITIONS,
-  type DemoStage,
+  TAB_DEFINITIONS,
+  type DemoTab,
+  type ModelCardSpec,
   type ModelsResponse,
   type OcrMode,
   type OcrModel,
   type OcrResponse,
   type PipelineStep,
-  type StageModelCard,
 } from "@/lib/types";
 
 export type RunStatus = "idle" | "running" | "done" | "error";
@@ -39,8 +39,8 @@ function formatDetector(detector?: string): string {
 export default function Workbench() {
   const [file, setFile] = useState<File | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [stage, setStage] = useState<DemoStage>("printed_s1");
-  const [model, setModel] = useState<OcrModel>("crnn");
+  const [tab, setTab] = useState<DemoTab>("printed");
+  const [selectedKey, setSelectedKey] = useState<string>("printed-crnn");
   const [status, setStatus] = useState<RunStatus>("idle");
   const [step, setStep] = useState<PipelineStep | null>(null);
   const [result, setResult] = useState<OcrResponse | null>(null);
@@ -51,25 +51,26 @@ export default function Workbench() {
   const [focusRequest, setFocusRequest] = useState<{ id: string; n: number } | null>(null);
   const [showBoxes, setShowBoxes] = useState(true);
   const [lastRun, setLastRun] = useState<{
-    stage: DemoStage;
+    tab: DemoTab;
+    cardKey: string;
     mode: OcrMode;
     model: OcrModel;
     cardTitle: string;
-    stageLabel: string;
+    tabLabel: string;
   } | null>(null);
   const [models, setModels] = useState<ModelsResponse | null>(null);
   const [modelsError, setModelsError] = useState<string | null>(null);
   const runId = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const currentStage = useMemo(
-    () => STAGE_DEFINITIONS.find((s) => s.id === stage) ?? STAGE_DEFINITIONS[0],
-    [stage],
+  const currentTab = useMemo(
+    () => TAB_DEFINITIONS.find((t) => t.id === tab) ?? TAB_DEFINITIONS[0],
+    [tab],
   );
 
-  const activeCard: StageModelCard = useMemo(
-    () => currentStage.models.find((m) => m.model === model) ?? currentStage.models[0],
-    [currentStage, model],
+  const activeCard: ModelCardSpec = useMemo(
+    () => currentTab.models.find((m) => m.key === selectedKey) ?? currentTab.models[0],
+    [currentTab, selectedKey],
   );
 
   const apiMode = activeCard.apiMode;
@@ -105,28 +106,34 @@ export default function Workbench() {
     [models],
   );
 
-  // Khi đổi giai đoạn, giữ cùng kiến trúc nếu có trong giai đoạn mới, hoặc chuyển sang mô hình đầu tiên khả dụng.
+  const switchTab = (nextId: DemoTab) => {
+    if (nextId === tab) return;
+    const nextTab = TAB_DEFINITIONS.find((t) => t.id === nextId) ?? TAB_DEFINITIONS[0];
+    setTab(nextId);
+    // Ưu tiên giữ cùng (model, apiMode), sau đó cùng kiến trúc model, cuối cùng lấy thẻ khả dụng đầu tiên.
+    const sameExact = nextTab.models.find((c) => c.model === activeModel && c.apiMode === apiMode);
+    const sameArch = nextTab.models.find((c) => c.model === activeModel);
+    const firstOk =
+      (models && nextTab.models.find((c) => isAvailable(c.model, c.apiMode))) || nextTab.models[0];
+    const picked = sameExact ?? sameArch ?? firstOk;
+    if (picked) setSelectedKey(picked.key);
+  };
+
+  // Nếu thẻ đang chọn thiếu checkpoint sau khi tải danh sách model, tự chuyển sang thẻ đầu tiên khả dụng.
   useEffect(() => {
-    const inStage = currentStage.models.some((c) => c.model === model);
-    if (!inStage) {
-      const firstOk =
-        (models && currentStage.models.find((c) => isAvailable(c.model, c.apiMode))) ||
-        currentStage.models[0];
-      if (firstOk && firstOk.model !== model) setModel(firstOk.model);
-      return;
-    }
-    if (!models || isAvailable(activeModel, apiMode)) return;
-    const firstOk = currentStage.models.find((c) => isAvailable(c.model, c.apiMode));
-    if (firstOk && firstOk.model !== model) setModel(firstOk.model);
-  }, [currentStage, models, model, activeModel, apiMode, isAvailable]);
+    if (!models) return;
+    if (isAvailable(activeCard.model, activeCard.apiMode)) return;
+    const firstOk = currentTab.models.find((c) => isAvailable(c.model, c.apiMode));
+    if (firstOk && firstOk.key !== selectedKey) setSelectedKey(firstOk.key);
+  }, [models, currentTab, activeCard, selectedKey, isAvailable]);
 
   const recognize = useCallback(
     async (
       target: File,
       url: string,
-      targetStage: DemoStage,
-      targetCard: StageModelCard,
-      stageLabel: string,
+      targetTab: DemoTab,
+      targetCard: ModelCardSpec,
+      tabLabel: string,
     ) => {
       const id = ++runId.current;
       setStatus("running");
@@ -151,11 +158,12 @@ export default function Workbench() {
           })),
         );
         setLastRun({
-          stage: targetStage,
+          tab: targetTab,
+          cardKey: targetCard.key,
           mode: targetCard.apiMode,
           model: targetCard.model,
           cardTitle: targetCard.title,
-          stageLabel,
+          tabLabel,
         });
         setStatus("done");
         setStep(null);
@@ -184,28 +192,30 @@ export default function Workbench() {
       setFile(next);
       setImageUrl(url);
 
-      // Nếu đang ở tab Hỗn hợp (mixed_s2), giữ nguyên để người thuyết trình có thể thử áp dụng ngược trên ảnh chữ in.
-      let targetStageDef = currentStage;
-      if (suggestedMode === "printed" && stage === "handwritten_s2") {
-        targetStageDef = STAGE_DEFINITIONS[0];
-        setStage("printed_s1");
-      } else if (suggestedMode === "handwritten" && stage === "printed_s1") {
-        targetStageDef = STAGE_DEFINITIONS[1];
-        setStage("handwritten_s2");
+      // Nếu đang ở tab Hỗn hợp, giữ nguyên tab để người dùng tự chọn bản gốc hay bản fine-tuned.
+      let targetTabDef = currentTab;
+      let targetCard = activeCard;
+      if (suggestedMode === "printed" && tab === "handwritten") {
+        targetTabDef = TAB_DEFINITIONS[0];
+        targetCard = targetTabDef.models.find((c) => c.model === activeModel) ?? targetTabDef.models[0];
+        setTab("printed");
+        setSelectedKey(targetCard.key);
+      } else if (suggestedMode === "handwritten" && tab === "printed") {
+        targetTabDef = TAB_DEFINITIONS[1];
+        targetCard = targetTabDef.models.find((c) => c.model === activeModel) ?? targetTabDef.models[0];
+        setTab("handwritten");
+        setSelectedKey(targetCard.key);
       }
 
-      const targetCard =
-        targetStageDef.models.find((c) => c.model === model) ?? targetStageDef.models[0];
-
       if (isAvailable(targetCard.model, targetCard.apiMode)) {
-        void recognize(next, url, targetStageDef.id, targetCard, targetStageDef.shortLabel);
+        void recognize(next, url, targetTabDef.id, targetCard, targetTabDef.label);
       } else {
         setResult(null);
         setLines([]);
         setStatus("idle");
       }
     },
-    [file, stage, currentStage, model, recognize, isAvailable],
+    [file, tab, currentTab, activeCard, activeModel, recognize, isAvailable],
   );
 
   // Dán ảnh bằng Ctrl+V ở bất kỳ đâu trên trang.
@@ -242,14 +252,14 @@ export default function Workbench() {
 
   const triggerRun = () => {
     if (file && imageUrl) {
-      void recognize(file, imageUrl, currentStage.id, activeCard, currentStage.shortLabel);
+      void recognize(file, imageUrl, currentTab.id, activeCard, currentTab.label);
     }
   };
 
   const settingsChanged =
     status === "done" &&
     lastRun !== null &&
-    (lastRun.stage !== currentStage.id || lastRun.mode !== apiMode || lastRun.model !== activeModel);
+    (lastRun.cardKey !== activeCard.key || lastRun.mode !== apiMode || lastRun.model !== activeModel);
   const busy = status === "running";
   const ready = isAvailable(activeModel, apiMode);
   const current = modelStatus(activeModel, apiMode);
@@ -257,7 +267,7 @@ export default function Workbench() {
   const detectorLabel = formatDetector(result?.detector ?? models?.detector);
 
   return (
-    <div className="app" data-stage={currentStage.accent}>
+    <div className="app" data-stage={currentTab.accent}>
       <header className="masthead">
         <div className="brand">
           <div className="brand-mark" aria-hidden>
@@ -318,41 +328,24 @@ export default function Workbench() {
         </div>
       </header>
 
-      <section className="deck" aria-label="Lộ trình mô hình và thiết lập nhận dạng">
+      <section className="deck" aria-label="Thiết lập loại văn bản và mô hình nhận dạng">
         <div className="deck-top">
-          <div className="stage-stepper" role="tablist" aria-label="Giai đoạn thử nghiệm">
-            {STAGE_DEFINITIONS.map((item, idx) => {
-              const active = item.id === currentStage.id;
+          <div className="mode-tabs" role="tablist" aria-label="Loại tài liệu">
+            {TAB_DEFINITIONS.map((item) => {
+              const active = item.id === currentTab.id;
               return (
-                <Fragment key={item.id}>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`stage-tab accent-${item.accent} ${active ? "on" : ""}`}
-                    onClick={() => setStage(item.id)}
-                    disabled={busy}
-                  >
-                    <span className="stage-num">{item.stepNum}</span>
-                    <span className="stage-text">
-                      <span className="stage-name">{item.label}</span>
-                      <span className="stage-count">{item.countLabel}</span>
-                    </span>
-                  </button>
-                  {idx < STAGE_DEFINITIONS.length - 1 && (
-                    <span className="stage-arrow" aria-hidden>
-                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                        <path
-                          d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  )}
-                </Fragment>
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`mode-tab accent-${item.accent} ${active ? "on" : ""}`}
+                  onClick={() => switchTab(item.id)}
+                  disabled={busy}
+                >
+                  <span className="mode-tab-name">{item.label}</span>
+                  <span className="mode-tab-count">{item.countLabel}</span>
+                </button>
               );
             })}
           </div>
@@ -421,17 +414,17 @@ export default function Workbench() {
 
         <div className="deck-models">
           <div className="stage-caption">
-            <span className={`stage-pill accent-${currentStage.accent}`}>{currentStage.shortLabel}</span>
-            <p>{currentStage.summary}</p>
+            <span className={`stage-pill accent-${currentTab.accent}`}>{currentTab.label}</span>
+            <p>{currentTab.summary}</p>
           </div>
 
           <div
-            className={`model-grid cols-${currentStage.models.length}`}
+            className={`model-grid cols-${currentTab.models.length}`}
             role="radiogroup"
-            aria-label={`Chọn mô hình cho ${currentStage.label}`}
+            aria-label={`Chọn mô hình cho ${currentTab.label}`}
           >
-            {currentStage.models.map((card) => {
-              const selected = card.model === activeModel;
+            {currentTab.models.map((card) => {
+              const selected = card.key === activeCard.key;
               const ok = !models || isAvailable(card.model, card.apiMode);
               const cardInfo = modelStatus(card.model, card.apiMode);
               return (
@@ -444,8 +437,8 @@ export default function Workbench() {
                   className={`model-card ${selected ? "selected" : ""} ${card.featured ? "featured" : ""} ${
                     !ok ? "unavailable" : ""
                   }`}
-                  title={!ok ? (cardInfo?.reason ?? "Chưa có checkpoint") : `${card.title} — ${card.metric}`}
-                  onClick={() => setModel(card.model)}
+                  title={!ok ? (cardInfo?.reason ?? "Chưa có checkpoint") : card.metricTitle}
+                  onClick={() => setSelectedKey(card.key)}
                 >
                   <span className="model-card-head">
                     <span className="model-radio" aria-hidden />
@@ -479,8 +472,8 @@ export default function Workbench() {
       {settingsChanged && (
         <div className="hint switch-banner" role="status">
           <span>
-            Đang xem kết quả từ <strong>{lastRun.cardTitle}</strong> ({lastRun.stageLabel}). Đã chọn{" "}
-            <strong>{activeCard.title}</strong> ({currentStage.shortLabel}).
+            Đang xem kết quả từ <strong>{lastRun.cardTitle}</strong> ({lastRun.tabLabel}). Đã chọn{" "}
+            <strong>{activeCard.title}</strong> ({currentTab.label}).
           </span>
           <button type="button" className="btn small primary" disabled={busy || !ready} onClick={triggerRun}>
             Chạy so sánh ngay
@@ -525,7 +518,7 @@ export default function Workbench() {
         step={step}
         result={result}
         lineCount={lines.length}
-        runLabel={lastRun ? `${lastRun.cardTitle} · ${lastRun.stageLabel}` : undefined}
+        runLabel={lastRun ? `${lastRun.cardTitle} · ${lastRun.tabLabel}` : undefined}
       />
     </div>
   );
