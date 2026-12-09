@@ -3,26 +3,37 @@
 Frontend Next.js (React + TypeScript) cho phần 3 của đề xuất: người dùng tải ảnh đoạn văn,
 xem khung từng dòng trên ảnh, sửa văn bản nhận dạng, rồi sao chép hoặc tải TXT/JSON.
 
-Khi chưa cấu hình URL backend, web chạy **chế độ mô phỏng**. Khung dòng được tìm bằng một thuật toán đơn giản
-ngay trên trình duyệt (phân ngưỡng Otsu + chiếu ngang, xem `lib/lineDetect.ts`); văn bản là văn bản
-đúng của ảnh mẫu, hoặc chữ giữ chỗ với ảnh bạn tải lên.
+Web gọi backend OCR thật trong `apps/api` (mặc định `http://localhost:8000`). Backend dùng **PP-OCRv6 Medium**
+tách vùng chữ và nhận dạng bằng checkpoint của nhóm. Cách cài backend và tải checkpoint:
+[apps/api/README.md](../api/README.md).
 
 ## Chạy
 
-Cần Node.js 20.9 trở lên.
+Cần Node.js 20.9 trở lên. Mở hai cửa sổ terminal:
 
-```bash
+```powershell
+# Terminal 1: backend (từ thư mục gốc repo, sau khi đã cài Python và checkpoint theo apps/api/README.md)
+python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2: web
 cd apps/web
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # mở http://localhost:3000
 ```
+
+Góc trên bên phải hiện “Model thật, chạy trên CPU” (hoặc CUDA) khi đã nối được backend.
+Model nào chưa có checkpoint sẽ bị khóa trong ô Mô hình, kèm tên tệp cần tải.
+
+Muốn xem giao diện mà không cần backend, tạo `apps/web/.env.local` với dòng `NEXT_PUBLIC_OCR_API_URL=mock`
+rồi chạy lại `npm run dev`. Ở chế độ này khung dòng được tìm trên trình duyệt (`lib/lineDetect.ts`), văn bản là
+văn bản đúng của ảnh mẫu hoặc chữ giữ chỗ.
 
 Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck`.
 
 ## Tính năng
 
 - Tải ảnh bằng nút chọn tệp, kéo thả vào khung, hoặc dán bằng Ctrl+V. Có 2 ảnh mẫu trong `public/samples/`.
-- Chọn kiểu chữ (chữ in / chữ viết tay) và kiến trúc nhận dạng.
+- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
 - Ảnh hiện khung từng dòng, đánh số theo thứ tự đọc. Rê chuột hoặc bấm vào khung sẽ làm nổi dòng tương ứng ở danh sách, và ngược lại.
 - Mỗi dòng có ảnh cắt, ô sửa văn bản, độ tin cậy; dòng dưới 80% được tô vàng. Có nút khôi phục bản gốc.
 - Tab Toàn văn để sửa cả đoạn. Sao chép, tải `.txt`, tải `.json` (kèm toạ độ, độ tin cậy và bản đã sửa).
@@ -32,20 +43,25 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 
 Backend dùng chung của nhóm nằm ở [apps/api](../api/README.md). Chạy FastAPI từ thư mục gốc repo. Frontend trao đổi qua HTTP và có thể chạy trên máy khác.
 
-Tạo `apps/web/.env.local`:
+Tạo `apps/web/.env.local` nếu cần đổi URL backend (để trống thì mặc định là `http://localhost:8000`):
 
 ```bash
 NEXT_PUBLIC_OCR_API_URL=http://localhost:8000
 ```
 
-Khởi động lại `npm run dev` sau khi đổi URL. Nếu hai dịch vụ chạy trên hai máy, đặt URL theo địa chỉ máy backend và khai báo origin của web bằng `OCR_WEB_ORIGINS` phía API.
+Khởi động lại `npm run dev` sau khi đổi URL. Nếu hai dịch vụ chạy trên hai máy, đặt URL theo địa chỉ máy backend và khai báo origin của web bằng `OCR_CORS_ORIGINS` hoặc `OCR_WEB_ORIGINS` phía API.
 
-1. Đọc `GET /api/v1/models` để lấy bốn lựa chọn CRNN gốc, Transformer OCR gốc, CRNN fine-tuned và Transformer OCR fine-tuned. Dùng `label` để hiển thị, `id` để lưu lựa chọn và `available` để bật hoặc tắt mục.
-2. Khi bấm nhận dạng, gửi `image`, `mode` và `model` qua `POST /api/v1/ocr`. Lấy `mode` và `name` của lựa chọn từ danh sách phía API.
-3. Dùng `text` để hiển thị toàn văn, `lines[].polygon` để vẽ vùng trên ảnh đã áp dụng EXIF và `lines[].no_eos` để đánh dấu vùng Transformer OCR chạm giới hạn sinh chữ.
-4. Bản demo hiện còn danh sách model tĩnh dành cho mock. Khi tích hợp, nối selector thật với catalog API và cập nhật kiểu dữ liệu trong `lib/types.ts`.
+Web gọi:
 
-Hợp đồng, JSON mẫu và hàm gọi TypeScript được duy trì ở một chỗ. [Tích hợp API](../api/README.md#gọi-từ-frontend)
+```
+GET  {NEXT_PUBLIC_OCR_API_URL}/api/v1/models
+POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
+  image  tệp ảnh
+  mode   "printed" | "handwritten"
+  model  "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
+```
+
+API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten` (hai bản MoE hỗ trợ `printed`). Hợp đồng và JSON mẫu chi tiết xem tại [Tích hợp API](../api/README.md#gọi-từ-frontend).
 
 ## Cấu trúc
 
@@ -61,8 +77,8 @@ components/
   PipelineStatus.tsx  # 4 bước pipeline và thời gian
 lib/
   types.ts            # hợp đồng API giữa web và backend
-  ocrClient.ts        # chọn mô phỏng hoặc gọi backend theo NEXT_PUBLIC_OCR_API_URL
-  mockOcr.ts          # bộ OCR mô phỏng
+  ocrClient.ts        # gọi backend (mặc định localhost:8000) hoặc mô phỏng khi NEXT_PUBLIC_OCR_API_URL=mock
+  mockOcr.ts          # bộ OCR mô phỏng (chỉ dùng ở chế độ mock)
   lineDetect.ts       # tìm dòng đơn giản cho chế độ mô phỏng
   image.ts            # cắt ảnh dòng, kiểm tra tệp, tải xuống
   samples.ts          # ảnh mẫu và văn bản đúng

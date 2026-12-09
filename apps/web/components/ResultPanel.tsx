@@ -206,6 +206,11 @@ export default function ResultPanel(props: Props) {
                         </span>
                         {Math.round(l.confidence * 100)}% tin cậy
                       </span>
+                      {!l.finished && (
+                        <span className="confidence low" title="Decoder dừng ở giới hạn 342 bước mà chưa sinh ký hiệu kết thúc">
+                          Chưa kết thúc dòng
+                        </span>
+                      )}
                       {edited && (
                         <button type="button" className="link" onClick={() => props.onChange(l.id, l.original)}>
                           Khôi phục bản gốc
