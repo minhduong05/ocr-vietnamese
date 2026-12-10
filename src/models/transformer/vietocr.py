@@ -186,7 +186,7 @@ class VietMoESequence(nn.Module):
 class VietOCRTransformer(nn.Module):
     def __init__(self, vocab_size, pad, bos, eos, *, d_model=256, heads=8,
                  encoder_layers=6, decoder_layers=6, ff_dim=2048, max_positions=1024, num_experts=0,
-                 in_channels=3, collapse_height=False, position_decoder_layer=None, ctc_classes=0):
+                 in_channels=3, collapse_height=False, position_decoder_layer=None):
         super().__init__()
         self.pad, self.bos, self.eos = pad, bos, eos
         self.scale = math.sqrt(d_model)
@@ -205,7 +205,6 @@ class VietOCRTransformer(nn.Module):
                 activation="relu", batch_first=True, norm_first=False,
             )
         self.classifier = nn.Linear(d_model, vocab_size)
-        self.ctc_head = nn.Linear(d_model, ctc_classes) if ctc_classes else None
         frequency = torch.exp(torch.arange(0, d_model, 2) * (-math.log(10000.0) / d_model))
         phase = torch.arange(max_positions)[:, None] * frequency
         position = torch.stack((phase.sin(), phase.cos()), dim=-1).flatten(1)[:, :d_model]
@@ -256,15 +255,11 @@ class VietOCRTransformer(nn.Module):
         logits, _ = self._decode(ids, memory, src_pad)
         return logits
 
-    def forward(self, images, widths, ids, *, return_aux=False, return_router_stats=False, return_ctc=False):
+    def forward(self, images, widths, ids, *, return_aux=False, return_router_stats=False):
         memory, src_pad, encoder_aux = self._encode(images, widths)
         logits, decoder_aux = self._decode(ids, memory, src_pad)
-        if return_aux or return_router_stats or return_ctc:
+        if return_aux or return_router_stats:
             stats = torch.cat((encoder_aux, decoder_aux)).mean(dim=0)
-            if return_ctc:
-                if self.ctc_head is None:
-                    raise ValueError("This model has no auxiliary CTC head.")
-                return logits, stats, self.ctc_head(memory)
             if return_router_stats:
                 return logits, stats
             return logits, stats[0]

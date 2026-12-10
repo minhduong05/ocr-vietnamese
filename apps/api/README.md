@@ -6,10 +6,9 @@ Backend chạy bằng FastAPI/Uvicorn, sử dụng detector **PP-OCRv6 Medium** 
 | --- | --- | --- |
 | `crnn` | Phase 1 gốc, epoch 15 (CER External 6,38%) | Phase 2 full fine-tune, epoch 76 |
 | `transformer` | Phase 1 gốc, epoch 14 (CER External 8,74%) | Phase 2 full fine-tune, epoch 45 |
-| `moe_aux_ctc` | Phase 1, CER External 9,59% | Chưa train |
 | `moe_position_attention` | Phase 1, CER External 10,53% | Chưa train |
 
-Tiền xử lý và giải mã giống lúc chấm test: ảnh xám cao 64 px, rộng tối đa 3.200 px, đệm trắng đến bội số 4, chuẩn hóa 0,5/0,5. CRNN giải mã CTC greedy; ba Transformer giải mã greedy tối đa 342 bước. Độ tin cậy của một dòng là trung bình xác suất của các ký tự model chọn.
+Tiền xử lý và giải mã giống lúc chấm test: ảnh xám cao 64 px, rộng tối đa 3.200 px, đệm trắng đến bội số 4, chuẩn hóa 0,5/0,5. CRNN giải mã CTC greedy; hai Transformer giải mã greedy tối đa 342 bước. Độ tin cậy của một dòng là trung bình xác suất của các ký tự model chọn.
 
 ## Khởi động
 
@@ -43,12 +42,11 @@ Checkpoint không nằm trong Git. Script `scripts/fetch_api_checkpoints.py` t�
 | `crnn_handwritten` | [CRNN Full](https://drive.google.com/file/d/13aB0imyJE_NyO6oJRotB3JBrKquBxSfB/view) | `checkpoints/crnn/handwritten/best_merged.pt` | `checkpoints/handwritten/crnn.pt` | `OCR_CRNN_HANDWRITTEN_CHECKPOINT` |
 | `transformer_handwritten` | [Transformer OCR Full](https://drive.google.com/file/d/1CGcYfCh-g0vPNjcC0f9yc4hfl6eCW-jh/view) | `checkpoints/transformer_ocr/handwritten/best_macro_cer.pt` | `checkpoints/handwritten/transformer.pt` | `OCR_TRANSFORMER_HANDWRITTEN_CHECKPOINT` |
 
-Để dùng thêm hai bản MoE Phase 1 (`printed`), tải từ [thư mục dự án trên Drive](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=sharing):
+Để dùng thêm bản MoE + Position Attention của Phase 1 (`printed`), tải từ [thư mục dự án trên Drive](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=sharing):
 
-- `DATA/checkpoints_model3_moe_ctc/best_macro_cer.zip` → `checkpoints/printed/moe_aux_ctc.zip` (giữ nguyên ZIP)
-- `DATA/checkpoints_model4_moe_posstionattention/best_macro_cer.zip` → `checkpoints/printed/moe_position_attention.zip`
+- `DATA/checkpoints_model4_moe_posstionattention/best_macro_cer.zip` → `checkpoints/printed/moe_position_attention.zip` (giữ nguyên ZIP)
 
-Không cần đủ cả sáu tệp: model nào thiếu tệp sẽ bị khóa trên web. Backend tự nhận dạng loại checkpoint và báo lỗi nếu đặt nhầm.
+Không cần đủ cả năm tệp: model nào thiếu tệp sẽ bị khóa trên web. Backend tự nhận dạng loại checkpoint và báo lỗi nếu đặt nhầm.
 
 ## Chạy OCR bằng dòng lệnh
 

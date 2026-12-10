@@ -8,10 +8,10 @@ import nbformat as nbf
 from scripts.build_b_vietocr_kaggle_notebook import NOTEBOOKS, SOURCE, VARIANTS, inline_source
 
 
-OUTPUT = NOTEBOOKS / "evaluate" / "Pipeline B - Compare Aux CTC and Position Attention - Kaggle Offline.ipynb"
-FOUR_OUTPUT = NOTEBOOKS / "evaluate" / "Compare 4 OCR Models - Kaggle Offline.ipynb"
-COLAB_OUTPUT = NOTEBOOKS / "evaluate" / "Test 4 OCR Models - Colab T4.ipynb"
-VIETOCR_NAMES = {"aux_ctc": "Auxiliary CTC", "position_attention": "Position Attention"}
+OUTPUT = NOTEBOOKS / "evaluate" / "Pipeline B - Test Position Attention - Kaggle Offline.ipynb"
+THREE_OUTPUT = NOTEBOOKS / "evaluate" / "Compare 3 OCR Models - Kaggle Offline.ipynb"
+COLAB_OUTPUT = NOTEBOOKS / "evaluate" / "Test 3 OCR Models - Colab T4.ipynb"
+VIETOCR_NAMES = {"position_attention": "Position Attention"}
 REFERENCE_NAMES = {"crnn": "CRNN", "hoang_transformer": "Transformer OCR"}
 REFERENCE_LAYOUTS = {
     "crnn": ("crnn_best_macro_cer.pt", "checkpoints_model1_crnn/crnn_best_macro_cer.pt"),
@@ -123,13 +123,12 @@ if not MY_DRIVE.is_dir():
 
 DATA_ROOT = None  # None dùng lối tắt OCR_DATA hoặc dò các thư mục quen thuộc trong My Drive.
 EVAL_BATCH = None  # T4 mặc định 16, L4 mặc định 32, A100 mặc định 64.
-SMOKE_ONLY = False  # True để thử cả bốn model trên một batch rộng ở mỗi tập.
+SMOKE_ONLY = False  # True để thử cả ba model trên một batch rộng ở mỗi tập.
 
 DATA_ROOT = resolve_data_root(MY_DRIVE, DATA_ROOT)
 CHECKPOINTS = {
     "crnn": DATA_ROOT / "checkpoints_model1_crnn/crnn_best_macro_cer.pt",
     "hoang_transformer": DATA_ROOT / "checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt",
-    "aux_ctc": best_in(DATA_ROOT / "checkpoints_model3_moe_ctc"),
     "position_attention": best_in(DATA_ROOT / "checkpoints_model4_moe_posstionattention"),
 }
 SPLIT_DIR = DATA_ROOT / "stage1_printed_splits"
@@ -137,10 +136,10 @@ IMAGE_SOURCE = DATA_ROOT / "ocr_dataset.zip"
 EXTERNAL_SOURCE = DATA_ROOT / "external_ocr_test_25k.zip"
 RUN_EXTERNAL_TEST = True
 INPUT_ROOT = DATA_ROOT
-SCRATCH = Path("/content/ocr_four_model_cache")
+SCRATCH = Path("/content/ocr_three_model_cache")
 COPY_ZIP_TO_SCRATCH = not SMOKE_ONLY
 stamp = datetime.now(ZoneInfo("Asia/Bangkok")).strftime("%Y%m%d_%H%M%S_%f")
-OUTPUT = DATA_ROOT / "OCR_eval_4_models" / stamp
+OUTPUT = DATA_ROOT / "OCR_eval_3_models" / stamp
 ORGANIZE_BY_DATASET = True
 
 required = {"split Stage 1": SPLIT_DIR / "vocab_stage1.json", "ZIP ảnh Stage 1": IMAGE_SOURCE, **CHECKPOINTS}
@@ -589,7 +588,7 @@ def run_comparison():
 
 INSPECT_EXTERNAL = '''# Đổi thành True và chạy lại riêng cell này để xem ảnh lỗi.
 SHOW_EXTERNAL_ERRORS = False
-INSPECT_MODEL = "position_attention"  # crnn, hoang_transformer, aux_ctc, position_attention
+INSPECT_MODEL = "position_attention"  # crnn, hoang_transformer, position_attention
 INSPECT_GROUP = "vi"  # vi, en, random, clean, real_degraded hoặc all
 TOP_K = 5
 
@@ -629,26 +628,26 @@ if SHOW_EXTERNAL_ERRORS:
 '''
 
 
-def build(four_models=False, colab=False):
-    four_models = four_models or colab
-    output = COLAB_OUTPUT if colab else FOUR_OUTPUT if four_models else OUTPUT
-    model_names = {**REFERENCE_NAMES, **VIETOCR_NAMES} if four_models else VIETOCR_NAMES
+def build(three_models=False, colab=False):
+    three_models = three_models or colab
+    output = COLAB_OUTPUT if colab else THREE_OUTPUT if three_models else OUTPUT
+    model_names = {**REFERENCE_NAMES, **VIETOCR_NAMES} if three_models else VIETOCR_NAMES
     layouts = {variant: (f"{variant}_best_macro_cer.pt", f"{VARIANTS[variant][2]}/best_macro_cer.pt")
                for variant in VIETOCR_NAMES}
     setup = SETUP.replace("__CHECKPOINTS__", pformat(dict.fromkeys(model_names), sort_dicts=False))
-    if four_models:
+    if three_models:
         layouts.update(REFERENCE_LAYOUTS)
         setup = setup.replace("EVAL_BATCH = 96", 'EVAL_BATCH = 64')
-        setup = setup.replace('"/kaggle/working/vietocr_b_test_comparison"', '"/kaggle/working/ocr_four_model_test"')
-    output_dir = "ocr_four_model_test" if four_models else "vietocr_b_test_comparison"
+        setup = setup.replace('"/kaggle/working/vietocr_b_test_comparison"', '"/kaggle/working/ocr_three_model_test"')
+    output_dir = "ocr_three_model_test" if three_models else "vietocr_b_test_comparison"
     data_source = (SOURCE / "data.py").read_text(encoding="utf-8")
     if colab:
         setup = COLAB_SETUP
         data_source = data_source.replace("trong Kaggle Input", "từ Drive")
-    results_location = ("**DATA của nhóm → OCR_eval_4_models → thư mục của lượt chạy**"
+    results_location = ("**DATA của nhóm → OCR_eval_3_models → thư mục của lượt chạy**"
                         if colab else f"**Output → {output_dir}**")
     stage1_table = "stage1/comparison_test.csv" if colab else "comparison_test.csv"
-    files_note = ("Mỗi thư mục tập test gom cả bốn model. Các tệp riêng có tên dạng "
+    files_note = ("Mỗi thư mục tập test gom cả ba model. Các tệp riêng có tên dạng "
                   "`<model>_test_metrics.csv`, `<model>_test_metrics.json` và `<model>_test_predictions.csv`."
                   if colab else "Mỗi thư mục model của từng tập chứa `test_metrics.csv`, `test_metrics.json` và `test_predictions.csv`.")
     training = (SOURCE / "training.py").read_text(encoding="utf-8")
@@ -656,10 +655,10 @@ def build(four_models=False, colab=False):
     # Model construction is specific to each checkpoint in this notebook.
     scoring = scoring[:scoring.index("\n\ndef make_model(")] + scoring[scoring.index("\n\ndef greedy_text("):]
     if colab:
-        introduction = """# Test 4 model OCR trên Google Colab
+        introduction = """# Test 3 model OCR trên Google Colab
 
-Một lượt chạy chấm **CRNN**, **Transformer OCR**, **Auxiliary CTC** và **Position Attention**
-trên **54.828 dòng Stage 1** và **25.000 dòng External**. Bốn checkpoint lần lượt dùng cùng
+Một lượt chạy chấm **CRNN**, **Transformer OCR** và **Position Attention**
+trên **54.828 dòng Stage 1** và **25.000 dòng External**. Ba checkpoint lần lượt dùng cùng
 GPU, batch, tiền xử lý và nhãn. Notebook chấm CER, WER, Exact Match và số dòng thiếu EOS.
 
 ## Chuẩn bị My Drive
@@ -674,7 +673,6 @@ GPU, batch, tiền xử lý và nhãn. Notebook chấm CER, WER, Exact Match và
    | --- | ---: | --- |
    | CRNN | 15 | `checkpoints_model1_crnn/crnn_best_macro_cer.pt` |
    | Transformer OCR | 14 | `checkpoints_model2_transformer/cnn_transformer_scratch_t4_v1/best_macro_cer.pt` |
-   | Auxiliary CTC | 13 | `checkpoints_model3_moe_ctc/best_macro_cer.zip` |
    | Position Attention | 19 | `checkpoints_model4_moe_posstionattention/best_macro_cer.zip` |
 
    Colab đọc ZIP đã upload và tự lấy trọng số. Nếu thư mục có sẵn bản `.pt`, notebook ưu tiên tệp `.pt`.
@@ -682,7 +680,7 @@ GPU, batch, tiền xử lý và nhãn. Notebook chấm CER, WER, Exact Match và
    Chạy cell đầu để gắn Drive và kiểm tra đường dẫn, sau đó chọn **Run all**. Cell đầu hỗ trợ chỉnh
    `DATA_ROOT` hoặc từng đường dẫn `CHECKPOINTS` nếu bạn lưu tệp ở vị trí khác.
 
-Cell đầu thử quyền ghi trong thư mục `DATA/OCR_eval_4_models` của nhóm. Chạy Colab bằng tài khoản có quyền
+Cell đầu thử quyền ghi trong thư mục `DATA/OCR_eval_3_models` của nhóm. Chạy Colab bằng tài khoản có quyền
 chỉnh sửa thư mục `DATA`. Mỗi lượt test tạo một thư mục có dấu thời gian trên Drive nhóm.
 Khi chấm xong một model, notebook ghi ngay dự đoán và metric vào thư mục của tập tương ứng.
 Khi chấm xong một tập, notebook ghi thêm bảng so sánh của tập đó.
@@ -696,22 +694,22 @@ Số batch phải chấm lại được ghi vào `test_protocol.json`. [Thông s
 
 Nếu muốn thử trước, đặt `SMOKE_ONLY = True` trong cell đầu và bấm **Run all**. Notebook thử mỗi model
 trên một batch ảnh rộng đến 3.200 px ở mỗi tập và in `Smoke OK` cùng peak VRAM. Nếu hết VRAM,
-đặt `EVAL_BATCH = 8` rồi thử lại. Khi đủ tám dòng `Smoke OK`, chuyển `SMOKE_ONLY = False` và bấm
+đặt `EVAL_BATCH = 8` rồi thử lại. Khi đủ sáu dòng `Smoke OK`, chuyển `SMOKE_ONLY = False` và bấm
 **Run all** để chấm toàn bộ hai tập. Mọi model trong một lượt chấm dùng cùng batch.
 
 ## Cách chấm
 
-CRNN dùng CTC greedy. Ba Transformer dùng greedy với chung giới hạn **342 bước**. Notebook gốc
+CRNN dùng CTC greedy. Hai Transformer dùng greedy với chung giới hạn **342 bước**. Notebook gốc
 của Hoàng đặt 256 bước. Cột thiếu EOS của CRNN để trống vì CTC kết thúc theo số frame ảnh.
 Điểm validation trong `checkpoints.json` ghi nguồn checkpoint. Các bảng bên dưới dùng nhãn test.
 `test_protocol.json` ghi GPU, độ chính xác số, batch, cấu hình ảnh và hash split của lượt chấm.
 Notebook sao chép ZIP ảnh vào ổ tạm của phiên khi đủ chỗ để đọc ảnh nhanh hơn.
 """
-    elif four_models:
-        introduction = """# Test 4 model OCR trên Kaggle offline
+    elif three_models:
+        introduction = """# Test 3 model OCR trên Kaggle offline
 
-Chấm **CRNN**, **Model 2 CNN–Transformer của Hoàng**, **Auxiliary CTC** và **Position Attention**
-trên cả Stage 1 và External OCR 25k. Bốn model lần lượt dùng cùng GPU, batch, tiền xử lý và nhãn.
+Chấm **CRNN**, **Model 2 CNN–Transformer của Hoàng** và **Position Attention**
+trên cả Stage 1 và External OCR 25k. Ba model lần lượt dùng cùng GPU, batch, tiền xử lý và nhãn.
 
 ## Chuẩn bị input
 
@@ -723,19 +721,17 @@ trên cả Stage 1 và External OCR 25k. Bốn model lần lượt dùng cùng G
    riêng, ví dụ **OCR Reference Checkpoints**, rồi gắn dataset đó vào notebook.
    [CRNN epoch 15](https://drive.google.com/file/d/1lWtQMXzQmCI7GNdFSZn6hNrFBnRLnuAZ/view) ·
    [Transformer OCR epoch 14](https://drive.google.com/file/d/1uyi89edGya6bCThU0U-cn9qBI7MMwyvO/view)
-4. Gắn output của hai phiên Kaggle đã train **Auxiliary CTC** và **Position Attention** qua
-   **Add Input → Notebook Output Files**. Mỗi output cần có `best_macro_cer.pt` trong thư mục
-   run tương ứng. Position Attention của bạn chọn phiên có best ở epoch 19. Nếu muốn lưu bản
-   sao lên Drive để chia sẻ, tải hai tệp `best_macro_cer.pt` từ tab **Output** về máy rồi upload
-   vào hai thư mục riêng, hoặc đổi tên thành `aux_ctc_best_macro_cer.pt` và
-   `position_attention_best_macro_cer.pt` trước khi upload.
+4. Gắn output của phiên Kaggle đã train **Position Attention** qua
+   **Add Input → Notebook Output Files**. Output cần có `best_macro_cer.pt` trong thư mục
+   run tương ứng (best ở epoch 19). Nếu lưu bản sao trong Dataset, có thể đặt tên
+   `position_attention_best_macro_cer.pt`.
 5. Trong cell đầu, giữ `CHECKPOINTS` là `None` cho mỗi model nếu chỉ có một tệp phù hợp.
    Khi cần chọn thủ công, bấm **Copy path** trên tệp thật và điền đường dẫn vào đúng khóa.
    Chọn **RTX PRO 6000**, **Internet Off**, rồi bấm **Save Version → Save & Run All**.
 
 ## Đọc kết quả
 
-CRNN dùng CTC greedy. Ba Transformer dùng decoder greedy với cùng giới hạn **342 bước**.
+CRNN dùng CTC greedy. Hai Transformer dùng decoder greedy với cùng giới hạn **342 bước**.
 Notebook gốc của Hoàng đặt giới hạn 256 bước. Dữ liệu và cách tính điểm dùng chung trong lượt chấm mới.
 Cột thiếu EOS của CRNN để trống vì CTC kết thúc theo số frame ảnh.
 Điểm validation đi kèm checkpoint chỉ dùng để xác định phiên huấn luyện.
@@ -743,21 +739,19 @@ Cột thiếu EOS của CRNN để trống vì CTC kết thúc theo số frame �
 Checkpoint CRNN gốc lưu vocab và cấu hình ảnh. Checkpoint của Hoàng lưu hash train, validation và vocab.
 """
     else:
-        introduction = """# Pipeline B · Test Auxiliary CTC và Position Attention
+        introduction = """# Pipeline B · Test Position Attention
 
-Chấm cả hai checkpoint tốt nhất trong một phiên Kaggle offline. Hai model lần lượt dùng cùng GPU,
-cùng ảnh test, cách tiền xử lý, thứ tự batch, BF16 và greedy decoding. Auxiliary CTC dùng decoder
-để sinh chữ. Điểm validation chỉ ghi kèm checkpoint để đối chiếu phiên huấn luyện.
+Chấm checkpoint tốt nhất của Position Attention trong một phiên Kaggle offline với BF16 và greedy decoding.
+Điểm validation chỉ ghi kèm checkpoint để đối chiếu phiên huấn luyện.
 
 1. Tạo Kaggle Dataset cho `external_ocr_test_25k.zip`, ví dụ **External OCR Test 25k**.
    Upload ZIP nguyên gói chứa ảnh và các manifest `ext_test_*.txt`.
 2. Import notebook này lên Kaggle. Chọn **RTX PRO 6000** và **Internet Off**. Qua **Add Input**,
-   gắn **OCR Stage 1**, **External OCR Test 25k** và hai **Notebook Output Files** chứa
-   `best_macro_cer.pt` của từng model. Với Position Attention, chọn output có best checkpoint
-   epoch 19 nếu dùng kết quả bạn vừa train.
+   gắn **OCR Stage 1**, **External OCR Test 25k** và **Notebook Output Files** chứa
+   `best_macro_cer.pt` của Position Attention (epoch 19).
 3. Giữ `RUN_EXTERNAL_TEST = True`. Notebook tự tìm dữ liệu External ở dạng ZIP hoặc thư mục
    đã giải nén. Khi cần điền thủ công, dán **Copy path** của ZIP hoặc thư mục chứa `ext_test_all.txt`
-   vào `EXTERNAL_SOURCE`. Dán **Copy path** của từng `best_macro_cer.pt` vào `CHECKPOINTS` nếu cần.
+   vào `EXTERNAL_SOURCE`. Dán **Copy path** của `best_macro_cer.pt` vào `CHECKPOINTS` nếu cần.
 4. Bấm **Save Version → Save & Run All**.
 """
     data_notes = """## Dữ liệu test
@@ -773,7 +767,7 @@ là hai cách chia cùng 25.000 dòng.
 
 Mỗi ảnh được đưa về một kênh xám, cao 64 px và rộng tối đa 3.200 px. Mỗi batch đệm trắng ở bên phải
 đến bội số của 4 rồi chuẩn hóa về khoảng −1 đến 1. Độ rộng thật được giữ để tính số frame CTC và mask
-vùng đệm ảnh của Transformer. Bốn model dùng cùng thứ tự và cách ghép batch khi chấm.
+vùng đệm ảnh của Transformer. Ba model dùng cùng thứ tự và cách ghép batch khi chấm.
 """
     if colab:
         data_notes += """
@@ -816,11 +810,11 @@ Stage 1 có bốn miền và External có ba miền. `clean`, `real_degraded` v�
 """),
         nbf.v4.new_code_cell(inline_source("src/models/transformer/vietocr.py")),
     ]
-    if four_models:
+    if three_models:
         cells.extend(nbf.v4.new_code_cell(inline_source(path)) for path in (
             "src/models/crnn/model.py", "src/models/transformer/hoang.py"))
         cells.append(nbf.v4.new_code_cell((SOURCE / "reference_checkpoints.py").read_text(encoding="utf-8")))
-    loader, predictor = (("load_reference_or_vietocr", "predict_reference_or_vietocr") if four_models else
+    loader, predictor = (("load_reference_or_vietocr", "predict_reference_or_vietocr") if three_models else
                          ("load_vietocr_checkpoint", "predict_autoregressive"))
     runner = (f"MODEL_NAMES = {pformat(model_names, sort_dicts=False)}\n"
               f"CHECKPOINT_LAYOUTS = {pformat(layouts, sort_dicts=False)}\n\n{EVALUATE.strip()}\n\n"
@@ -853,7 +847,7 @@ Bật `SHOW_EXTERNAL_ERRORS`, chọn model và nhóm, rồi chạy riêng cell. 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--four-models", action="store_true")
+    parser.add_argument("--three-models", action="store_true")
     parser.add_argument("--colab", action="store_true")
     args = parser.parse_args()
-    build(four_models=args.four_models, colab=args.colab)
+    build(three_models=args.three_models, colab=args.colab)

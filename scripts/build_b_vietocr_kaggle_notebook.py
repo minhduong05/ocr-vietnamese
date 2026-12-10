@@ -24,7 +24,6 @@ OUTPUT = NOTEBOOKS / "train" / "phase1" / "Pipeline B - VietOCR - Kaggle Offline
 LEGACY_CODE_SHA256 = {
     "baseline": "32405e17ce92a638ff3f9f39a1699a37144f250a672a5966e05f3c982ae1f935",
     "position_attention": "8148458f3f2a5d6e9b68fcd617a702af6dbccbd8c45439abc4e2044fe04c3809",
-    "aux_ctc": "e477ad933ccda2a124534d1b81846384fda2fe04c7d0f72b35dad1252039d933",
 }
 VARIANTS = {
     "baseline": (OUTPUT, "VietOCR MoE", "vietocr_b_moe_gray64_ema", ""),
@@ -38,20 +37,6 @@ embedding của bước sinh chữ. Hai query cùng đọc các cột ảnh hợ
 key/value, rồi một cổng học được trộn hai kết quả trước FFN MoE. Suy luận tiếp tục
 greedy và dùng chung cache key/value ảnh. Đây là bản điều chỉnh cho VietOCR từ
 ý tưởng nhánh vị trí của [RobustScanner](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123640137.pdf).
-""",
-    ),
-    "aux_ctc": (
-        NOTEBOOKS / "train" / "phase1" / "Pipeline B - Auxiliary CTC - Kaggle Offline.ipynb",
-        "VietOCR MoE + CTC phụ", "vietocr_b_moe_aux_ctc",
-        """### CTC phụ trên encoder
-
-Đầu CTC chiếu mỗi cột đặc trưng encoder sang vocab CTC của Stage 1.
-Khi train, cộng `0.2 × CTC loss` vào loss decoder và router. Các nhãn CTC
-bỏ EOS/PAD. Số frame hợp lệ lấy từ chiều rộng ảnh thật sau stride 4.
-Dòng có ký tự lặp liền nhau cần thêm bước blank để căn chỉnh. Dòng thiếu
-số frame chỉ được tính vào loss decoder. `history.json` và `history.csv`
-ghi CTC loss và số dòng hợp lệ. Chấm CER/WER/Exact Match bằng greedy của decoder.
-Tham khảo [kiến trúc kết hợp CTC–Attention cho OCR dòng chữ](https://link.springer.com/article/10.1007/s44443-026-00970-6).
 """,
     ),
 }
@@ -148,7 +133,7 @@ Notebook lưu định kỳ mỗi 15 phút và ghi tiến độ vào log mỗi 25
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("variants", nargs="*", metavar="VARIANT", default=["aux_ctc", "position_attention"])
+    parser.add_argument("variants", nargs="*", metavar="VARIANT", default=["position_attention"])
     args = parser.parse_args()
     for variant in args.variants:
         if variant not in VARIANTS:

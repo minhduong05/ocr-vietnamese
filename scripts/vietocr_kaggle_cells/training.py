@@ -153,26 +153,6 @@ class ModelEMA:
             averaged.copy_(current)
 
 
-def auxiliary_ctc_loss(frame_logits, widths, padded_targets):
-    # Stage 1 labels end with EOS; CTC consumes just real characters.
-    is_char = padded_targets.ne(PAD) & padded_targets.ne(EOS)
-    repeats = (padded_targets[:, 1:] == padded_targets[:, :-1]) & is_char[:, 1:]
-    target_lengths = is_char.sum(dim=1)
-    input_lengths = widths // IMAGE_STRIDE
-    eligible = (target_lengths > 0) & (input_lengths >= target_lengths + repeats.sum(dim=1))
-    rows = eligible.nonzero(as_tuple=True)[0]
-    if not rows.numel():
-        return frame_logits.new_zeros((), dtype=torch.float32), 0
-    targets = SEQ_TO_CTC[padded_targets.index_select(0, rows)]
-    log_probs = frame_logits.index_select(0, rows.to(frame_logits.device)).float().log_softmax(-1)
-    loss = F.ctc_loss(
-        log_probs.transpose(0, 1).contiguous(), targets.to(frame_logits.device),
-        input_lengths.index_select(0, rows), target_lengths.index_select(0, rows),
-        blank=CTC_BLANK, reduction="mean", zero_infinity=False,
-    )
-    return loss, rows.numel()
-
-
 def backward_batch(model, batch, *, use_bf16):
     pixels, cpu_widths, ids, cpu_targets, _ = batch
     images, widths = to_gpu(pixels, cpu_widths)
@@ -182,21 +162,14 @@ def backward_batch(model, batch, *, use_bf16):
         selected = torch.rand(ids.shape, device=DEVICE) < PREFIX_MASK
         ids = ids.masked_fill(eligible & selected, -1)
     with amp() if use_bf16 else nullcontext():
-        output = model(images, widths, ids, return_router_stats=True, return_ctc=bool(CTC_WEIGHT))
-        logits, router = output[:2]
+        logits, router = model(images, widths, ids, return_router_stats=True)
         ocr_loss = F.cross_entropy(logits.float().flatten(0, 1), target.flatten(),
                                    ignore_index=PAD, label_smoothing=LABEL_SMOOTHING)
         router_balance, router_z = router.unbind()
         loss = ocr_loss + MOE_AUX_WEIGHT * router_balance + ROUTER_Z_WEIGHT * router_z
-    ctc_items = 0
-    ctc_loss = loss.new_zeros(())
-    if CTC_WEIGHT:
-        ctc_loss, ctc_items = auxiliary_ctc_loss(output[2], cpu_widths, cpu_targets)
-        loss = loss + CTC_WEIGHT * ctc_loss
     loss.backward()
-    stats = torch.stack((loss.detach(), ocr_loss.detach(), router_balance.detach(),
-                         router_z.detach(), ctc_loss.detach()))
-    return stats, len(images), ctc_items
+    stats = torch.stack((loss.detach(), ocr_loss.detach(), router_balance.detach(), router_z.detach()))
+    return stats, len(images)
 
 
 def position_training_step(model, optimizer, batch, step):
@@ -216,13 +189,13 @@ def position_training_step(model, optimizer, batch, step):
             torch.cuda.set_rng_state(cuda_rng, DEVICE)
 
     def attempt(*, use_bf16):
-        stats, count, ctc_items = backward_batch(model, batch, use_bf16=use_bf16)
+        stats, count = backward_batch(model, batch, use_bf16=use_bf16)
         parameters = [parameter for parameter in model.parameters() if parameter.grad is not None]
         norm = nn.utils.get_total_norm([parameter.grad for parameter in parameters])
         *losses, norm_value = torch.cat((stats, norm.reshape(1))).tolist()
         if math.isfinite(norm_value) and all(map(math.isfinite, losses)):
             nn.utils.clip_grads_with_norm_(parameters, GRAD_CLIP, norm)
-            return losses, count, ctc_items
+            return losses, count
         dtype = "BF16" if use_bf16 else "FP32"
         print(f"Batch lỗi số học ở bước cập nhật {step + 1:,} | {dtype} | "
               f"width {batch[0].shape[-1]} | {batch[2].shape[1]} token | "
@@ -268,10 +241,10 @@ def train_batch(model, optimizer, batch, step, warmup_steps):
             optimizer.step()
         return result
 
-    stats, count, ctc_items = backward_batch(model, batch, use_bf16=True)
+    stats, count = backward_batch(model, batch, use_bf16=True)
     nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP, error_if_nonfinite=True)
     optimizer.step()
-    return stats.tolist(), count, ctc_items
+    return stats.tolist(), count
 
 
 def atomic_save(value, path):
@@ -301,7 +274,7 @@ def save_run_history(history):
 
 
 def new_progress():
-    return dict(next_batch=0, seen=0, loss_sums=[0.0] * 5, ctc_items=0, train_seconds=0.0,
+    return dict(next_batch=0, seen=0, loss_sums=[0.0] * 4, train_seconds=0.0,
                 skipped_batches=0, skipped_rows=0)
 
 

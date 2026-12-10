@@ -85,3 +85,8 @@ dist/
 *.part
 *.safetensors
 *.parquet
+
+# Local report drafts and Prism guides stay out of Git.
+/main.pdf
+/docs/NOI_DUNG_BAO_CAO_CHI_TIET.md
+/docs/CAP_NHAT_BAO_CAO_3_MODEL_PRISM.md

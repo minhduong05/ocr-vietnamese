@@ -2,7 +2,7 @@
 
 Hệ thống nhận dạng chữ in và chữ viết tay tiếng Việt từ ảnh trang hoàn chỉnh. Người dùng chọn loại chữ (`printed` / `handwritten`) và kiến trúc (`crnn` / `transformer`) để nhận văn bản cùng tọa độ đa giác từng vùng chữ hiển thị trực tiếp lên ảnh. [Google Drive của nhóm](https://drive.google.com/drive/folders/1niiF0KBVzZC7qm3MAbUub7TtWCz9HUr0?usp=drive_link)
 
-- **Stage 1 (Chữ in):** Huấn luyện từ đầu và đối chuẩn bốn kiến trúc trên ảnh dòng chữ in, chọn hai model tốt nhất để chuyển giai đoạn.
+- **Stage 1 (Chữ in):** Huấn luyện từ đầu và đối chuẩn ba kiến trúc trên ảnh dòng chữ in, chọn hai model tốt nhất để chuyển giai đoạn.
 - **Stage 2 (Chữ viết tay & triển khai):** Full fine-tune CRNN và Transformer OCR trên dữ liệu chữ viết tay gộp từ ba nguồn, đo mức giữ lại trên chữ in, đánh giá giải mã EOS và đóng gói bốn checkpoint vào API phục vụ frontend.
 
 ## Cấu trúc pipeline
@@ -55,23 +55,22 @@ flowchart TB
 
 ## Stage 1 · Huấn luyện và đánh giá chữ in
 
-Bốn kiến trúc được huấn luyện từ đầu trên tập Stage 1 (426.167 dòng train, 55.312 dòng validation) và chấm thống nhất trên tập test nội bộ Stage 1 (54.828 dòng) cùng tập kiểm thử độc lập External 25k (25.000 dòng, gồm ảnh sạch và ảnh suy giảm thực tế).
+Ba kiến trúc được huấn luyện từ đầu trên tập Stage 1 (426.167 dòng train, 55.312 dòng validation) và chấm thống nhất trên tập test nội bộ Stage 1 (54.828 dòng) cùng tập kiểm thử độc lập External 25k (25.000 dòng, gồm ảnh sạch và ảnh suy giảm thực tế).
 
 | Model | Notebook train | CER Stage 1 ↓ | Exact match Stage 1 ↑ | CER External 25k ↓ | WER External 25k ↓ | Exact match External 25k ↑ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | **CRNN** | [Colab](notebooks/train/phase1/crnn_colab.ipynb) | **0,51%** | **94,13%** | **6,38%** | 15,09% | 72,21% |
 | **Transformer OCR** | [Colab](notebooks/train/phase1/transformer_ocr_colab.ipynb) | 11,05% | 92,02% | 8,74% | **12,78%** | **76,72%** |
-| MoE + Auxiliary CTC | [Kaggle](notebooks/train/phase1/Pipeline%20B%20-%20Auxiliary%20CTC%20-%20Kaggle%20Offline.ipynb) | 9,68% | 92,12% | 9,59% | 15,93% | 71,64% |
 | MoE + Position Attention | [Kaggle](notebooks/train/phase1/Pipeline%20B%20-%20Position%20Attention%20-%20Kaggle%20Offline.ipynb) | 13,52% | 93,23% | 10,53% | 17,05% | 69,68% |
 
 **Lý do lựa chọn sau Stage 1:**
 - Chọn **CRNN** vì đạt CER thấp nhất trên cả Stage 1 (0,51%) và External 25k (6,38%), không gặp lỗi thiếu `<eos>` và suy luận nhẹ.
 - Chọn **Transformer OCR** vì đạt WER thấp nhất (12,78%) và Exact match cao nhất (76,72%) trên tập độc lập External 25k nhờ khả năng mô hình hóa ngữ cảnh chuỗi.
-- Không đưa hai biến thể MoE sang Stage 2 vì cả CER, WER lẫn Exact match trên External 25k đều thấp hơn CRNN và Transformer OCR dù kiến trúc nặng hơn.
+- Không đưa biến thể MoE + Position Attention sang Stage 2 vì cả CER (10,53%), WER (17,05%) lẫn Exact match (69,68%) trên External 25k đều thấp hơn CRNN và Transformer OCR dù kiến trúc nặng hơn.
 
-Số liệu lấy từ dòng `all` của lượt chấm `20261130_202307_259488`. Chi tiết: [Stage 1](reports/phase1/stage1/comparison_test.csv) · [External 25k](reports/phase1/external_25k/comparison_test.csv) · [Data card](reports/phase1/data_card.json) · [Checkpoint & SHA-256](reports/phase1/checkpoints.json) · [Cấu hình test](reports/phase1/test_protocol.json) · [Đánh giá Colab T4](notebooks/evaluate/Test%204%20OCR%20Models%20-%20Colab%20T4.ipynb) · [Kaggle offline](notebooks/evaluate/Compare%204%20OCR%20Models%20-%20Kaggle%20Offline.ipynb).
+Số liệu lấy từ dòng `all` của lượt chấm `20261130_202307_259488`. Chi tiết: [Stage 1](reports/phase1/stage1/comparison_test.csv) · [External 25k](reports/phase1/external_25k/comparison_test.csv) · [Data card](reports/phase1/data_card.json) · [Checkpoint & SHA-256](reports/phase1/checkpoints.json) · [Cấu hình test](reports/phase1/test_protocol.json) · [Đánh giá Colab T4](notebooks/evaluate/Test%203%20OCR%20Models%20-%20Colab%20T4.ipynb) · [Kaggle offline](notebooks/evaluate/Compare%203%20OCR%20Models%20-%20Kaggle%20Offline.ipynb).
 
-> Notebook Transformer OCR gốc lưu log lần chạy T4 gặp lỗi FP16; khi huấn luyện lại trên L4/A100, bật BF16 và đổi tên lượt chạy. Xem thêm [hướng dẫn split Stage 1](notebooks/data/stage1.md), [Auxiliary CTC](notebooks/train/phase1/auxiliary_ctc.md), [Position Attention](notebooks/train/phase1/position_attention.md) và [các phiên MoE đã chạy](notebooks/train/phase1/executed_moe/README.md).
+> Notebook Transformer OCR gốc lưu log lần chạy T4 gặp lỗi FP16; khi huấn luyện lại trên L4/A100, bật BF16 và đổi tên lượt chạy. Xem thêm [hướng dẫn split Stage 1](notebooks/data/stage1.md), [Position Attention](notebooks/train/phase1/position_attention.md) và [các phiên MoE đã chạy](notebooks/train/phase1/executed_moe/README.md).
 
 ## Stage 2 · Fine-tune chữ viết tay, giữ chữ in và giải mã EOS
 
@@ -147,9 +146,9 @@ ocr-vietnamese/
 ├── notebooks/
 │   ├── data/               # Chuẩn bị split chữ in (Stage 1), External 25k và chữ viết tay (Stage 2)
 │   ├── eda/                # Khám phá dữ liệu chữ viết tay
-│   ├── train/phase1/       # Huấn luyện từ đầu 4 kiến trúc Stage 1 (và log MoE đã chạy)
+│   ├── train/phase1/       # Huấn luyện từ đầu 3 kiến trúc Stage 1 (và log MoE đã chạy)
 │   ├── fine_tune/          # Full fine-tune CRNN và Transformer OCR cho Stage 2
-│   ├── evaluate/           # Đánh giá 4 model Stage 1, 2 model fine-tuned trên chữ in, benchmark EOS
+│   ├── evaluate/           # Đánh giá 3 model Stage 1, 2 model fine-tuned trên chữ in, benchmark EOS
 │   └── demo/               # Chạy thử pipeline hoàn chỉnh trên ảnh tự chọn bằng Colab
 ├── reports/
 │   ├── phase1/             # Data card, lịch sử huấn luyện và bảng kết quả Stage 1 + External 25k

@@ -1,6 +1,6 @@
 """Suy luận OCR cho web demo: tách dòng trên ảnh đoạn văn rồi nhận dạng từng dòng.
 
-Model và cách tiền xử lý lấy đúng theo notebook "Test 4 OCR Models" (Phase 1)
+Model và cách tiền xử lý lấy đúng theo notebook "Test 3 OCR Models" (Phase 1)
 và hai notebook full fine-tuning chữ viết tay (Phase 2).
 """
 

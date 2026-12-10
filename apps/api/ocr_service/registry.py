@@ -49,11 +49,6 @@ SPECS: dict[str, ModelSpec] = {
              "handwritten": "transformer_ocr_handwriting_runs/full/20261205_070959Z_e5a3aeef/best_macro_cer.pt"},
         ),
         ModelSpec(
-            "moe_aux_ctc", "Transformer + MoE (Auxiliary CTC)", "vietocr",
-            {"printed": ("moe_aux_ctc.pt", "moe_aux_ctc.zip")},
-            {"printed": "DATA/checkpoints_model3_moe_ctc/best_macro_cer.zip"},
-        ),
-        ModelSpec(
             "moe_position_attention", "Transformer + MoE (Position Attention)", "vietocr",
             {"printed": ("moe_position_attention.pt", "moe_position_attention.zip")},
             {"printed": "DATA/checkpoints_model4_moe_posstionattention/best_macro_cer.zip"},

@@ -30,7 +30,7 @@ def run_training():
                   eval_batch=EVAL_BATCH, train_width=TRAIN_MAX_WIDTH, val_per_domain=VAL_PER_DOMAIN,
                   lr=MAX_LR, min_lr=MIN_LR, warmup=warmup, weight_decay=WEIGHT_DECAY,
                   label_smoothing=LABEL_SMOOTHING, prefix_mask=PREFIX_MASK, grad_clip=GRAD_CLIP,
-                  moe_aux_weight=MOE_AUX_WEIGHT, router_z_weight=ROUTER_Z_WEIGHT, ctc_weight=CTC_WEIGHT,
+                  moe_aux_weight=MOE_AUX_WEIGHT, router_z_weight=ROUTER_Z_WEIGHT,
                   ema_decay=EMA_DECAY, ema_interval=EMA_INTERVAL,
                   min_delta=MIN_DELTA, early_patience=EARLY_PATIENCE, lr_patience=LR_PATIENCE,
                   code_sha256=CODE_SHA256)
@@ -154,14 +154,12 @@ def run_training():
                         print(f"Bỏ batch {progress['next_batch'] + 1:,}/{updates:,} của epoch {epoch} "
                               f"({progress['skipped_batches']}/3).", flush=True)
                     else:
-                        loss_stats, count, ctc_items = result
+                        loss_stats, count = result
                         step += 1
                         ema.update(step)
                         progress["seen"] += count
-                        progress["ctc_items"] += ctc_items
                         for index, value in enumerate(loss_stats[:4]):
                             progress["loss_sums"][index] += value * count
-                        progress["loss_sums"][4] += loss_stats[4] * ctc_items
                     progress["next_batch"] += 1
                     if EXPERIMENT == "position_attention" and (progress["next_batch"] % 250 == 0 or
                                                                  progress["next_batch"] == 1):
@@ -212,11 +210,6 @@ def run_training():
             else:
                 stale += 1
         train_loss, ocr_loss, router_balance, router_z = (value / progress["seen"] for value in progress["loss_sums"][:4])
-        ctc_stats = {}
-        if CTC_WEIGHT:
-            items = progress["ctc_items"]
-            ctc_stats = dict(ctc_loss=progress["loss_sums"][4] / items if items else None,
-                             ctc_eligible=items, ctc_skipped=progress["seen"] - items)
         history.append(dict(epoch=epoch, step=step, epoch_fraction=fraction, complete_epoch=complete,
                             train_loss=train_loss, ocr_loss=ocr_loss, router_aux_loss=router_balance,
                             router_z_loss=router_z,
@@ -224,7 +217,7 @@ def run_training():
                             macro_cer=current, macro_wer=report["macro"]["wer"],
                             macro_exact_match=report["macro"]["exact_match"],
                             next_lr=optimizer.param_groups[0]["lr"], stale_epochs=stale,
-                            validation=report, routing=model.take_router_counts(reset=complete), **ctc_stats,
+                            validation=report, routing=model.take_router_counts(reset=complete),
                             skipped_batches=progress["skipped_batches"], skipped_rows=progress["skipped_rows"]))
         print(f"Epoch {epoch} ({fraction:.1%}) | Macro-CER EMA {current:.3f}% | "
               f"best {best_cer:.3f}% @ bước {best_step:,} | "
@@ -269,11 +262,10 @@ def run_smoke():
         result = train_batch(model, optimizer, batch, step, WARMUP_UPDATES)
         if result is None:
             raise RuntimeError(f"Smoke không cập nhật được batch {step + 1} sau khi thử lại.")
-        (loss, _, router_loss, router_z, ctc_loss), count, ctc_items = result
+        (loss, _, router_loss, router_z), count = result
         ema.update(step + 1, force=True)
-        details = f" | CTC {ctc_loss:.4f} ({ctc_items}/{count} dòng)" if CTC_WEIGHT else ""
         print(f"Train batch {step + 1} | {count} dòng | width {batch[0].shape[-1]} | "
-              f"loss {loss:.4f} | router aux {router_loss:.4f} | router z {router_z:.4f}{details}")
+              f"loss {loss:.4f} | router aux {router_loss:.4f} | router z {router_z:.4f}")
     print(f"Train smoke {monotonic() - started:.1f}s")
     optimizer.zero_grad(set_to_none=True)
     val_rows = sorted(VAL_ROWS, key=lambda row: len(row[1]), reverse=True)[:EVAL_BATCH]

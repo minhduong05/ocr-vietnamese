@@ -32,7 +32,6 @@ IMAGE_SOURCE = None  # Đường dẫn tới ocr_dataset.zip hoặc thư mục c
 OUTPUT = Path("/kaggle/working") / {
     "baseline": "vietocr_b_moe_gray64_ema",
     "position_attention": "vietocr_b_moe_position_attention",
-    "aux_ctc": "vietocr_b_moe_aux_ctc",
 }[EXPERIMENT]
 SCRATCH = Path("/kaggle/temp/vietocr_b")
 RESUME_DIR = None  # Thư mục output cũ đã gắn bằng Add Input, chứa last.pt và best_macro_cer.pt.
@@ -56,7 +55,6 @@ PREFIX_MASK = 0.05
 LABEL_SMOOTHING = 0.1
 MOE_AUX_WEIGHT = 0.01
 ROUTER_Z_WEIGHT = 0.001
-CTC_WEIGHT = 0.2 if EXPERIMENT == "aux_ctc" else 0.0
 EMA_DECAY = 0.999
 EMA_INTERVAL = 8
 GRAD_CLIP = 5.0
@@ -77,7 +75,6 @@ if EXPERIMENT == "position_attention":
     MODEL_ARGS["position_decoder_layer"] = 6
 
 assert MODE in {"check", "smoke", "train", "test"}
-assert (CTC_WEIGHT > 0) if EXPERIMENT == "aux_ctc" else CTC_WEIGHT == 0
 assert SESSION_HOURS * 60 > FINAL_BUFFER_MINUTES > 0
 assert 0 < FIRST_VALIDATION_RESERVE_MINUTES < SESSION_HOURS * 60 - FINAL_BUFFER_MINUTES
 assert MIN_DELTA >= 0 and EARLY_PATIENCE > LR_PATIENCE + 1

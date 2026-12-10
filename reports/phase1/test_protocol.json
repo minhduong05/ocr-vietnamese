@@ -6,13 +6,11 @@
     "Stage 1": {
       "crnn": 0,
       "hoang_transformer": 0,
-      "aux_ctc": 0,
       "position_attention": 0
     },
     "External OCR 25k": {
       "crnn": 0,
       "hoang_transformer": 0,
-      "aux_ctc": 0,
       "position_attention": 0
     }
   },

@@ -1,4 +1,4 @@
-# Dữ liệu Stage 1 cho hai notebook MoE trên Kaggle
+# Dữ liệu Stage 1 cho notebook MoE trên Kaggle
 
 [Notebook tạo split Phase 1 trên Colab](prepare_stage1_printed_colab.ipynb)
 
@@ -24,4 +24,4 @@ Compress-Archive -LiteralPath .\stage1_printed_splits -DestinationPath .\stage1_
 ```
 
 
-Xem hướng dẫn chạy notebook cho [Auxiliary CTC](../train/phase1/auxiliary_ctc.md) và [Position Attention](../train/phase1/position_attention.md).
+Xem hướng dẫn chạy notebook cho [Position Attention](../train/phase1/position_attention.md).

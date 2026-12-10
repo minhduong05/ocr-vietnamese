@@ -31,35 +31,6 @@
     "checkpoint_sha256": "503e08533cb90a0a338f417d2dede5588c2bd729e4a500a73e43a3eb9564974d",
     "parameters": 39151272
   },
-  "aux_ctc": {
-    "path": "/content/drive/MyDrive/Hoc_sau_project/DATA/checkpoints_model3_moe_ctc/best_macro_cer.zip",
-    "epoch": 13,
-    "step": 57720,
-    "epoch_fraction": 1.0,
-    "val_macro_cer": 7.16623938118399,
-    "weight_kind": "ema",
-    "decoding": "greedy",
-    "test_decode_limit": 342,
-    "verified_split_hashes": [
-      "data_card.json",
-      "test_all_printed.txt",
-      "test_en.txt",
-      "test_meta.txt",
-      "test_random.txt",
-      "test_unseen.txt",
-      "test_vi.txt",
-      "train.txt",
-      "val.txt",
-      "val_en.txt",
-      "val_meta.txt",
-      "val_random.txt",
-      "val_vi.txt",
-      "vocab_stage1.json"
-    ],
-    "archive_member": null,
-    "checkpoint_sha256": "647e2ea6fc1843c43523b3d42535d1a4f1970653fd64d5b6cb7fe90630253070",
-    "parameters": 62937998
-  },
   "position_attention": {
     "path": "/content/drive/MyDrive/Hoc_sau_project/DATA/checkpoints_model4_moe_posstionattention/best_macro_cer.zip",
     "epoch": 19,

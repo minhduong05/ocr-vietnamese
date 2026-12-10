@@ -55,13 +55,6 @@ PAD, BOS, EOS = (vocab_config[key] for key in ("pad_idx", "sos_idx", "eos_idx"))
 CHAR_IDS = {char: idx for idx, char in enumerate(VOCAB) if idx not in {PAD, BOS, EOS}}
 assert len({PAD, BOS, EOS}) == 3 and all(len(char) == 1 for char in CHAR_IDS)
 assert len(CHAR_IDS) + 3 == len(VOCAB)
-if EXPERIMENT == "aux_ctc":
-    ctc_vocab = vocab_data["ctc"]["vocab"]
-    CTC_BLANK = vocab_data["ctc"]["blank_idx"]
-    ctc_ids = {char: index for index, char in enumerate(ctc_vocab) if index != CTC_BLANK}
-    assert 0 <= CTC_BLANK < len(ctc_vocab) and set(ctc_ids) == set(CHAR_IDS)
-    SEQ_TO_CTC = torch.tensor([ctc_ids.get(char, CTC_BLANK) for char in VOCAB], dtype=torch.long)
-    MODEL_ARGS["ctc_classes"] = len(ctc_vocab)
 with (SPLIT_DIR / "data_card.json").open(encoding="utf-8") as stream:
     DATA_CARD = json.load(stream)
 
