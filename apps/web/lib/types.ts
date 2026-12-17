@@ -1,13 +1,13 @@
 /**
  * Hợp đồng dữ liệu giữa web và backend OCR (apps/api),
  * kèm cấu hình 3 chế độ tài liệu:
- *   - Chữ in: 4 mô hình chữ in gốc (CRNN, CNN + Transformer, 2 bản MoE)
+ *   - Chữ in: 3 mô hình chữ in gốc (CRNN, CNN + Transformer, Transformer + MoE Position Attention)
  *   - Chữ viết tay: 2 mô hình đã full fine-tune (CRNN, CNN + Transformer)
  *   - Hỗn hợp · In & Viết tay: 2 mô hình đã fine-tune + 2 mô hình chữ in gốc để so sánh trực tiếp
  */
 
 export type OcrMode = "printed" | "handwritten";
-export type OcrModel = "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention";
+export type OcrModel = "crnn" | "transformer" | "moe_position_attention";
 export type DemoTab = "printed" | "handwritten" | "mixed";
 
 /** Điểm [x, y] theo pixel của ảnh gốc. */
@@ -62,7 +62,6 @@ export const PIPELINE_STEPS: { id: PipelineStep; label: string }[] = [
 export const MODEL_OPTIONS: { id: OcrModel; label: string }[] = [
   { id: "crnn", label: "CRNN (CNN + BiLSTM + CTC)" },
   { id: "transformer", label: "CNN + Transformer" },
-  { id: "moe_aux_ctc", label: "Transformer + MoE (Auxiliary CTC)" },
   { id: "moe_position_attention", label: "Transformer + MoE (Position Attention)" },
 ];
 
@@ -99,9 +98,9 @@ export const TAB_DEFINITIONS: TabDefinition[] = [
   {
     id: "printed",
     label: "Chữ in",
-    countLabel: "4 mô hình",
+    countLabel: "3 mô hình",
     summary:
-      "So sánh 4 mô hình nhận dạng chữ in gốc (chỉ số đo trên tập độc lập External 25k, dòng all).",
+      "So sánh 3 mô hình nhận dạng chữ in gốc (chỉ số đo trên tập độc lập External 25k, dòng all).",
     accent: "printed",
     models: [
       {
@@ -125,15 +124,6 @@ export const TAB_DEFINITIONS: TabDefinition[] = [
         featured: true,
         metric: "Ext 25k: CER 8,74% · WER 12,78%",
         metricTitle: "External 25k (all, 25.000 dòng): CER 8,74%, WER 12,78%, Exact match 76,72%",
-      },
-      {
-        key: "printed-moe-ctc",
-        model: "moe_aux_ctc",
-        apiMode: "printed",
-        title: "Transformer + MoE",
-        subtitle: "Auxiliary CTC",
-        metric: "Ext 25k: CER 9,59% · WER 15,93%",
-        metricTitle: "External 25k (all, 25.000 dòng): CER 9,59%, WER 15,93%, Exact match 71,64%",
       },
       {
         key: "printed-moe-pos",

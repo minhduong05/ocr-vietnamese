@@ -33,7 +33,7 @@ Bản build: `npm run build && npm start`. Kiểm tra kiểu: `npm run typecheck
 ## Tính năng
 
 - Tải ảnh bằng nút chọn tệp, kéo thả vào khung, hoặc dán bằng Ctrl+V. Có 2 ảnh mẫu trong `public/samples/`.
-- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, hai bản Transformer + MoE). Danh sách lấy từ `GET /api/v1/models`.
+- Chọn kiểu chữ (chữ in / chữ viết tay) và mô hình (CRNN, CNN + Transformer, Transformer + MoE Position Attention). Danh sách lấy từ `GET /api/v1/models`.
 - Ảnh hiện khung từng dòng, đánh số theo thứ tự đọc. Rê chuột hoặc bấm vào khung sẽ làm nổi dòng tương ứng ở danh sách, và ngược lại.
 - Mỗi dòng có ảnh cắt, ô sửa văn bản, độ tin cậy; dòng dưới 80% được tô vàng. Có nút khôi phục bản gốc.
 - Tab Toàn văn để sửa cả đoạn. Sao chép, tải `.txt`, tải `.json` (kèm toạ độ, độ tin cậy và bản đã sửa).
@@ -58,10 +58,10 @@ GET  {NEXT_PUBLIC_OCR_API_URL}/api/v1/models
 POST {NEXT_PUBLIC_OCR_API_URL}/api/v1/ocr      (multipart/form-data)
   image  tệp ảnh
   mode   "printed" | "handwritten"
-  model  "crnn" | "transformer" | "moe_aux_ctc" | "moe_position_attention"
+  model  "crnn" | "transformer" | "moe_position_attention"
 ```
 
-API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten` (hai bản MoE hỗ trợ `printed`). Hợp đồng và JSON mẫu chi tiết xem tại [Tích hợp API](../api/README.md#gọi-từ-frontend).
+API chọn checkpoint gốc cho `printed` và checkpoint full fine-tuned cho `handwritten` (Transformer + MoE Position Attention chỉ hỗ trợ `printed`). Hợp đồng và JSON mẫu chi tiết xem tại [Tích hợp API](../api/README.md#gọi-từ-frontend).
 
 ## Cấu trúc
 
